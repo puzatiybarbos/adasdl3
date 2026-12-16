@@ -3,279 +3,298 @@
 
 package Adasdl3.GPU is
 
-   function SDL_GPUSupportsShaderFormats
-     (format_flags : SDL_GPUShaderFormat; name : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GPUSupportsShaderFormats";
-   function SDL_GPUSupportsProperties
-     (props : SDL_PropertiesID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GPUSupportsProperties";
-   function SDL_CreateGPUDevice
-     (format_flags : SDL_GPUShaderFormat; debug_mode : Bool; name : C_String)
-     return SDL_GPUDevice_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUDevice";
-   function SDL_CreateGPUDeviceWithProperties
-     (props : SDL_PropertiesID)
-     return SDL_GPUDevice_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUDeviceWithProperties";
-   procedure SDL_DestroyGPUDevice
-     (device : access SDL_GPUDevice) with Import => True, Convention => C, External_Name => "SDL_DestroyGPUDevice";
-   function SDL_GetNumGPUDrivers
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumGPUDrivers";
-   function SDL_GetGPUDriver
-     (index : C_Int)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetGPUDriver";
-   function SDL_GetGPUDeviceDriver
-     (device : access SDL_GPUDevice)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetGPUDeviceDriver";
-   function SDL_GetGPUShaderFormats
-     (device : access SDL_GPUDevice)
-     return SDL_GPUShaderFormat with Import => True, Convention => C, External_Name => "SDL_GetGPUShaderFormats";
-   function SDL_GetGPUDeviceProperties
-     (device : access SDL_GPUDevice)
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetGPUDeviceProperties";
-   function SDL_CreateGPUComputePipeline
-     (device : access SDL_GPUDevice; createinfo : access constant SDL_GPUComputePipelineCreateInfo)
-     return SDL_GPUComputePipeline_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUComputePipeline";
-   function SDL_CreateGPUGraphicsPipeline
-     (device : access SDL_GPUDevice; createinfo : access constant SDL_GPUGraphicsPipelineCreateInfo)
-     return SDL_GPUGraphicsPipeline_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUGraphicsPipeline";
-   function SDL_CreateGPUSampler
-     (device : access SDL_GPUDevice; createinfo : access constant SDL_GPUSamplerCreateInfo)
-     return SDL_GPUSampler_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUSampler";
-   function SDL_CreateGPUShader
-     (device : access SDL_GPUDevice; createinfo : access constant SDL_GPUShaderCreateInfo)
-     return SDL_GPUShader_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUShader";
-   function SDL_CreateGPUTexture
-     (device : access SDL_GPUDevice; createinfo : access constant SDL_GPUTextureCreateInfo)
-     return SDL_GPUTexture_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUTexture";
-   function SDL_CreateGPUBuffer
-     (device : access SDL_GPUDevice; createinfo : access constant SDL_GPUBufferCreateInfo)
-     return SDL_GPUBuffer_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUBuffer";
-   function SDL_CreateGPUTransferBuffer
-     (device : access SDL_GPUDevice; createinfo : access constant SDL_GPUTransferBufferCreateInfo)
-     return SDL_GPUTransferBuffer_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUTransferBuffer";
-   procedure SDL_SetGPUBufferName
-     (device : access SDL_GPUDevice; buffer : access SDL_GPUBuffer; text : C_String) with Import => True, Convention => C, External_Name => "SDL_SetGPUBufferName";
-   procedure SDL_SetGPUTextureName
-     (device : access SDL_GPUDevice; texture : access SDL_GPUTexture; text : C_String) with Import => True, Convention => C, External_Name => "SDL_SetGPUTextureName";
-   procedure SDL_InsertGPUDebugLabel
-     (command_buffer : access SDL_GPUCommandBuffer; text : C_String) with Import => True, Convention => C, External_Name => "SDL_InsertGPUDebugLabel";
-   procedure SDL_PushGPUDebugGroup
-     (command_buffer : access SDL_GPUCommandBuffer; name : C_String) with Import => True, Convention => C, External_Name => "SDL_PushGPUDebugGroup";
-   procedure SDL_PopGPUDebugGroup
-     (command_buffer : access SDL_GPUCommandBuffer) with Import => True, Convention => C, External_Name => "SDL_PopGPUDebugGroup";
-   procedure SDL_ReleaseGPUTexture
-     (device : access SDL_GPUDevice; texture : access SDL_GPUTexture) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUTexture";
-   procedure SDL_ReleaseGPUSampler
-     (device : access SDL_GPUDevice; sampler : access SDL_GPUSampler) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUSampler";
-   procedure SDL_ReleaseGPUBuffer
-     (device : access SDL_GPUDevice; buffer : access SDL_GPUBuffer) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUBuffer";
-   procedure SDL_ReleaseGPUTransferBuffer
-     (device : access SDL_GPUDevice; transfer_buffer : access SDL_GPUTransferBuffer) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUTransferBuffer";
-   procedure SDL_ReleaseGPUComputePipeline
-     (device : access SDL_GPUDevice; compute_pipeline : access SDL_GPUComputePipeline) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUComputePipeline";
-   procedure SDL_ReleaseGPUShader
-     (device : access SDL_GPUDevice; shader : access SDL_GPUShader) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUShader";
-   procedure SDL_ReleaseGPUGraphicsPipeline
-     (device : access SDL_GPUDevice; graphics_pipeline : access SDL_GPUGraphicsPipeline) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUGraphicsPipeline";
-   function SDL_AcquireGPUCommandBuffer
-     (device : access SDL_GPUDevice)
-     return SDL_GPUCommandBuffer_Access with Import => True, Convention => C, External_Name => "SDL_AcquireGPUCommandBuffer";
-   procedure SDL_PushGPUVertexUniformData
-     (command_buffer : access SDL_GPUCommandBuffer; slot_index : Uint32; data : Void_Pointer;
-      length : Uint32) with Import => True, Convention => C, External_Name => "SDL_PushGPUVertexUniformData";
-   procedure SDL_PushGPUFragmentUniformData
-     (command_buffer : access SDL_GPUCommandBuffer; slot_index : Uint32; data : Void_Pointer;
-      length : Uint32) with Import => True, Convention => C, External_Name => "SDL_PushGPUFragmentUniformData";
-   procedure SDL_PushGPUComputeUniformData
-     (command_buffer : access SDL_GPUCommandBuffer; slot_index : Uint32; data : Void_Pointer;
-      length : Uint32) with Import => True, Convention => C, External_Name => "SDL_PushGPUComputeUniformData";
-   function SDL_BeginGPURenderPass
-     (command_buffer : access SDL_GPUCommandBuffer;
-      color_target_infos : access constant SDL_GPUColorTargetInfo; num_color_targets : Uint32;
-      depth_stencil_target_info : access constant SDL_GPUDepthStencilTargetInfo)
-     return SDL_GPURenderPass_Access with Import => True, Convention => C, External_Name => "SDL_BeginGPURenderPass";
-   procedure SDL_BindGPUGraphicsPipeline
-     (render_pass : access SDL_GPURenderPass; graphics_pipeline : access SDL_GPUGraphicsPipeline) with Import => True, Convention => C, External_Name => "SDL_BindGPUGraphicsPipeline";
-   procedure SDL_SetGPUViewport
-     (render_pass : access SDL_GPURenderPass; viewport : access constant SDL_GPUViewport) with Import => True, Convention => C, External_Name => "SDL_SetGPUViewport";
-   procedure SDL_SetGPUScissor
-     (render_pass : access SDL_GPURenderPass; scissor : access constant SDL_Rect) with Import => True, Convention => C, External_Name => "SDL_SetGPUScissor";
-   procedure SDL_SetGPUBlendConstants
-     (render_pass : access SDL_GPURenderPass; blend_constants : SDL_FColor) with Import => True, Convention => C, External_Name => "SDL_SetGPUBlendConstants";
-   procedure SDL_SetGPUStencilReference
-     (render_pass : access SDL_GPURenderPass; reference : Uint8) with Import => True, Convention => C, External_Name => "SDL_SetGPUStencilReference";
-   procedure SDL_BindGPUVertexBuffers
-     (render_pass : access SDL_GPURenderPass; first_slot : Uint32;
-      bindings : access constant SDL_GPUBufferBinding; num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUVertexBuffers";
-   procedure SDL_BindGPUIndexBuffer
-     (render_pass : access SDL_GPURenderPass; binding : access constant SDL_GPUBufferBinding;
-      index_element_size : SDL_GPUIndexElementSize) with Import => True, Convention => C, External_Name => "SDL_BindGPUIndexBuffer";
-   procedure SDL_BindGPUVertexSamplers
-     (render_pass : access SDL_GPURenderPass; first_slot : Uint32;
-      texture_sampler_bindings : access constant SDL_GPUTextureSamplerBinding;
-      num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUVertexSamplers";
-   procedure SDL_BindGPUVertexStorageTextures
-     (render_pass : access SDL_GPURenderPass; first_slot : Uint32; storage_textures : Void_Pointer;
-      num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUVertexStorageTextures";
-   procedure SDL_BindGPUVertexStorageBuffers
-     (render_pass : access SDL_GPURenderPass; first_slot : Uint32; storage_buffers : Void_Pointer;
-      num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUVertexStorageBuffers";
-   procedure SDL_BindGPUFragmentSamplers
-     (render_pass : access SDL_GPURenderPass; first_slot : Uint32;
-      texture_sampler_bindings : access constant SDL_GPUTextureSamplerBinding;
-      num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUFragmentSamplers";
-   procedure SDL_BindGPUFragmentStorageTextures
-     (render_pass : access SDL_GPURenderPass; first_slot : Uint32; storage_textures : Void_Pointer;
-      num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUFragmentStorageTextures";
-   procedure SDL_BindGPUFragmentStorageBuffers
-     (render_pass : access SDL_GPURenderPass; first_slot : Uint32; storage_buffers : Void_Pointer;
-      num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUFragmentStorageBuffers";
-   procedure SDL_DrawGPUIndexedPrimitives
-     (render_pass : access SDL_GPURenderPass; num_indices : Uint32; num_instances : Uint32;
-      first_index : Uint32; vertex_offset : Sint32; first_instance : Uint32) with Import => True, Convention => C, External_Name => "SDL_DrawGPUIndexedPrimitives";
-   procedure SDL_DrawGPUPrimitives
-     (render_pass : access SDL_GPURenderPass; num_vertices : Uint32; num_instances : Uint32;
-      first_vertex : Uint32; first_instance : Uint32) with Import => True, Convention => C, External_Name => "SDL_DrawGPUPrimitives";
-   procedure SDL_DrawGPUPrimitivesIndirect
-     (render_pass : access SDL_GPURenderPass; buffer : access SDL_GPUBuffer; offset : Uint32;
-      draw_count : Uint32) with Import => True, Convention => C, External_Name => "SDL_DrawGPUPrimitivesIndirect";
-   procedure SDL_DrawGPUIndexedPrimitivesIndirect
-     (render_pass : access SDL_GPURenderPass; buffer : access SDL_GPUBuffer; offset : Uint32;
-      draw_count : Uint32) with Import => True, Convention => C, External_Name => "SDL_DrawGPUIndexedPrimitivesIndirect";
-   procedure SDL_EndGPURenderPass
-     (render_pass : access SDL_GPURenderPass) with Import => True, Convention => C, External_Name => "SDL_EndGPURenderPass";
-   function SDL_BeginGPUComputePass
-     (command_buffer : access SDL_GPUCommandBuffer;
-      storage_texture_bindings : access constant SDL_GPUStorageTextureReadWriteBinding;
-      num_storage_texture_bindings : Uint32;
-      storage_buffer_bindings : access constant SDL_GPUStorageBufferReadWriteBinding;
-      num_storage_buffer_bindings : Uint32)
-     return SDL_GPUComputePass_Access with Import => True, Convention => C, External_Name => "SDL_BeginGPUComputePass";
-   procedure SDL_BindGPUComputePipeline
-     (compute_pass : access SDL_GPUComputePass; compute_pipeline : access SDL_GPUComputePipeline) with Import => True, Convention => C, External_Name => "SDL_BindGPUComputePipeline";
-   procedure SDL_BindGPUComputeSamplers
-     (compute_pass : access SDL_GPUComputePass; first_slot : Uint32;
-      texture_sampler_bindings : access constant SDL_GPUTextureSamplerBinding;
-      num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUComputeSamplers";
-   procedure SDL_BindGPUComputeStorageTextures
-     (compute_pass : access SDL_GPUComputePass; first_slot : Uint32;
-      storage_textures : Void_Pointer; num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUComputeStorageTextures";
-   procedure SDL_BindGPUComputeStorageBuffers
-     (compute_pass : access SDL_GPUComputePass; first_slot : Uint32; storage_buffers : Void_Pointer;
-      num_bindings : Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUComputeStorageBuffers";
-   procedure SDL_DispatchGPUCompute
-     (compute_pass : access SDL_GPUComputePass; groupcount_x : Uint32; groupcount_y : Uint32;
-      groupcount_z : Uint32) with Import => True, Convention => C, External_Name => "SDL_DispatchGPUCompute";
-   procedure SDL_DispatchGPUComputeIndirect
-     (compute_pass : access SDL_GPUComputePass; buffer : access SDL_GPUBuffer; offset : Uint32) with Import => True, Convention => C, External_Name => "SDL_DispatchGPUComputeIndirect";
-   procedure SDL_EndGPUComputePass
-     (compute_pass : access SDL_GPUComputePass) with Import => True, Convention => C, External_Name => "SDL_EndGPUComputePass";
-   function SDL_MapGPUTransferBuffer
-     (device : access SDL_GPUDevice; transfer_buffer : access SDL_GPUTransferBuffer; cycle : Bool)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_MapGPUTransferBuffer";
-   procedure SDL_UnmapGPUTransferBuffer
-     (device : access SDL_GPUDevice; transfer_buffer : access SDL_GPUTransferBuffer) with Import => True, Convention => C, External_Name => "SDL_UnmapGPUTransferBuffer";
-   function SDL_BeginGPUCopyPass
-     (command_buffer : access SDL_GPUCommandBuffer)
-     return SDL_GPUCopyPass_Access with Import => True, Convention => C, External_Name => "SDL_BeginGPUCopyPass";
-   procedure SDL_UploadToGPUTexture
-     (copy_pass : access SDL_GPUCopyPass; source : access constant SDL_GPUTextureTransferInfo;
-      destination : access constant SDL_GPUTextureRegion; cycle : Bool) with Import => True, Convention => C, External_Name => "SDL_UploadToGPUTexture";
-   procedure SDL_UploadToGPUBuffer
-     (copy_pass : access SDL_GPUCopyPass; source : access constant SDL_GPUTransferBufferLocation;
-      destination : access constant SDL_GPUBufferRegion; cycle : Bool) with Import => True, Convention => C, External_Name => "SDL_UploadToGPUBuffer";
-   procedure SDL_CopyGPUTextureToTexture
-     (copy_pass : access SDL_GPUCopyPass; source : access constant SDL_GPUTextureLocation;
-      destination : access constant SDL_GPUTextureLocation; w : Uint32; h : Uint32; d : Uint32;
-      cycle : Bool) with Import => True, Convention => C, External_Name => "SDL_CopyGPUTextureToTexture";
-   procedure SDL_CopyGPUBufferToBuffer
-     (copy_pass : access SDL_GPUCopyPass; source : access constant SDL_GPUBufferLocation;
-      destination : access constant SDL_GPUBufferLocation; size : Uint32; cycle : Bool) with Import => True, Convention => C, External_Name => "SDL_CopyGPUBufferToBuffer";
-   procedure SDL_DownloadFromGPUTexture
-     (copy_pass : access SDL_GPUCopyPass; source : access constant SDL_GPUTextureRegion;
-      destination : access constant SDL_GPUTextureTransferInfo) with Import => True, Convention => C, External_Name => "SDL_DownloadFromGPUTexture";
-   procedure SDL_DownloadFromGPUBuffer
-     (copy_pass : access SDL_GPUCopyPass; source : access constant SDL_GPUBufferRegion;
-      destination : access constant SDL_GPUTransferBufferLocation) with Import => True, Convention => C, External_Name => "SDL_DownloadFromGPUBuffer";
-   procedure SDL_EndGPUCopyPass
-     (copy_pass : access SDL_GPUCopyPass) with Import => True, Convention => C, External_Name => "SDL_EndGPUCopyPass";
-   procedure SDL_GenerateMipmapsForGPUTexture
-     (command_buffer : access SDL_GPUCommandBuffer; texture : access SDL_GPUTexture) with Import => True, Convention => C, External_Name => "SDL_GenerateMipmapsForGPUTexture";
-   procedure SDL_BlitGPUTexture
-     (command_buffer : access SDL_GPUCommandBuffer; info : access constant SDL_GPUBlitInfo) with Import => True, Convention => C, External_Name => "SDL_BlitGPUTexture";
-   function SDL_WindowSupportsGPUSwapchainComposition
-     (device : access SDL_GPUDevice; window : access SDL_Window;
-      swapchain_composition : SDL_GPUSwapchainComposition)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WindowSupportsGPUSwapchainComposition";
-   function SDL_WindowSupportsGPUPresentMode
-     (device : access SDL_GPUDevice; window : access SDL_Window; present_mode : SDL_GPUPresentMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WindowSupportsGPUPresentMode";
-   function SDL_ClaimWindowForGPUDevice
-     (device : access SDL_GPUDevice; window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ClaimWindowForGPUDevice";
-   procedure SDL_ReleaseWindowFromGPUDevice
-     (device : access SDL_GPUDevice; window : access SDL_Window) with Import => True, Convention => C, External_Name => "SDL_ReleaseWindowFromGPUDevice";
-   function SDL_SetGPUSwapchainParameters
-     (device : access SDL_GPUDevice; window : access SDL_Window;
-      swapchain_composition : SDL_GPUSwapchainComposition; present_mode : SDL_GPUPresentMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetGPUSwapchainParameters";
-   function SDL_SetGPUAllowedFramesInFlight
-     (device : access SDL_GPUDevice; allowed_frames_in_flight : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetGPUAllowedFramesInFlight";
-   function SDL_GetGPUSwapchainTextureFormat
-     (device : access SDL_GPUDevice; window : access SDL_Window)
-     return SDL_GPUTextureFormat with Import => True, Convention => C, External_Name => "SDL_GetGPUSwapchainTextureFormat";
-   function SDL_AcquireGPUSwapchainTexture
-     (command_buffer : access SDL_GPUCommandBuffer; window : access SDL_Window;
-      swapchain_texture : Void_Pointer; swapchain_texture_width : access Uint32;
-      swapchain_texture_height : access Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_AcquireGPUSwapchainTexture";
-   function SDL_WaitForGPUSwapchain
-     (device : access SDL_GPUDevice; window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WaitForGPUSwapchain";
-   function SDL_WaitAndAcquireGPUSwapchainTexture
-     (command_buffer : access SDL_GPUCommandBuffer; window : access SDL_Window;
-      swapchain_texture : Void_Pointer; swapchain_texture_width : access Uint32;
-      swapchain_texture_height : access Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WaitAndAcquireGPUSwapchainTexture";
-   function SDL_SubmitGPUCommandBuffer
-     (command_buffer : access SDL_GPUCommandBuffer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SubmitGPUCommandBuffer";
-   function SDL_SubmitGPUCommandBufferAndAcquireFence
-     (command_buffer : access SDL_GPUCommandBuffer)
-     return SDL_GPUFence_Access with Import => True, Convention => C, External_Name => "SDL_SubmitGPUCommandBufferAndAcquireFence";
-   function SDL_CancelGPUCommandBuffer
-     (command_buffer : access SDL_GPUCommandBuffer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CancelGPUCommandBuffer";
-   function SDL_WaitForGPUIdle
-     (device : access SDL_GPUDevice)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WaitForGPUIdle";
-   function SDL_WaitForGPUFences
-     (device : access SDL_GPUDevice; wait_all : Bool; fences : Void_Pointer; num_fences : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WaitForGPUFences";
-   function SDL_QueryGPUFence
-     (device : access SDL_GPUDevice; fence : access SDL_GPUFence)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_QueryGPUFence";
-   procedure SDL_ReleaseGPUFence
-     (device : access SDL_GPUDevice; fence : access SDL_GPUFence) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUFence";
-   function SDL_GPUTextureFormatTexelBlockSize
-     (format : SDL_GPUTextureFormat)
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_GPUTextureFormatTexelBlockSize";
-   function SDL_GPUTextureSupportsFormat
-     (device : access SDL_GPUDevice; format : SDL_GPUTextureFormat; type_v : SDL_GPUTextureType;
-      usage : SDL_GPUTextureUsageFlags)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GPUTextureSupportsFormat";
-   function SDL_GPUTextureSupportsSampleCount
-     (device : access SDL_GPUDevice; format : SDL_GPUTextureFormat;
-      sample_count : SDL_GPUSampleCount)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GPUTextureSupportsSampleCount";
-   function SDL_CalculateGPUTextureFormatSize
-     (format : SDL_GPUTextureFormat; width : Uint32; height : Uint32; depth_or_layer_count : Uint32)
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_CalculateGPUTextureFormatSize";
-   function SDL_GetPixelFormatFromGPUTextureFormat
-     (format : SDL_GPUTextureFormat)
-     return SDL_PixelFormat with Import => True, Convention => C, External_Name => "SDL_GetPixelFormatFromGPUTextureFormat";
-   function SDL_GetGPUTextureFormatFromPixelFormat
-     (format : SDL_PixelFormat)
-     return SDL_GPUTextureFormat with Import => True, Convention => C, External_Name => "SDL_GetGPUTextureFormatFromPixelFormat";
+   function GPUSupportsShaderFormats
+     (format_flags : Adasdl3.GPUShaderFormat; name : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GPUSupportsShaderFormats";
+   function GPUSupportsProperties
+     (props : Adasdl3.PropertiesID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GPUSupportsProperties";
+   function CreateGPUDevice
+     (format_flags : Adasdl3.GPUShaderFormat; debug_mode : Adasdl3.Bool; name : Adasdl3.C_String)
+     return Adasdl3.GPUDevice_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUDevice";
+   function CreateGPUDeviceWithProperties
+     (props : Adasdl3.PropertiesID)
+     return Adasdl3.GPUDevice_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUDeviceWithProperties";
+   procedure DestroyGPUDevice
+     (device : access Adasdl3.GPUDevice) with Import => True, Convention => C, External_Name => "SDL_DestroyGPUDevice";
+   function GetNumGPUDrivers
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumGPUDrivers";
+   function GetGPUDriver
+     (index : Adasdl3.C_Int)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetGPUDriver";
+   function GetGPUDeviceDriver
+     (device : access Adasdl3.GPUDevice)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetGPUDeviceDriver";
+   function GetGPUShaderFormats
+     (device : access Adasdl3.GPUDevice)
+     return Adasdl3.GPUShaderFormat with Import => True, Convention => C, External_Name => "SDL_GetGPUShaderFormats";
+   function GetGPUDeviceProperties
+     (device : access Adasdl3.GPUDevice)
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetGPUDeviceProperties";
+   function CreateGPUComputePipeline
+     (device : access Adasdl3.GPUDevice;
+      createinfo : access constant Adasdl3.GPUComputePipelineCreateInfo)
+     return Adasdl3.GPUComputePipeline_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUComputePipeline";
+   function CreateGPUGraphicsPipeline
+     (device : access Adasdl3.GPUDevice;
+      createinfo : access constant Adasdl3.GPUGraphicsPipelineCreateInfo)
+     return Adasdl3.GPUGraphicsPipeline_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUGraphicsPipeline";
+   function CreateGPUSampler
+     (device : access Adasdl3.GPUDevice; createinfo : access constant Adasdl3.GPUSamplerCreateInfo)
+     return Adasdl3.GPUSampler_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUSampler";
+   function CreateGPUShader
+     (device : access Adasdl3.GPUDevice; createinfo : access constant Adasdl3.GPUShaderCreateInfo)
+     return Adasdl3.GPUShader_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUShader";
+   function CreateGPUTexture
+     (device : access Adasdl3.GPUDevice; createinfo : access constant Adasdl3.GPUTextureCreateInfo)
+     return Adasdl3.GPUTexture_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUTexture";
+   function CreateGPUBuffer
+     (device : access Adasdl3.GPUDevice; createinfo : access constant Adasdl3.GPUBufferCreateInfo)
+     return Adasdl3.GPUBuffer_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUBuffer";
+   function CreateGPUTransferBuffer
+     (device : access Adasdl3.GPUDevice;
+      createinfo : access constant Adasdl3.GPUTransferBufferCreateInfo)
+     return Adasdl3.GPUTransferBuffer_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPUTransferBuffer";
+   procedure SetGPUBufferName
+     (device : access Adasdl3.GPUDevice; buffer : access Adasdl3.GPUBuffer; text : Adasdl3.C_String) with Import => True, Convention => C, External_Name => "SDL_SetGPUBufferName";
+   procedure SetGPUTextureName
+     (device : access Adasdl3.GPUDevice; texture : access Adasdl3.GPUTexture;
+      text : Adasdl3.C_String) with Import => True, Convention => C, External_Name => "SDL_SetGPUTextureName";
+   procedure InsertGPUDebugLabel
+     (command_buffer : access Adasdl3.GPUCommandBuffer; text : Adasdl3.C_String) with Import => True, Convention => C, External_Name => "SDL_InsertGPUDebugLabel";
+   procedure PushGPUDebugGroup
+     (command_buffer : access Adasdl3.GPUCommandBuffer; name : Adasdl3.C_String) with Import => True, Convention => C, External_Name => "SDL_PushGPUDebugGroup";
+   procedure PopGPUDebugGroup
+     (command_buffer : access Adasdl3.GPUCommandBuffer) with Import => True, Convention => C, External_Name => "SDL_PopGPUDebugGroup";
+   procedure ReleaseGPUTexture
+     (device : access Adasdl3.GPUDevice; texture : access Adasdl3.GPUTexture) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUTexture";
+   procedure ReleaseGPUSampler
+     (device : access Adasdl3.GPUDevice; sampler : access Adasdl3.GPUSampler) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUSampler";
+   procedure ReleaseGPUBuffer
+     (device : access Adasdl3.GPUDevice; buffer : access Adasdl3.GPUBuffer) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUBuffer";
+   procedure ReleaseGPUTransferBuffer
+     (device : access Adasdl3.GPUDevice; transfer_buffer : access Adasdl3.GPUTransferBuffer) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUTransferBuffer";
+   procedure ReleaseGPUComputePipeline
+     (device : access Adasdl3.GPUDevice; compute_pipeline : access Adasdl3.GPUComputePipeline) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUComputePipeline";
+   procedure ReleaseGPUShader
+     (device : access Adasdl3.GPUDevice; shader : access Adasdl3.GPUShader) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUShader";
+   procedure ReleaseGPUGraphicsPipeline
+     (device : access Adasdl3.GPUDevice; graphics_pipeline : access Adasdl3.GPUGraphicsPipeline) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUGraphicsPipeline";
+   function AcquireGPUCommandBuffer
+     (device : access Adasdl3.GPUDevice)
+     return Adasdl3.GPUCommandBuffer_Access with Import => True, Convention => C, External_Name => "SDL_AcquireGPUCommandBuffer";
+   procedure PushGPUVertexUniformData
+     (command_buffer : access Adasdl3.GPUCommandBuffer; slot_index : Adasdl3.Uint32;
+      data : Adasdl3.Void_Pointer; length : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_PushGPUVertexUniformData";
+   procedure PushGPUFragmentUniformData
+     (command_buffer : access Adasdl3.GPUCommandBuffer; slot_index : Adasdl3.Uint32;
+      data : Adasdl3.Void_Pointer; length : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_PushGPUFragmentUniformData";
+   procedure PushGPUComputeUniformData
+     (command_buffer : access Adasdl3.GPUCommandBuffer; slot_index : Adasdl3.Uint32;
+      data : Adasdl3.Void_Pointer; length : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_PushGPUComputeUniformData";
+   function BeginGPURenderPass
+     (command_buffer : access Adasdl3.GPUCommandBuffer;
+      color_target_infos : access constant Adasdl3.GPUColorTargetInfo;
+      num_color_targets : Adasdl3.Uint32;
+      depth_stencil_target_info : access constant Adasdl3.GPUDepthStencilTargetInfo)
+     return Adasdl3.GPURenderPass_Access with Import => True, Convention => C, External_Name => "SDL_BeginGPURenderPass";
+   procedure BindGPUGraphicsPipeline
+     (render_pass : access Adasdl3.GPURenderPass;
+      graphics_pipeline : access Adasdl3.GPUGraphicsPipeline) with Import => True, Convention => C, External_Name => "SDL_BindGPUGraphicsPipeline";
+   procedure SetGPUViewport
+     (render_pass : access Adasdl3.GPURenderPass; viewport : access constant Adasdl3.GPUViewport) with Import => True, Convention => C, External_Name => "SDL_SetGPUViewport";
+   procedure SetGPUScissor
+     (render_pass : access Adasdl3.GPURenderPass; scissor : access constant Adasdl3.Rect) with Import => True, Convention => C, External_Name => "SDL_SetGPUScissor";
+   procedure SetGPUBlendConstants
+     (render_pass : access Adasdl3.GPURenderPass; blend_constants : Adasdl3.FColor) with Import => True, Convention => C, External_Name => "SDL_SetGPUBlendConstants";
+   procedure SetGPUStencilReference
+     (render_pass : access Adasdl3.GPURenderPass; reference : Adasdl3.Uint8) with Import => True, Convention => C, External_Name => "SDL_SetGPUStencilReference";
+   procedure BindGPUVertexBuffers
+     (render_pass : access Adasdl3.GPURenderPass; first_slot : Adasdl3.Uint32;
+      bindings : access constant Adasdl3.GPUBufferBinding; num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUVertexBuffers";
+   procedure BindGPUIndexBuffer
+     (render_pass : access Adasdl3.GPURenderPass;
+      binding : access constant Adasdl3.GPUBufferBinding;
+      index_element_size : Adasdl3.GPUIndexElementSize) with Import => True, Convention => C, External_Name => "SDL_BindGPUIndexBuffer";
+   procedure BindGPUVertexSamplers
+     (render_pass : access Adasdl3.GPURenderPass; first_slot : Adasdl3.Uint32;
+      texture_sampler_bindings : access constant Adasdl3.GPUTextureSamplerBinding;
+      num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUVertexSamplers";
+   procedure BindGPUVertexStorageTextures
+     (render_pass : access Adasdl3.GPURenderPass; first_slot : Adasdl3.Uint32;
+      storage_textures : Adasdl3.Void_Pointer; num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUVertexStorageTextures";
+   procedure BindGPUVertexStorageBuffers
+     (render_pass : access Adasdl3.GPURenderPass; first_slot : Adasdl3.Uint32;
+      storage_buffers : Adasdl3.Void_Pointer; num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUVertexStorageBuffers";
+   procedure BindGPUFragmentSamplers
+     (render_pass : access Adasdl3.GPURenderPass; first_slot : Adasdl3.Uint32;
+      texture_sampler_bindings : access constant Adasdl3.GPUTextureSamplerBinding;
+      num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUFragmentSamplers";
+   procedure BindGPUFragmentStorageTextures
+     (render_pass : access Adasdl3.GPURenderPass; first_slot : Adasdl3.Uint32;
+      storage_textures : Adasdl3.Void_Pointer; num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUFragmentStorageTextures";
+   procedure BindGPUFragmentStorageBuffers
+     (render_pass : access Adasdl3.GPURenderPass; first_slot : Adasdl3.Uint32;
+      storage_buffers : Adasdl3.Void_Pointer; num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUFragmentStorageBuffers";
+   procedure DrawGPUIndexedPrimitives
+     (render_pass : access Adasdl3.GPURenderPass; num_indices : Adasdl3.Uint32;
+      num_instances : Adasdl3.Uint32; first_index : Adasdl3.Uint32; vertex_offset : Adasdl3.Sint32;
+      first_instance : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_DrawGPUIndexedPrimitives";
+   procedure DrawGPUPrimitives
+     (render_pass : access Adasdl3.GPURenderPass; num_vertices : Adasdl3.Uint32;
+      num_instances : Adasdl3.Uint32; first_vertex : Adasdl3.Uint32;
+      first_instance : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_DrawGPUPrimitives";
+   procedure DrawGPUPrimitivesIndirect
+     (render_pass : access Adasdl3.GPURenderPass; buffer : access Adasdl3.GPUBuffer;
+      offset : Adasdl3.Uint32; draw_count : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_DrawGPUPrimitivesIndirect";
+   procedure DrawGPUIndexedPrimitivesIndirect
+     (render_pass : access Adasdl3.GPURenderPass; buffer : access Adasdl3.GPUBuffer;
+      offset : Adasdl3.Uint32; draw_count : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_DrawGPUIndexedPrimitivesIndirect";
+   procedure EndGPURenderPass
+     (render_pass : access Adasdl3.GPURenderPass) with Import => True, Convention => C, External_Name => "SDL_EndGPURenderPass";
+   function BeginGPUComputePass
+     (command_buffer : access Adasdl3.GPUCommandBuffer;
+      storage_texture_bindings : access constant Adasdl3.GPUStorageTextureReadWriteBinding;
+      num_storage_texture_bindings : Adasdl3.Uint32;
+      storage_buffer_bindings : access constant Adasdl3.GPUStorageBufferReadWriteBinding;
+      num_storage_buffer_bindings : Adasdl3.Uint32)
+     return Adasdl3.GPUComputePass_Access with Import => True, Convention => C, External_Name => "SDL_BeginGPUComputePass";
+   procedure BindGPUComputePipeline
+     (compute_pass : access Adasdl3.GPUComputePass;
+      compute_pipeline : access Adasdl3.GPUComputePipeline) with Import => True, Convention => C, External_Name => "SDL_BindGPUComputePipeline";
+   procedure BindGPUComputeSamplers
+     (compute_pass : access Adasdl3.GPUComputePass; first_slot : Adasdl3.Uint32;
+      texture_sampler_bindings : access constant Adasdl3.GPUTextureSamplerBinding;
+      num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUComputeSamplers";
+   procedure BindGPUComputeStorageTextures
+     (compute_pass : access Adasdl3.GPUComputePass; first_slot : Adasdl3.Uint32;
+      storage_textures : Adasdl3.Void_Pointer; num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUComputeStorageTextures";
+   procedure BindGPUComputeStorageBuffers
+     (compute_pass : access Adasdl3.GPUComputePass; first_slot : Adasdl3.Uint32;
+      storage_buffers : Adasdl3.Void_Pointer; num_bindings : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_BindGPUComputeStorageBuffers";
+   procedure DispatchGPUCompute
+     (compute_pass : access Adasdl3.GPUComputePass; groupcount_x : Adasdl3.Uint32;
+      groupcount_y : Adasdl3.Uint32; groupcount_z : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_DispatchGPUCompute";
+   procedure DispatchGPUComputeIndirect
+     (compute_pass : access Adasdl3.GPUComputePass; buffer : access Adasdl3.GPUBuffer;
+      offset : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_DispatchGPUComputeIndirect";
+   procedure EndGPUComputePass
+     (compute_pass : access Adasdl3.GPUComputePass) with Import => True, Convention => C, External_Name => "SDL_EndGPUComputePass";
+   function MapGPUTransferBuffer
+     (device : access Adasdl3.GPUDevice; transfer_buffer : access Adasdl3.GPUTransferBuffer;
+      cycle : Adasdl3.Bool)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_MapGPUTransferBuffer";
+   procedure UnmapGPUTransferBuffer
+     (device : access Adasdl3.GPUDevice; transfer_buffer : access Adasdl3.GPUTransferBuffer) with Import => True, Convention => C, External_Name => "SDL_UnmapGPUTransferBuffer";
+   function BeginGPUCopyPass
+     (command_buffer : access Adasdl3.GPUCommandBuffer)
+     return Adasdl3.GPUCopyPass_Access with Import => True, Convention => C, External_Name => "SDL_BeginGPUCopyPass";
+   procedure UploadToGPUTexture
+     (copy_pass : access Adasdl3.GPUCopyPass;
+      source : access constant Adasdl3.GPUTextureTransferInfo;
+      destination : access constant Adasdl3.GPUTextureRegion; cycle : Adasdl3.Bool) with Import => True, Convention => C, External_Name => "SDL_UploadToGPUTexture";
+   procedure UploadToGPUBuffer
+     (copy_pass : access Adasdl3.GPUCopyPass;
+      source : access constant Adasdl3.GPUTransferBufferLocation;
+      destination : access constant Adasdl3.GPUBufferRegion; cycle : Adasdl3.Bool) with Import => True, Convention => C, External_Name => "SDL_UploadToGPUBuffer";
+   procedure CopyGPUTextureToTexture
+     (copy_pass : access Adasdl3.GPUCopyPass; source : access constant Adasdl3.GPUTextureLocation;
+      destination : access constant Adasdl3.GPUTextureLocation; w : Adasdl3.Uint32;
+      h : Adasdl3.Uint32; d : Adasdl3.Uint32; cycle : Adasdl3.Bool) with Import => True, Convention => C, External_Name => "SDL_CopyGPUTextureToTexture";
+   procedure CopyGPUBufferToBuffer
+     (copy_pass : access Adasdl3.GPUCopyPass; source : access constant Adasdl3.GPUBufferLocation;
+      destination : access constant Adasdl3.GPUBufferLocation; size : Adasdl3.Uint32;
+      cycle : Adasdl3.Bool) with Import => True, Convention => C, External_Name => "SDL_CopyGPUBufferToBuffer";
+   procedure DownloadFromGPUTexture
+     (copy_pass : access Adasdl3.GPUCopyPass; source : access constant Adasdl3.GPUTextureRegion;
+      destination : access constant Adasdl3.GPUTextureTransferInfo) with Import => True, Convention => C, External_Name => "SDL_DownloadFromGPUTexture";
+   procedure DownloadFromGPUBuffer
+     (copy_pass : access Adasdl3.GPUCopyPass; source : access constant Adasdl3.GPUBufferRegion;
+      destination : access constant Adasdl3.GPUTransferBufferLocation) with Import => True, Convention => C, External_Name => "SDL_DownloadFromGPUBuffer";
+   procedure EndGPUCopyPass
+     (copy_pass : access Adasdl3.GPUCopyPass) with Import => True, Convention => C, External_Name => "SDL_EndGPUCopyPass";
+   procedure GenerateMipmapsForGPUTexture
+     (command_buffer : access Adasdl3.GPUCommandBuffer; texture : access Adasdl3.GPUTexture) with Import => True, Convention => C, External_Name => "SDL_GenerateMipmapsForGPUTexture";
+   procedure BlitGPUTexture
+     (command_buffer : access Adasdl3.GPUCommandBuffer; info : access constant Adasdl3.GPUBlitInfo) with Import => True, Convention => C, External_Name => "SDL_BlitGPUTexture";
+   function WindowSupportsGPUSwapchainComposition
+     (device : access Adasdl3.GPUDevice; window : access Adasdl3.Window;
+      swapchain_composition : Adasdl3.GPUSwapchainComposition)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WindowSupportsGPUSwapchainComposition";
+   function WindowSupportsGPUPresentMode
+     (device : access Adasdl3.GPUDevice; window : access Adasdl3.Window;
+      present_mode : Adasdl3.GPUPresentMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WindowSupportsGPUPresentMode";
+   function ClaimWindowForGPUDevice
+     (device : access Adasdl3.GPUDevice; window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ClaimWindowForGPUDevice";
+   procedure ReleaseWindowFromGPUDevice
+     (device : access Adasdl3.GPUDevice; window : access Adasdl3.Window) with Import => True, Convention => C, External_Name => "SDL_ReleaseWindowFromGPUDevice";
+   function SetGPUSwapchainParameters
+     (device : access Adasdl3.GPUDevice; window : access Adasdl3.Window;
+      swapchain_composition : Adasdl3.GPUSwapchainComposition;
+      present_mode : Adasdl3.GPUPresentMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetGPUSwapchainParameters";
+   function SetGPUAllowedFramesInFlight
+     (device : access Adasdl3.GPUDevice; allowed_frames_in_flight : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetGPUAllowedFramesInFlight";
+   function GetGPUSwapchainTextureFormat
+     (device : access Adasdl3.GPUDevice; window : access Adasdl3.Window)
+     return Adasdl3.GPUTextureFormat with Import => True, Convention => C, External_Name => "SDL_GetGPUSwapchainTextureFormat";
+   function AcquireGPUSwapchainTexture
+     (command_buffer : access Adasdl3.GPUCommandBuffer; window : access Adasdl3.Window;
+      swapchain_texture : Adasdl3.Void_Pointer; swapchain_texture_width : access Adasdl3.Uint32;
+      swapchain_texture_height : access Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_AcquireGPUSwapchainTexture";
+   function WaitForGPUSwapchain
+     (device : access Adasdl3.GPUDevice; window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WaitForGPUSwapchain";
+   function WaitAndAcquireGPUSwapchainTexture
+     (command_buffer : access Adasdl3.GPUCommandBuffer; window : access Adasdl3.Window;
+      swapchain_texture : Adasdl3.Void_Pointer; swapchain_texture_width : access Adasdl3.Uint32;
+      swapchain_texture_height : access Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WaitAndAcquireGPUSwapchainTexture";
+   function SubmitGPUCommandBuffer
+     (command_buffer : access Adasdl3.GPUCommandBuffer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SubmitGPUCommandBuffer";
+   function SubmitGPUCommandBufferAndAcquireFence
+     (command_buffer : access Adasdl3.GPUCommandBuffer)
+     return Adasdl3.GPUFence_Access with Import => True, Convention => C, External_Name => "SDL_SubmitGPUCommandBufferAndAcquireFence";
+   function CancelGPUCommandBuffer
+     (command_buffer : access Adasdl3.GPUCommandBuffer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CancelGPUCommandBuffer";
+   function WaitForGPUIdle
+     (device : access Adasdl3.GPUDevice)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WaitForGPUIdle";
+   function WaitForGPUFences
+     (device : access Adasdl3.GPUDevice; wait_all : Adasdl3.Bool; fences : Adasdl3.Void_Pointer;
+      num_fences : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WaitForGPUFences";
+   function QueryGPUFence
+     (device : access Adasdl3.GPUDevice; fence : access Adasdl3.GPUFence)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_QueryGPUFence";
+   procedure ReleaseGPUFence
+     (device : access Adasdl3.GPUDevice; fence : access Adasdl3.GPUFence) with Import => True, Convention => C, External_Name => "SDL_ReleaseGPUFence";
+   function GPUTextureFormatTexelBlockSize
+     (format : Adasdl3.GPUTextureFormat)
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_GPUTextureFormatTexelBlockSize";
+   function GPUTextureSupportsFormat
+     (device : access Adasdl3.GPUDevice; format : Adasdl3.GPUTextureFormat;
+      type_v : Adasdl3.GPUTextureType; usage : Adasdl3.GPUTextureUsageFlags)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GPUTextureSupportsFormat";
+   function GPUTextureSupportsSampleCount
+     (device : access Adasdl3.GPUDevice; format : Adasdl3.GPUTextureFormat;
+      sample_count : Adasdl3.GPUSampleCount)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GPUTextureSupportsSampleCount";
+   function CalculateGPUTextureFormatSize
+     (format : Adasdl3.GPUTextureFormat; width : Adasdl3.Uint32; height : Adasdl3.Uint32;
+      depth_or_layer_count : Adasdl3.Uint32)
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_CalculateGPUTextureFormatSize";
+   function GetPixelFormatFromGPUTextureFormat
+     (format : Adasdl3.GPUTextureFormat)
+     return Adasdl3.PixelFormat with Import => True, Convention => C, External_Name => "SDL_GetPixelFormatFromGPUTextureFormat";
+   function GetGPUTextureFormatFromPixelFormat
+     (format : Adasdl3.PixelFormat)
+     return Adasdl3.GPUTextureFormat with Import => True, Convention => C, External_Name => "SDL_GetGPUTextureFormatFromPixelFormat";
 
 end Adasdl3.GPU;

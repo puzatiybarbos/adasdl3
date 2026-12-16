@@ -3,18 +3,20 @@
 
 package Adasdl3.Dialog is
 
-   procedure SDL_ShowOpenFileDialog
-     (callback : SDL_DialogFileCallback; userdata : Void_Pointer; window : access SDL_Window;
-      filters : access constant SDL_DialogFileFilter; nfilters : C_Int; default_location : C_String;
-      allow_many : Bool) with Import => True, Convention => C, External_Name => "SDL_ShowOpenFileDialog";
-   procedure SDL_ShowSaveFileDialog
-     (callback : SDL_DialogFileCallback; userdata : Void_Pointer; window : access SDL_Window;
-      filters : access constant SDL_DialogFileFilter; nfilters : C_Int; default_location : C_String) with Import => True, Convention => C, External_Name => "SDL_ShowSaveFileDialog";
-   procedure SDL_ShowOpenFolderDialog
-     (callback : SDL_DialogFileCallback; userdata : Void_Pointer; window : access SDL_Window;
-      default_location : C_String; allow_many : Bool) with Import => True, Convention => C, External_Name => "SDL_ShowOpenFolderDialog";
-   procedure SDL_ShowFileDialogWithProperties
-     (type_v : SDL_FileDialogType; callback : SDL_DialogFileCallback; userdata : Void_Pointer;
-      props : SDL_PropertiesID) with Import => True, Convention => C, External_Name => "SDL_ShowFileDialogWithProperties";
+   procedure ShowOpenFileDialog
+     (callback : Adasdl3.DialogFileCallback; userdata : Adasdl3.Void_Pointer;
+      window : access Adasdl3.Window; filters : access constant Adasdl3.DialogFileFilter;
+      nfilters : Adasdl3.C_Int; default_location : Adasdl3.C_String; allow_many : Adasdl3.Bool) with Import => True, Convention => C, External_Name => "SDL_ShowOpenFileDialog";
+   procedure ShowSaveFileDialog
+     (callback : Adasdl3.DialogFileCallback; userdata : Adasdl3.Void_Pointer;
+      window : access Adasdl3.Window; filters : access constant Adasdl3.DialogFileFilter;
+      nfilters : Adasdl3.C_Int; default_location : Adasdl3.C_String) with Import => True, Convention => C, External_Name => "SDL_ShowSaveFileDialog";
+   procedure ShowOpenFolderDialog
+     (callback : Adasdl3.DialogFileCallback; userdata : Adasdl3.Void_Pointer;
+      window : access Adasdl3.Window; default_location : Adasdl3.C_String;
+      allow_many : Adasdl3.Bool) with Import => True, Convention => C, External_Name => "SDL_ShowOpenFolderDialog";
+   procedure ShowFileDialogWithProperties
+     (type_v : Adasdl3.FileDialogType; callback : Adasdl3.DialogFileCallback;
+      userdata : Adasdl3.Void_Pointer; props : Adasdl3.PropertiesID) with Import => True, Convention => C, External_Name => "SDL_ShowFileDialogWithProperties";
 
 end Adasdl3.Dialog;

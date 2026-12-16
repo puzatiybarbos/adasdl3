@@ -3,38 +3,39 @@
 
 package Adasdl3.Async_IO is
 
-   function SDL_AsyncIOFromFile
-     (file : C_String; mode : C_String)
-     return SDL_AsyncIO_Access with Import => True, Convention => C, External_Name => "SDL_AsyncIOFromFile";
-   function SDL_GetAsyncIOSize
-     (asyncio : access SDL_AsyncIO)
-     return Sint64 with Import => True, Convention => C, External_Name => "SDL_GetAsyncIOSize";
-   function SDL_ReadAsyncIO
-     (asyncio : access SDL_AsyncIO; ptr : Void_Pointer; offset : Uint64; size : Uint64;
-      queue : access SDL_AsyncIOQueue; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadAsyncIO";
-   function SDL_WriteAsyncIO
-     (asyncio : access SDL_AsyncIO; ptr : Void_Pointer; offset : Uint64; size : Uint64;
-      queue : access SDL_AsyncIOQueue; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteAsyncIO";
-   function SDL_CloseAsyncIO
-     (asyncio : access SDL_AsyncIO; flush : Bool; queue : access SDL_AsyncIOQueue;
-      userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CloseAsyncIO";
-   function SDL_CreateAsyncIOQueue
-     return SDL_AsyncIOQueue_Access with Import => True, Convention => C, External_Name => "SDL_CreateAsyncIOQueue";
-   procedure SDL_DestroyAsyncIOQueue
-     (queue : access SDL_AsyncIOQueue) with Import => True, Convention => C, External_Name => "SDL_DestroyAsyncIOQueue";
-   function SDL_GetAsyncIOResult
-     (queue : access SDL_AsyncIOQueue; outcome : access SDL_AsyncIOOutcome)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetAsyncIOResult";
-   function SDL_WaitAsyncIOResult
-     (queue : access SDL_AsyncIOQueue; outcome : access SDL_AsyncIOOutcome; timeoutMS : Sint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WaitAsyncIOResult";
-   procedure SDL_SignalAsyncIOQueue
-     (queue : access SDL_AsyncIOQueue) with Import => True, Convention => C, External_Name => "SDL_SignalAsyncIOQueue";
-   function SDL_LoadFileAsync
-     (file : C_String; queue : access SDL_AsyncIOQueue; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_LoadFileAsync";
+   function AsyncIOFromFile
+     (file : Adasdl3.C_String; mode : Adasdl3.C_String)
+     return Adasdl3.AsyncIO_Access with Import => True, Convention => C, External_Name => "SDL_AsyncIOFromFile";
+   function GetAsyncIOSize
+     (asyncio : access Adasdl3.AsyncIO)
+     return Adasdl3.Sint64 with Import => True, Convention => C, External_Name => "SDL_GetAsyncIOSize";
+   function ReadAsyncIO
+     (asyncio : access Adasdl3.AsyncIO; ptr : Adasdl3.Void_Pointer; offset : Adasdl3.Uint64;
+      size : Adasdl3.Uint64; queue : access Adasdl3.AsyncIOQueue; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadAsyncIO";
+   function WriteAsyncIO
+     (asyncio : access Adasdl3.AsyncIO; ptr : Adasdl3.Void_Pointer; offset : Adasdl3.Uint64;
+      size : Adasdl3.Uint64; queue : access Adasdl3.AsyncIOQueue; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteAsyncIO";
+   function CloseAsyncIO
+     (asyncio : access Adasdl3.AsyncIO; flush : Adasdl3.Bool; queue : access Adasdl3.AsyncIOQueue;
+      userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CloseAsyncIO";
+   function CreateAsyncIOQueue
+     return Adasdl3.AsyncIOQueue_Access with Import => True, Convention => C, External_Name => "SDL_CreateAsyncIOQueue";
+   procedure DestroyAsyncIOQueue
+     (queue : access Adasdl3.AsyncIOQueue) with Import => True, Convention => C, External_Name => "SDL_DestroyAsyncIOQueue";
+   function GetAsyncIOResult
+     (queue : access Adasdl3.AsyncIOQueue; outcome : access Adasdl3.AsyncIOOutcome)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetAsyncIOResult";
+   function WaitAsyncIOResult
+     (queue : access Adasdl3.AsyncIOQueue; outcome : access Adasdl3.AsyncIOOutcome;
+      timeoutMS : Adasdl3.Sint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WaitAsyncIOResult";
+   procedure SignalAsyncIOQueue
+     (queue : access Adasdl3.AsyncIOQueue) with Import => True, Convention => C, External_Name => "SDL_SignalAsyncIOQueue";
+   function LoadFileAsync
+     (file : Adasdl3.C_String; queue : access Adasdl3.AsyncIOQueue; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_LoadFileAsync";
 
 end Adasdl3.Async_IO;

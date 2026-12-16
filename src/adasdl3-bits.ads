@@ -4,8 +4,8 @@
 package Adasdl3.Bits is
 
 
-   --  Header-only inline helpers from SDL_bits.h.
-   function SDL_MostSignificantBitIndex32 (x : Uint32) return C_Int;
-   function SDL_HasExactlyOneBitSet32 (x : Uint32) return Bool;
+   --  Header-only inline helpers from bits.h.
+   function MostSignificantBitIndex32 (x : Uint32) return C_Int;
+   function HasExactlyOneBitSet32 (x : Uint32) return Bool;
 
 end Adasdl3.Bits;

@@ -3,51 +3,51 @@
 
 package Adasdl3.Atomic is
 
-   function SDL_TryLockSpinlock
-     (lock : access SDL_SpinLock)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_TryLockSpinlock";
-   procedure SDL_LockSpinlock
-     (lock : access SDL_SpinLock) with Import => True, Convention => C, External_Name => "SDL_LockSpinlock";
-   procedure SDL_UnlockSpinlock
-     (lock : access SDL_SpinLock) with Import => True, Convention => C, External_Name => "SDL_UnlockSpinlock";
-   procedure SDL_MemoryBarrierReleaseFunction with Import => True, Convention => C, External_Name => "SDL_MemoryBarrierReleaseFunction";
-   procedure SDL_MemoryBarrierAcquireFunction with Import => True, Convention => C, External_Name => "SDL_MemoryBarrierAcquireFunction";
-   function SDL_CompareAndSwapAtomicInt
-     (a : access SDL_AtomicInt; oldval : C_Int; newval : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CompareAndSwapAtomicInt";
-   function SDL_SetAtomicInt
-     (a : access SDL_AtomicInt; v : C_Int)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_SetAtomicInt";
-   function SDL_GetAtomicInt
-     (a : access SDL_AtomicInt)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetAtomicInt";
-   function SDL_AddAtomicInt
-     (a : access SDL_AtomicInt; v : C_Int)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_AddAtomicInt";
-   function SDL_CompareAndSwapAtomicU32
-     (a : access SDL_AtomicU32; oldval : Uint32; newval : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CompareAndSwapAtomicU32";
-   function SDL_SetAtomicU32
-     (a : access SDL_AtomicU32; v : Uint32)
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_SetAtomicU32";
-   function SDL_GetAtomicU32
-     (a : access SDL_AtomicU32)
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_GetAtomicU32";
-   function SDL_AddAtomicU32
-     (a : access SDL_AtomicU32; v : C_Int)
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_AddAtomicU32";
-   function SDL_CompareAndSwapAtomicPointer
-     (a : Void_Pointer; oldval : Void_Pointer; newval : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CompareAndSwapAtomicPointer";
-   function SDL_SetAtomicPointer
-     (a : Void_Pointer; v : Void_Pointer)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_SetAtomicPointer";
-   function SDL_GetAtomicPointer
-     (a : Void_Pointer)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetAtomicPointer";
+   function TryLockSpinlock
+     (lock : access Adasdl3.SpinLock)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_TryLockSpinlock";
+   procedure LockSpinlock
+     (lock : access Adasdl3.SpinLock) with Import => True, Convention => C, External_Name => "SDL_LockSpinlock";
+   procedure UnlockSpinlock
+     (lock : access Adasdl3.SpinLock) with Import => True, Convention => C, External_Name => "SDL_UnlockSpinlock";
+   procedure MemoryBarrierReleaseFunction with Import => True, Convention => C, External_Name => "SDL_MemoryBarrierReleaseFunction";
+   procedure MemoryBarrierAcquireFunction with Import => True, Convention => C, External_Name => "SDL_MemoryBarrierAcquireFunction";
+   function CompareAndSwapAtomicInt
+     (a : access Adasdl3.AtomicInt; oldval : Adasdl3.C_Int; newval : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CompareAndSwapAtomicInt";
+   function SetAtomicInt
+     (a : access Adasdl3.AtomicInt; v : Adasdl3.C_Int)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_SetAtomicInt";
+   function GetAtomicInt
+     (a : access Adasdl3.AtomicInt)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetAtomicInt";
+   function AddAtomicInt
+     (a : access Adasdl3.AtomicInt; v : Adasdl3.C_Int)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_AddAtomicInt";
+   function CompareAndSwapAtomicU32
+     (a : access Adasdl3.AtomicU32; oldval : Adasdl3.Uint32; newval : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CompareAndSwapAtomicU32";
+   function SetAtomicU32
+     (a : access Adasdl3.AtomicU32; v : Adasdl3.Uint32)
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_SetAtomicU32";
+   function GetAtomicU32
+     (a : access Adasdl3.AtomicU32)
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_GetAtomicU32";
+   function AddAtomicU32
+     (a : access Adasdl3.AtomicU32; v : Adasdl3.C_Int)
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_AddAtomicU32";
+   function CompareAndSwapAtomicPointer
+     (a : Adasdl3.Void_Pointer; oldval : Adasdl3.Void_Pointer; newval : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CompareAndSwapAtomicPointer";
+   function SetAtomicPointer
+     (a : Adasdl3.Void_Pointer; v : Adasdl3.Void_Pointer)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_SetAtomicPointer";
+   function GetAtomicPointer
+     (a : Adasdl3.Void_Pointer)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetAtomicPointer";
 
-   --  Reference-count macros from SDL_atomic.h.
-   function SDL_AtomicIncRef (a : access SDL_AtomicInt) return C_Int;
-   function SDL_AtomicDecRef (a : access SDL_AtomicInt) return Bool;
+   --  Reference-count macros from atomic.h.
+   function AtomicIncRef (a : access AtomicInt) return C_Int;
+   function AtomicDecRef (a : access AtomicInt) return Bool;
 
 end Adasdl3.Atomic;

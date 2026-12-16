@@ -3,73 +3,73 @@
 
 package Adasdl3.Keyboard is
 
-   function SDL_HasKeyboard
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasKeyboard";
-   function SDL_GetKeyboards
-     (count : access C_Int)
-     return SDL_KeyboardID_Access with Import => True, Convention => C, External_Name => "SDL_GetKeyboards";
-   function SDL_GetKeyboardNameForID
-     (instance_id : SDL_KeyboardID)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetKeyboardNameForID";
-   function SDL_GetKeyboardFocus
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_GetKeyboardFocus";
-   function SDL_GetKeyboardState
-     (numkeys : access C_Int)
-     return Bool_Access with Import => True, Convention => C, External_Name => "SDL_GetKeyboardState";
-   procedure SDL_ResetKeyboard with Import => True, Convention => C, External_Name => "SDL_ResetKeyboard";
-   function SDL_GetModState
-     return SDL_Keymod with Import => True, Convention => C, External_Name => "SDL_GetModState";
-   procedure SDL_SetModState
-     (modstate : SDL_Keymod) with Import => True, Convention => C, External_Name => "SDL_SetModState";
-   function SDL_GetKeyFromScancode
-     (scancode : SDL_Scancode; modstate : SDL_Keymod; key_event : Bool)
-     return SDL_Keycode with Import => True, Convention => C, External_Name => "SDL_GetKeyFromScancode";
-   function SDL_GetScancodeFromKey
-     (key : SDL_Keycode; modstate : access SDL_Keymod)
-     return SDL_Scancode with Import => True, Convention => C, External_Name => "SDL_GetScancodeFromKey";
-   function SDL_SetScancodeName
-     (scancode : SDL_Scancode; name : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetScancodeName";
-   function SDL_GetScancodeName
-     (scancode : SDL_Scancode)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetScancodeName";
-   function SDL_GetScancodeFromName
-     (name : C_String)
-     return SDL_Scancode with Import => True, Convention => C, External_Name => "SDL_GetScancodeFromName";
-   function SDL_GetKeyName
-     (key : SDL_Keycode)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetKeyName";
-   function SDL_GetKeyFromName
-     (name : C_String)
-     return SDL_Keycode with Import => True, Convention => C, External_Name => "SDL_GetKeyFromName";
-   function SDL_StartTextInput
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_StartTextInput";
-   function SDL_StartTextInputWithProperties
-     (window : access SDL_Window; props : SDL_PropertiesID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_StartTextInputWithProperties";
-   function SDL_TextInputActive
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_TextInputActive";
-   function SDL_StopTextInput
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_StopTextInput";
-   function SDL_ClearComposition
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ClearComposition";
-   function SDL_SetTextInputArea
-     (window : access SDL_Window; rect : access constant SDL_Rect; cursor : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetTextInputArea";
-   function SDL_GetTextInputArea
-     (window : access SDL_Window; rect : access SDL_Rect; cursor : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetTextInputArea";
-   function SDL_HasScreenKeyboardSupport
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasScreenKeyboardSupport";
-   function SDL_ScreenKeyboardShown
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ScreenKeyboardShown";
+   function HasKeyboard
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasKeyboard";
+   function GetKeyboards
+     (count : access Adasdl3.C_Int)
+     return Adasdl3.KeyboardID_Access with Import => True, Convention => C, External_Name => "SDL_GetKeyboards";
+   function GetKeyboardNameForID
+     (instance_id : Adasdl3.KeyboardID)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetKeyboardNameForID";
+   function GetKeyboardFocus
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_GetKeyboardFocus";
+   function GetKeyboardState
+     (numkeys : access Adasdl3.C_Int)
+     return Adasdl3.Bool_Access with Import => True, Convention => C, External_Name => "SDL_GetKeyboardState";
+   procedure ResetKeyboard with Import => True, Convention => C, External_Name => "SDL_ResetKeyboard";
+   function GetModState
+     return Adasdl3.Keymod with Import => True, Convention => C, External_Name => "SDL_GetModState";
+   procedure SetModState
+     (modstate : Adasdl3.Keymod) with Import => True, Convention => C, External_Name => "SDL_SetModState";
+   function GetKeyFromScancode
+     (scancode : Adasdl3.Scancode; modstate : Adasdl3.Keymod; key_event : Adasdl3.Bool)
+     return Adasdl3.Keycode with Import => True, Convention => C, External_Name => "SDL_GetKeyFromScancode";
+   function GetScancodeFromKey
+     (key : Adasdl3.Keycode; modstate : access Adasdl3.Keymod)
+     return Adasdl3.Scancode with Import => True, Convention => C, External_Name => "SDL_GetScancodeFromKey";
+   function SetScancodeName
+     (scancode : Adasdl3.Scancode; name : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetScancodeName";
+   function GetScancodeName
+     (scancode : Adasdl3.Scancode)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetScancodeName";
+   function GetScancodeFromName
+     (name : Adasdl3.C_String)
+     return Adasdl3.Scancode with Import => True, Convention => C, External_Name => "SDL_GetScancodeFromName";
+   function GetKeyName
+     (key : Adasdl3.Keycode)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetKeyName";
+   function GetKeyFromName
+     (name : Adasdl3.C_String)
+     return Adasdl3.Keycode with Import => True, Convention => C, External_Name => "SDL_GetKeyFromName";
+   function StartTextInput
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_StartTextInput";
+   function StartTextInputWithProperties
+     (window : access Adasdl3.Window; props : Adasdl3.PropertiesID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_StartTextInputWithProperties";
+   function TextInputActive
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_TextInputActive";
+   function StopTextInput
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_StopTextInput";
+   function ClearComposition
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ClearComposition";
+   function SetTextInputArea
+     (window : access Adasdl3.Window; rect : access constant Adasdl3.Rect; cursor : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetTextInputArea";
+   function GetTextInputArea
+     (window : access Adasdl3.Window; rect : access Adasdl3.Rect; cursor : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetTextInputArea";
+   function HasScreenKeyboardSupport
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasScreenKeyboardSupport";
+   function ScreenKeyboardShown
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ScreenKeyboardShown";
 
-   --  Scancode-to-keycode macro from SDL_keycode.h.
-   function SDL_SCANCODE_TO_KEYCODE (X : SDL_Scancode) return SDL_Keycode;
+   --  Scancode-to-keycode macro from keycode.h.
+   function SCANCODE_TO_KEYCODE (X : Scancode) return Keycode;
 
 end Adasdl3.Keyboard;

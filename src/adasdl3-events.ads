@@ -3,58 +3,58 @@
 
 package Adasdl3.Events is
 
-   procedure SDL_PumpEvents with Import => True, Convention => C, External_Name => "SDL_PumpEvents";
-   function SDL_PeepEvents
-     (events : access SDL_Event; numevents : C_Int; action : SDL_EventAction; minType : Uint32;
-      maxType : Uint32)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_PeepEvents";
-   function SDL_HasEvent
-     (type_v : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasEvent";
-   function SDL_HasEvents
-     (minType : Uint32; maxType : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasEvents";
-   procedure SDL_FlushEvent
-     (type_v : Uint32) with Import => True, Convention => C, External_Name => "SDL_FlushEvent";
-   procedure SDL_FlushEvents
-     (minType : Uint32; maxType : Uint32) with Import => True, Convention => C, External_Name => "SDL_FlushEvents";
-   function SDL_PollEvent
-     (event : access SDL_Event)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_PollEvent";
-   function SDL_WaitEvent
-     (event : access SDL_Event)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WaitEvent";
-   function SDL_WaitEventTimeout
-     (event : access SDL_Event; timeoutMS : Sint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WaitEventTimeout";
-   function SDL_PushEvent
-     (event : access SDL_Event)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_PushEvent";
-   procedure SDL_SetEventFilter
-     (filter : SDL_EventFilter; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_SetEventFilter";
-   function SDL_GetEventFilter
-     (filter : access SDL_EventFilter; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetEventFilter";
-   function SDL_AddEventWatch
-     (filter : SDL_EventFilter; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_AddEventWatch";
-   procedure SDL_RemoveEventWatch
-     (filter : SDL_EventFilter; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_RemoveEventWatch";
-   procedure SDL_FilterEvents
-     (filter : SDL_EventFilter; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_FilterEvents";
-   procedure SDL_SetEventEnabled
-     (type_v : Uint32; enabled : Bool) with Import => True, Convention => C, External_Name => "SDL_SetEventEnabled";
-   function SDL_EventEnabled
-     (type_v : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_EventEnabled";
-   function SDL_RegisterEvents
-     (numevents : C_Int)
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_RegisterEvents";
-   function SDL_GetWindowFromEvent
-     (event : access constant SDL_Event)
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowFromEvent";
-   function SDL_GetEventDescription
-     (event : access constant SDL_Event; buf : C_String; buflen : C_Int)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetEventDescription";
+   procedure PumpEvents with Import => True, Convention => C, External_Name => "SDL_PumpEvents";
+   function PeepEvents
+     (events : access Adasdl3.Event; numevents : Adasdl3.C_Int; action : Adasdl3.EventAction;
+      minType : Adasdl3.Uint32; maxType : Adasdl3.Uint32)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_PeepEvents";
+   function HasEvent
+     (type_v : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasEvent";
+   function HasEvents
+     (minType : Adasdl3.Uint32; maxType : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasEvents";
+   procedure FlushEvent
+     (type_v : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_FlushEvent";
+   procedure FlushEvents
+     (minType : Adasdl3.Uint32; maxType : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_FlushEvents";
+   function PollEvent
+     (event : access Adasdl3.Event)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_PollEvent";
+   function WaitEvent
+     (event : access Adasdl3.Event)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WaitEvent";
+   function WaitEventTimeout
+     (event : access Adasdl3.Event; timeoutMS : Adasdl3.Sint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WaitEventTimeout";
+   function PushEvent
+     (event : access Adasdl3.Event)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_PushEvent";
+   procedure SetEventFilter
+     (filter : Adasdl3.EventFilter; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_SetEventFilter";
+   function GetEventFilter
+     (filter : access Adasdl3.EventFilter; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetEventFilter";
+   function AddEventWatch
+     (filter : Adasdl3.EventFilter; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_AddEventWatch";
+   procedure RemoveEventWatch
+     (filter : Adasdl3.EventFilter; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_RemoveEventWatch";
+   procedure FilterEvents
+     (filter : Adasdl3.EventFilter; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_FilterEvents";
+   procedure SetEventEnabled
+     (type_v : Adasdl3.Uint32; enabled : Adasdl3.Bool) with Import => True, Convention => C, External_Name => "SDL_SetEventEnabled";
+   function EventEnabled
+     (type_v : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_EventEnabled";
+   function RegisterEvents
+     (numevents : Adasdl3.C_Int)
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_RegisterEvents";
+   function GetWindowFromEvent
+     (event : access constant Adasdl3.Event)
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowFromEvent";
+   function GetEventDescription
+     (event : access constant Adasdl3.Event; buf : Adasdl3.C_String; buflen : Adasdl3.C_Int)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetEventDescription";
 
 end Adasdl3.Events;

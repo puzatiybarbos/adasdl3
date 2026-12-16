@@ -3,8 +3,8 @@
 
 package Adasdl3.Pen is
 
-   function SDL_GetPenDeviceType
-     (instance_id : SDL_PenID)
-     return SDL_PenDeviceType with Import => True, Convention => C, External_Name => "SDL_GetPenDeviceType";
+   function GetPenDeviceType
+     (instance_id : Adasdl3.PenID)
+     return Adasdl3.PenDeviceType with Import => True, Convention => C, External_Name => "SDL_GetPenDeviceType";
 
 end Adasdl3.Pen;

@@ -3,72 +3,73 @@
 
 package Adasdl3.Mouse is
 
-   function SDL_HasMouse
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasMouse";
-   function SDL_GetMice
-     (count : access C_Int)
-     return SDL_MouseID_Access with Import => True, Convention => C, External_Name => "SDL_GetMice";
-   function SDL_GetMouseNameForID
-     (instance_id : SDL_MouseID)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetMouseNameForID";
-   function SDL_GetMouseFocus
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_GetMouseFocus";
-   function SDL_GetMouseState
-     (x : access C_Float; y : access C_Float)
-     return SDL_MouseButtonFlags with Import => True, Convention => C, External_Name => "SDL_GetMouseState";
-   function SDL_GetGlobalMouseState
-     (x : access C_Float; y : access C_Float)
-     return SDL_MouseButtonFlags with Import => True, Convention => C, External_Name => "SDL_GetGlobalMouseState";
-   function SDL_GetRelativeMouseState
-     (x : access C_Float; y : access C_Float)
-     return SDL_MouseButtonFlags with Import => True, Convention => C, External_Name => "SDL_GetRelativeMouseState";
-   procedure SDL_WarpMouseInWindow
-     (window : access SDL_Window; x : C_Float; y : C_Float) with Import => True, Convention => C, External_Name => "SDL_WarpMouseInWindow";
-   function SDL_WarpMouseGlobal
-     (x : C_Float; y : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WarpMouseGlobal";
-   function SDL_SetRelativeMouseTransform
-     (callback : SDL_MouseMotionTransformCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRelativeMouseTransform";
-   function SDL_SetWindowRelativeMouseMode
-     (window : access SDL_Window; enabled : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowRelativeMouseMode";
-   function SDL_GetWindowRelativeMouseMode
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowRelativeMouseMode";
-   function SDL_CaptureMouse
-     (enabled : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CaptureMouse";
-   function SDL_CreateCursor
-     (data : access constant Uint8; mask : access constant Uint8; w : C_Int; h : C_Int;
-      hot_x : C_Int; hot_y : C_Int)
-     return SDL_Cursor_Access with Import => True, Convention => C, External_Name => "SDL_CreateCursor";
-   function SDL_CreateColorCursor
-     (surface : access SDL_Surface; hot_x : C_Int; hot_y : C_Int)
-     return SDL_Cursor_Access with Import => True, Convention => C, External_Name => "SDL_CreateColorCursor";
-   function SDL_CreateAnimatedCursor
-     (frames : access SDL_CursorFrameInfo; frame_count : C_Int; hot_x : C_Int; hot_y : C_Int)
-     return SDL_Cursor_Access with Import => True, Convention => C, External_Name => "SDL_CreateAnimatedCursor";
-   function SDL_CreateSystemCursor
-     (id : SDL_SystemCursor)
-     return SDL_Cursor_Access with Import => True, Convention => C, External_Name => "SDL_CreateSystemCursor";
-   function SDL_SetCursor
-     (cursor : access SDL_Cursor)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetCursor";
-   function SDL_GetCursor
-     return SDL_Cursor_Access with Import => True, Convention => C, External_Name => "SDL_GetCursor";
-   function SDL_GetDefaultCursor
-     return SDL_Cursor_Access with Import => True, Convention => C, External_Name => "SDL_GetDefaultCursor";
-   procedure SDL_DestroyCursor
-     (cursor : access SDL_Cursor) with Import => True, Convention => C, External_Name => "SDL_DestroyCursor";
-   function SDL_ShowCursor
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ShowCursor";
-   function SDL_HideCursor
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HideCursor";
-   function SDL_CursorVisible
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CursorVisible";
+   function HasMouse
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasMouse";
+   function GetMice
+     (count : access Adasdl3.C_Int)
+     return Adasdl3.MouseID_Access with Import => True, Convention => C, External_Name => "SDL_GetMice";
+   function GetMouseNameForID
+     (instance_id : Adasdl3.MouseID)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetMouseNameForID";
+   function GetMouseFocus
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_GetMouseFocus";
+   function GetMouseState
+     (x : access Adasdl3.C_Float; y : access Adasdl3.C_Float)
+     return Adasdl3.MouseButtonFlags with Import => True, Convention => C, External_Name => "SDL_GetMouseState";
+   function GetGlobalMouseState
+     (x : access Adasdl3.C_Float; y : access Adasdl3.C_Float)
+     return Adasdl3.MouseButtonFlags with Import => True, Convention => C, External_Name => "SDL_GetGlobalMouseState";
+   function GetRelativeMouseState
+     (x : access Adasdl3.C_Float; y : access Adasdl3.C_Float)
+     return Adasdl3.MouseButtonFlags with Import => True, Convention => C, External_Name => "SDL_GetRelativeMouseState";
+   procedure WarpMouseInWindow
+     (window : access Adasdl3.Window; x : Adasdl3.C_Float; y : Adasdl3.C_Float) with Import => True, Convention => C, External_Name => "SDL_WarpMouseInWindow";
+   function WarpMouseGlobal
+     (x : Adasdl3.C_Float; y : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WarpMouseGlobal";
+   function SetRelativeMouseTransform
+     (callback : Adasdl3.MouseMotionTransformCallback; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRelativeMouseTransform";
+   function SetWindowRelativeMouseMode
+     (window : access Adasdl3.Window; enabled : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowRelativeMouseMode";
+   function GetWindowRelativeMouseMode
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowRelativeMouseMode";
+   function CaptureMouse
+     (enabled : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CaptureMouse";
+   function CreateCursor
+     (data : access constant Adasdl3.Uint8; mask : access constant Adasdl3.Uint8; w : Adasdl3.C_Int;
+      h : Adasdl3.C_Int; hot_x : Adasdl3.C_Int; hot_y : Adasdl3.C_Int)
+     return Adasdl3.Cursor_Access with Import => True, Convention => C, External_Name => "SDL_CreateCursor";
+   function CreateColorCursor
+     (surface : access Adasdl3.Surface; hot_x : Adasdl3.C_Int; hot_y : Adasdl3.C_Int)
+     return Adasdl3.Cursor_Access with Import => True, Convention => C, External_Name => "SDL_CreateColorCursor";
+   function CreateAnimatedCursor
+     (frames : access Adasdl3.CursorFrameInfo; frame_count : Adasdl3.C_Int; hot_x : Adasdl3.C_Int;
+      hot_y : Adasdl3.C_Int)
+     return Adasdl3.Cursor_Access with Import => True, Convention => C, External_Name => "SDL_CreateAnimatedCursor";
+   function CreateSystemCursor
+     (id : Adasdl3.SystemCursor)
+     return Adasdl3.Cursor_Access with Import => True, Convention => C, External_Name => "SDL_CreateSystemCursor";
+   function SetCursor
+     (cursor : access Adasdl3.Cursor)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetCursor";
+   function GetCursor
+     return Adasdl3.Cursor_Access with Import => True, Convention => C, External_Name => "SDL_GetCursor";
+   function GetDefaultCursor
+     return Adasdl3.Cursor_Access with Import => True, Convention => C, External_Name => "SDL_GetDefaultCursor";
+   procedure DestroyCursor
+     (cursor : access Adasdl3.Cursor) with Import => True, Convention => C, External_Name => "SDL_DestroyCursor";
+   function ShowCursor
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ShowCursor";
+   function HideCursor
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HideCursor";
+   function CursorVisible
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CursorVisible";
 
-   --  Button-mask macro from SDL_mouse.h.
-   function SDL_BUTTON_MASK (X : Uint32) return Uint32;
+   --  Button-mask macro from mouse.h.
+   function BUTTON_MASK (X : Uint32) return Uint32;
 
 end Adasdl3.Mouse;

@@ -3,14 +3,14 @@
 
 package Adasdl3.Error is
 
-   function SDL_OutOfMemory
-     return Bool with Import => True, Convention => C, External_Name => "SDL_OutOfMemory";
-   function SDL_GetError
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetError";
-   function SDL_ClearError
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ClearError";
+   function OutOfMemory
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_OutOfMemory";
+   function GetError
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetError";
+   function ClearError
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ClearError";
 
-   --  Convenience wrapper around the variadic SDL_SetError().
-   function SDL_SetError (Message : String) return Bool;
+   --  Convenience wrapper around the variadic SetError().
+   function SetError (Message : String) return Bool;
 
 end Adasdl3.Error;

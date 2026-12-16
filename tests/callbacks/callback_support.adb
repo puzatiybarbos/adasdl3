@@ -1,8 +1,10 @@
 package body Callback_Support is
 
+   use Adasdl3;
+
    function Timer_Cb
      (userdata : Adasdl3.Void_Pointer;
-      timerID : Adasdl3.SDL_TimerID;
+      timerID : Adasdl3.TimerID;
       interval : Adasdl3.Uint32) return Adasdl3.Uint32
    is
       pragma Unreferenced (userdata, timerID);
@@ -24,7 +26,7 @@ package body Callback_Support is
 
    function Filter_Cb
      (userdata : Adasdl3.Void_Pointer;
-      event : access Adasdl3.SDL_Event) return Adasdl3.Bool
+      event : access Adasdl3.Event) return Adasdl3.Bool
    is
       pragma Unreferenced (userdata, event);
    begin

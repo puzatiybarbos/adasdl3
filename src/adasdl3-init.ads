@@ -3,31 +3,32 @@
 
 package Adasdl3.Init is
 
-   function SDL_Init
-     (flags : SDL_InitFlags)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_Init";
-   function SDL_InitSubSystem
-     (flags : SDL_InitFlags)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_InitSubSystem";
-   procedure SDL_QuitSubSystem
-     (flags : SDL_InitFlags) with Import => True, Convention => C, External_Name => "SDL_QuitSubSystem";
-   function SDL_WasInit
-     (flags : SDL_InitFlags)
-     return SDL_InitFlags with Import => True, Convention => C, External_Name => "SDL_WasInit";
-   procedure SDL_Quit with Import => True, Convention => C, External_Name => "SDL_Quit";
-   function SDL_IsMainThread
-     return Bool with Import => True, Convention => C, External_Name => "SDL_IsMainThread";
-   function SDL_RunOnMainThread
-     (callback : SDL_MainThreadCallback; userdata : Void_Pointer; wait_complete : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RunOnMainThread";
-   function SDL_SetAppMetadata
-     (appname : C_String; appversion : C_String; appidentifier : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAppMetadata";
-   function SDL_SetAppMetadataProperty
-     (name : C_String; value : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAppMetadataProperty";
-   function SDL_GetAppMetadataProperty
-     (name : C_String)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetAppMetadataProperty";
+   function Init
+     (flags : Adasdl3.InitFlags)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_Init";
+   function InitSubSystem
+     (flags : Adasdl3.InitFlags)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_InitSubSystem";
+   procedure QuitSubSystem
+     (flags : Adasdl3.InitFlags) with Import => True, Convention => C, External_Name => "SDL_QuitSubSystem";
+   function WasInit
+     (flags : Adasdl3.InitFlags)
+     return Adasdl3.InitFlags with Import => True, Convention => C, External_Name => "SDL_WasInit";
+   procedure Quit with Import => True, Convention => C, External_Name => "SDL_Quit";
+   function IsMainThread
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_IsMainThread";
+   function RunOnMainThread
+     (callback : Adasdl3.MainThreadCallback; userdata : Adasdl3.Void_Pointer;
+      wait_complete : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RunOnMainThread";
+   function SetAppMetadata
+     (appname : Adasdl3.C_String; appversion : Adasdl3.C_String; appidentifier : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAppMetadata";
+   function SetAppMetadataProperty
+     (name : Adasdl3.C_String; value : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAppMetadataProperty";
+   function GetAppMetadataProperty
+     (name : Adasdl3.C_String)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetAppMetadataProperty";
 
 end Adasdl3.Init;

@@ -3,24 +3,26 @@
 
 package Adasdl3.Vulkan is
 
-   function SDL_Vulkan_LoadLibrary
-     (path : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_Vulkan_LoadLibrary";
-   function SDL_Vulkan_GetVkGetInstanceProcAddr
-     return SDL_FunctionPointer with Import => True, Convention => C, External_Name => "SDL_Vulkan_GetVkGetInstanceProcAddr";
-   procedure SDL_Vulkan_UnloadLibrary with Import => True, Convention => C, External_Name => "SDL_Vulkan_UnloadLibrary";
-   function SDL_Vulkan_GetInstanceExtensions
-     (count : access Uint32)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_Vulkan_GetInstanceExtensions";
-   function SDL_Vulkan_CreateSurface
-     (window : access SDL_Window; instance : VkInstance;
-      allocator : access constant VkAllocationCallbacks; surface : access VkSurfaceKHR)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_Vulkan_CreateSurface";
-   procedure SDL_Vulkan_DestroySurface
-     (instance : VkInstance; surface : VkSurfaceKHR;
-      allocator : access constant VkAllocationCallbacks) with Import => True, Convention => C, External_Name => "SDL_Vulkan_DestroySurface";
-   function SDL_Vulkan_GetPresentationSupport
-     (instance : VkInstance; physicalDevice : VkPhysicalDevice; queueFamilyIndex : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_Vulkan_GetPresentationSupport";
+   function Vulkan_LoadLibrary
+     (path : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_Vulkan_LoadLibrary";
+   function Vulkan_GetVkGetInstanceProcAddr
+     return Adasdl3.FunctionPointer with Import => True, Convention => C, External_Name => "SDL_Vulkan_GetVkGetInstanceProcAddr";
+   procedure Vulkan_UnloadLibrary with Import => True, Convention => C, External_Name => "SDL_Vulkan_UnloadLibrary";
+   function Vulkan_GetInstanceExtensions
+     (count : access Adasdl3.Uint32)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_Vulkan_GetInstanceExtensions";
+   function Vulkan_CreateSurface
+     (window : access Adasdl3.Window; instance : Adasdl3.VkInstance;
+      allocator : access constant Adasdl3.VkAllocationCallbacks;
+      surface : access Adasdl3.VkSurfaceKHR)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_Vulkan_CreateSurface";
+   procedure Vulkan_DestroySurface
+     (instance : Adasdl3.VkInstance; surface : Adasdl3.VkSurfaceKHR;
+      allocator : access constant Adasdl3.VkAllocationCallbacks) with Import => True, Convention => C, External_Name => "SDL_Vulkan_DestroySurface";
+   function Vulkan_GetPresentationSupport
+     (instance : Adasdl3.VkInstance; physicalDevice : Adasdl3.VkPhysicalDevice;
+      queueFamilyIndex : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_Vulkan_GetPresentationSupport";
 
 end Adasdl3.Vulkan;

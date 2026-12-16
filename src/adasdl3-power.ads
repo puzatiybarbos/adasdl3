@@ -3,8 +3,8 @@
 
 package Adasdl3.Power is
 
-   function SDL_GetPowerInfo
-     (seconds : access C_Int; percent : access C_Int)
-     return SDL_PowerState with Import => True, Convention => C, External_Name => "SDL_GetPowerInfo";
+   function GetPowerInfo
+     (seconds : access Adasdl3.C_Int; percent : access Adasdl3.C_Int)
+     return Adasdl3.PowerState with Import => True, Convention => C, External_Name => "SDL_GetPowerInfo";
 
 end Adasdl3.Power;

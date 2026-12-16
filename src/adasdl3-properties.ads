@@ -3,65 +3,66 @@
 
 package Adasdl3.Properties is
 
-   function SDL_GetGlobalProperties
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetGlobalProperties";
-   function SDL_CreateProperties
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_CreateProperties";
-   function SDL_CopyProperties
-     (src : SDL_PropertiesID; dst : SDL_PropertiesID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CopyProperties";
-   function SDL_LockProperties
-     (props : SDL_PropertiesID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_LockProperties";
-   procedure SDL_UnlockProperties
-     (props : SDL_PropertiesID) with Import => True, Convention => C, External_Name => "SDL_UnlockProperties";
-   function SDL_SetPointerPropertyWithCleanup
-     (props : SDL_PropertiesID; name : C_String; value : Void_Pointer;
-      cleanup : SDL_CleanupPropertyCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetPointerPropertyWithCleanup";
-   function SDL_SetPointerProperty
-     (props : SDL_PropertiesID; name : C_String; value : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetPointerProperty";
-   function SDL_SetStringProperty
-     (props : SDL_PropertiesID; name : C_String; value : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetStringProperty";
-   function SDL_SetNumberProperty
-     (props : SDL_PropertiesID; name : C_String; value : Sint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetNumberProperty";
-   function SDL_SetFloatProperty
-     (props : SDL_PropertiesID; name : C_String; value : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetFloatProperty";
-   function SDL_SetBooleanProperty
-     (props : SDL_PropertiesID; name : C_String; value : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetBooleanProperty";
-   function SDL_HasProperty
-     (props : SDL_PropertiesID; name : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasProperty";
-   function SDL_GetPropertyType
-     (props : SDL_PropertiesID; name : C_String)
-     return SDL_PropertyType with Import => True, Convention => C, External_Name => "SDL_GetPropertyType";
-   function SDL_GetPointerProperty
-     (props : SDL_PropertiesID; name : C_String; default_value : Void_Pointer)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetPointerProperty";
-   function SDL_GetStringProperty
-     (props : SDL_PropertiesID; name : C_String; default_value : C_String)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetStringProperty";
-   function SDL_GetNumberProperty
-     (props : SDL_PropertiesID; name : C_String; default_value : Sint64)
-     return Sint64 with Import => True, Convention => C, External_Name => "SDL_GetNumberProperty";
-   function SDL_GetFloatProperty
-     (props : SDL_PropertiesID; name : C_String; default_value : C_Float)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetFloatProperty";
-   function SDL_GetBooleanProperty
-     (props : SDL_PropertiesID; name : C_String; default_value : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetBooleanProperty";
-   function SDL_ClearProperty
-     (props : SDL_PropertiesID; name : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ClearProperty";
-   function SDL_EnumerateProperties
-     (props : SDL_PropertiesID; callback : SDL_EnumeratePropertiesCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_EnumerateProperties";
-   procedure SDL_DestroyProperties
-     (props : SDL_PropertiesID) with Import => True, Convention => C, External_Name => "SDL_DestroyProperties";
+   function GetGlobalProperties
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetGlobalProperties";
+   function CreateProperties
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_CreateProperties";
+   function CopyProperties
+     (src : Adasdl3.PropertiesID; dst : Adasdl3.PropertiesID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CopyProperties";
+   function LockProperties
+     (props : Adasdl3.PropertiesID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_LockProperties";
+   procedure UnlockProperties
+     (props : Adasdl3.PropertiesID) with Import => True, Convention => C, External_Name => "SDL_UnlockProperties";
+   function SetPointerPropertyWithCleanup
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; value : Adasdl3.Void_Pointer;
+      cleanup : Adasdl3.CleanupPropertyCallback; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetPointerPropertyWithCleanup";
+   function SetPointerProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; value : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetPointerProperty";
+   function SetStringProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; value : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetStringProperty";
+   function SetNumberProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; value : Adasdl3.Sint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetNumberProperty";
+   function SetFloatProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; value : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetFloatProperty";
+   function SetBooleanProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; value : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetBooleanProperty";
+   function HasProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasProperty";
+   function GetPropertyType
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String)
+     return Adasdl3.PropertyType with Import => True, Convention => C, External_Name => "SDL_GetPropertyType";
+   function GetPointerProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; default_value : Adasdl3.Void_Pointer)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetPointerProperty";
+   function GetStringProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; default_value : Adasdl3.C_String)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetStringProperty";
+   function GetNumberProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; default_value : Adasdl3.Sint64)
+     return Adasdl3.Sint64 with Import => True, Convention => C, External_Name => "SDL_GetNumberProperty";
+   function GetFloatProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; default_value : Adasdl3.C_Float)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetFloatProperty";
+   function GetBooleanProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String; default_value : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetBooleanProperty";
+   function ClearProperty
+     (props : Adasdl3.PropertiesID; name : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ClearProperty";
+   function EnumerateProperties
+     (props : Adasdl3.PropertiesID; callback : Adasdl3.EnumeratePropertiesCallback;
+      userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_EnumerateProperties";
+   procedure DestroyProperties
+     (props : Adasdl3.PropertiesID) with Import => True, Convention => C, External_Name => "SDL_DestroyProperties";
 
 end Adasdl3.Properties;

@@ -8,7 +8,7 @@ package Callback_Support is
 
    function Timer_Cb
      (userdata : Adasdl3.Void_Pointer;
-      timerID : Adasdl3.SDL_TimerID;
+      timerID : Adasdl3.TimerID;
       interval : Adasdl3.Uint32) return Adasdl3.Uint32
      with Convention => C;
 
@@ -17,6 +17,6 @@ package Callback_Support is
 
    function Filter_Cb
      (userdata : Adasdl3.Void_Pointer;
-      event : access Adasdl3.SDL_Event) return Adasdl3.Bool
+      event : access Adasdl3.Event) return Adasdl3.Bool
      with Convention => C;
 end Callback_Support;

@@ -3,34 +3,34 @@
 
 package Adasdl3.Log is
 
-   procedure SDL_SetLogPriorities
-     (priority : SDL_LogPriority) with Import => True, Convention => C, External_Name => "SDL_SetLogPriorities";
-   procedure SDL_SetLogPriority
-     (category : C_Int; priority : SDL_LogPriority) with Import => True, Convention => C, External_Name => "SDL_SetLogPriority";
-   function SDL_GetLogPriority
-     (category : C_Int)
-     return SDL_LogPriority with Import => True, Convention => C, External_Name => "SDL_GetLogPriority";
-   procedure SDL_ResetLogPriorities with Import => True, Convention => C, External_Name => "SDL_ResetLogPriorities";
-   function SDL_SetLogPriorityPrefix
-     (priority : SDL_LogPriority; prefix : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetLogPriorityPrefix";
-   function SDL_GetDefaultLogOutputFunction
-     return SDL_LogOutputFunction with Import => True, Convention => C, External_Name => "SDL_GetDefaultLogOutputFunction";
-   procedure SDL_GetLogOutputFunction
-     (callback : access SDL_LogOutputFunction; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_GetLogOutputFunction";
-   procedure SDL_SetLogOutputFunction
-     (callback : SDL_LogOutputFunction; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_SetLogOutputFunction";
+   procedure SetLogPriorities
+     (priority : Adasdl3.LogPriority) with Import => True, Convention => C, External_Name => "SDL_SetLogPriorities";
+   procedure SetLogPriority
+     (category : Adasdl3.C_Int; priority : Adasdl3.LogPriority) with Import => True, Convention => C, External_Name => "SDL_SetLogPriority";
+   function GetLogPriority
+     (category : Adasdl3.C_Int)
+     return Adasdl3.LogPriority with Import => True, Convention => C, External_Name => "SDL_GetLogPriority";
+   procedure ResetLogPriorities with Import => True, Convention => C, External_Name => "SDL_ResetLogPriorities";
+   function SetLogPriorityPrefix
+     (priority : Adasdl3.LogPriority; prefix : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetLogPriorityPrefix";
+   function GetDefaultLogOutputFunction
+     return Adasdl3.LogOutputFunction with Import => True, Convention => C, External_Name => "SDL_GetDefaultLogOutputFunction";
+   procedure GetLogOutputFunction
+     (callback : access Adasdl3.LogOutputFunction; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_GetLogOutputFunction";
+   procedure SetLogOutputFunction
+     (callback : Adasdl3.LogOutputFunction; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_SetLogOutputFunction";
 
    --  String-based convenience wrappers around the variadic C logging API.
-   procedure SDL_Log (Message : String);
-   procedure SDL_LogTrace (Category : C_Int; Message : String);
-   procedure SDL_LogVerbose (Category : C_Int; Message : String);
-   procedure SDL_LogDebug (Category : C_Int; Message : String);
-   procedure SDL_LogInfo (Category : C_Int; Message : String);
-   procedure SDL_LogWarn (Category : C_Int; Message : String);
-   procedure SDL_LogError (Category : C_Int; Message : String);
-   procedure SDL_LogCritical (Category : C_Int; Message : String);
-   procedure SDL_LogMessage
-     (Category : C_Int; Priority : SDL_LogPriority; Message : String);
+   procedure Log (Message : String);
+   procedure LogTrace (Category : C_Int; Message : String);
+   procedure LogVerbose (Category : C_Int; Message : String);
+   procedure LogDebug (Category : C_Int; Message : String);
+   procedure LogInfo (Category : C_Int; Message : String);
+   procedure LogWarn (Category : C_Int; Message : String);
+   procedure LogError (Category : C_Int; Message : String);
+   procedure LogCritical (Category : C_Int; Message : String);
+   procedure LogMessage
+     (Category : C_Int; Priority : LogPriority; Message : String);
 
 end Adasdl3.Log;

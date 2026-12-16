@@ -3,193 +3,200 @@
 
 package Adasdl3.Audio is
 
-   function SDL_GetNumAudioDrivers
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumAudioDrivers";
-   function SDL_GetAudioDriver
-     (index : C_Int)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetAudioDriver";
-   function SDL_GetCurrentAudioDriver
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetCurrentAudioDriver";
-   function SDL_GetAudioPlaybackDevices
-     (count : access C_Int)
-     return SDL_AudioDeviceID_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioPlaybackDevices";
-   function SDL_GetAudioRecordingDevices
-     (count : access C_Int)
-     return SDL_AudioDeviceID_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioRecordingDevices";
-   function SDL_GetAudioDeviceName
-     (devid : SDL_AudioDeviceID)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetAudioDeviceName";
-   function SDL_GetAudioDeviceFormat
-     (devid : SDL_AudioDeviceID; spec : access SDL_AudioSpec; sample_frames : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetAudioDeviceFormat";
-   function SDL_GetAudioDeviceChannelMap
-     (devid : SDL_AudioDeviceID; count : access C_Int)
-     return C_Int_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioDeviceChannelMap";
-   function SDL_OpenAudioDevice
-     (devid : SDL_AudioDeviceID; spec : access constant SDL_AudioSpec)
-     return SDL_AudioDeviceID with Import => True, Convention => C, External_Name => "SDL_OpenAudioDevice";
-   function SDL_IsAudioDevicePhysical
-     (devid : SDL_AudioDeviceID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_IsAudioDevicePhysical";
-   function SDL_IsAudioDevicePlayback
-     (devid : SDL_AudioDeviceID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_IsAudioDevicePlayback";
-   function SDL_PauseAudioDevice
-     (devid : SDL_AudioDeviceID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_PauseAudioDevice";
-   function SDL_ResumeAudioDevice
-     (devid : SDL_AudioDeviceID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ResumeAudioDevice";
-   function SDL_AudioDevicePaused
-     (devid : SDL_AudioDeviceID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_AudioDevicePaused";
-   function SDL_GetAudioDeviceGain
-     (devid : SDL_AudioDeviceID)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetAudioDeviceGain";
-   function SDL_SetAudioDeviceGain
-     (devid : SDL_AudioDeviceID; gain : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioDeviceGain";
-   procedure SDL_CloseAudioDevice
-     (devid : SDL_AudioDeviceID) with Import => True, Convention => C, External_Name => "SDL_CloseAudioDevice";
-   function SDL_BindAudioStreams
-     (devid : SDL_AudioDeviceID; streams : Void_Pointer; num_streams : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_BindAudioStreams";
-   function SDL_BindAudioStream
-     (devid : SDL_AudioDeviceID; stream : access SDL_AudioStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_BindAudioStream";
-   procedure SDL_UnbindAudioStreams
-     (streams : Void_Pointer; num_streams : C_Int) with Import => True, Convention => C, External_Name => "SDL_UnbindAudioStreams";
-   procedure SDL_UnbindAudioStream
-     (stream : access SDL_AudioStream) with Import => True, Convention => C, External_Name => "SDL_UnbindAudioStream";
-   function SDL_GetAudioStreamDevice
-     (stream : access SDL_AudioStream)
-     return SDL_AudioDeviceID with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamDevice";
-   function SDL_CreateAudioStream
-     (src_spec : access constant SDL_AudioSpec; dst_spec : access constant SDL_AudioSpec)
-     return SDL_AudioStream_Access with Import => True, Convention => C, External_Name => "SDL_CreateAudioStream";
-   function SDL_GetAudioStreamProperties
-     (stream : access SDL_AudioStream)
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamProperties";
-   function SDL_GetAudioStreamFormat
-     (stream : access SDL_AudioStream; src_spec : access SDL_AudioSpec;
-      dst_spec : access SDL_AudioSpec)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamFormat";
-   function SDL_SetAudioStreamFormat
-     (stream : access SDL_AudioStream; src_spec : access constant SDL_AudioSpec;
-      dst_spec : access constant SDL_AudioSpec)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamFormat";
-   function SDL_GetAudioStreamFrequencyRatio
-     (stream : access SDL_AudioStream)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamFrequencyRatio";
-   function SDL_SetAudioStreamFrequencyRatio
-     (stream : access SDL_AudioStream; ratio : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamFrequencyRatio";
-   function SDL_GetAudioStreamGain
-     (stream : access SDL_AudioStream)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamGain";
-   function SDL_SetAudioStreamGain
-     (stream : access SDL_AudioStream; gain : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamGain";
-   function SDL_GetAudioStreamInputChannelMap
-     (stream : access SDL_AudioStream; count : access C_Int)
-     return C_Int_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamInputChannelMap";
-   function SDL_GetAudioStreamOutputChannelMap
-     (stream : access SDL_AudioStream; count : access C_Int)
-     return C_Int_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamOutputChannelMap";
-   function SDL_SetAudioStreamInputChannelMap
-     (stream : access SDL_AudioStream; chmap : access constant C_Int; count : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamInputChannelMap";
-   function SDL_SetAudioStreamOutputChannelMap
-     (stream : access SDL_AudioStream; chmap : access constant C_Int; count : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamOutputChannelMap";
-   function SDL_PutAudioStreamData
-     (stream : access SDL_AudioStream; buf : Void_Pointer; len : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_PutAudioStreamData";
-   function SDL_PutAudioStreamDataNoCopy
-     (stream : access SDL_AudioStream; buf : Void_Pointer; len : C_Int;
-      callback : SDL_AudioStreamDataCompleteCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_PutAudioStreamDataNoCopy";
-   function SDL_PutAudioStreamPlanarData
-     (stream : access SDL_AudioStream; channel_buffers : Void_Pointer; num_channels : C_Int;
-      num_samples : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_PutAudioStreamPlanarData";
-   function SDL_GetAudioStreamData
-     (stream : access SDL_AudioStream; buf : Void_Pointer; len : C_Int)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamData";
-   function SDL_GetAudioStreamAvailable
-     (stream : access SDL_AudioStream)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamAvailable";
-   function SDL_GetAudioStreamQueued
-     (stream : access SDL_AudioStream)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamQueued";
-   function SDL_FlushAudioStream
-     (stream : access SDL_AudioStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_FlushAudioStream";
-   function SDL_ClearAudioStream
-     (stream : access SDL_AudioStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ClearAudioStream";
-   function SDL_PauseAudioStreamDevice
-     (stream : access SDL_AudioStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_PauseAudioStreamDevice";
-   function SDL_ResumeAudioStreamDevice
-     (stream : access SDL_AudioStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ResumeAudioStreamDevice";
-   function SDL_AudioStreamDevicePaused
-     (stream : access SDL_AudioStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_AudioStreamDevicePaused";
-   function SDL_LockAudioStream
-     (stream : access SDL_AudioStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_LockAudioStream";
-   function SDL_UnlockAudioStream
-     (stream : access SDL_AudioStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_UnlockAudioStream";
-   function SDL_SetAudioStreamGetCallback
-     (stream : access SDL_AudioStream; callback : SDL_AudioStreamCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamGetCallback";
-   function SDL_SetAudioStreamPutCallback
-     (stream : access SDL_AudioStream; callback : SDL_AudioStreamCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamPutCallback";
-   procedure SDL_DestroyAudioStream
-     (stream : access SDL_AudioStream) with Import => True, Convention => C, External_Name => "SDL_DestroyAudioStream";
-   function SDL_OpenAudioDeviceStream
-     (devid : SDL_AudioDeviceID; spec : access constant SDL_AudioSpec;
-      callback : SDL_AudioStreamCallback; userdata : Void_Pointer)
-     return SDL_AudioStream_Access with Import => True, Convention => C, External_Name => "SDL_OpenAudioDeviceStream";
-   function SDL_SetAudioPostmixCallback
-     (devid : SDL_AudioDeviceID; callback : SDL_AudioPostmixCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioPostmixCallback";
-   function SDL_LoadWAV_IO
-     (src : access SDL_IOStream; closeio : Bool; spec : access SDL_AudioSpec;
-      audio_buf : Void_Pointer; audio_len : access Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_LoadWAV_IO";
-   function SDL_LoadWAV
-     (path : C_String; spec : access SDL_AudioSpec; audio_buf : Void_Pointer;
-      audio_len : access Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_LoadWAV";
-   function SDL_MixAudio
-     (dst : access Uint8; src : access constant Uint8; format : SDL_AudioFormat; len : Uint32;
-      volume : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_MixAudio";
-   function SDL_ConvertAudioSamples
-     (src_spec : access constant SDL_AudioSpec; src_data : access constant Uint8; src_len : C_Int;
-      dst_spec : access constant SDL_AudioSpec; dst_data : Void_Pointer; dst_len : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ConvertAudioSamples";
-   function SDL_GetAudioFormatName
-     (format : SDL_AudioFormat)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetAudioFormatName";
-   function SDL_GetSilenceValueForFormat
-     (format : SDL_AudioFormat)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetSilenceValueForFormat";
+   function GetNumAudioDrivers
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumAudioDrivers";
+   function GetAudioDriver
+     (index : Adasdl3.C_Int)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetAudioDriver";
+   function GetCurrentAudioDriver
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetCurrentAudioDriver";
+   function GetAudioPlaybackDevices
+     (count : access Adasdl3.C_Int)
+     return Adasdl3.AudioDeviceID_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioPlaybackDevices";
+   function GetAudioRecordingDevices
+     (count : access Adasdl3.C_Int)
+     return Adasdl3.AudioDeviceID_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioRecordingDevices";
+   function GetAudioDeviceName
+     (devid : Adasdl3.AudioDeviceID)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetAudioDeviceName";
+   function GetAudioDeviceFormat
+     (devid : Adasdl3.AudioDeviceID; spec : access Adasdl3.AudioSpec;
+      sample_frames : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetAudioDeviceFormat";
+   function GetAudioDeviceChannelMap
+     (devid : Adasdl3.AudioDeviceID; count : access Adasdl3.C_Int)
+     return Adasdl3.C_Int_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioDeviceChannelMap";
+   function OpenAudioDevice
+     (devid : Adasdl3.AudioDeviceID; spec : access constant Adasdl3.AudioSpec)
+     return Adasdl3.AudioDeviceID with Import => True, Convention => C, External_Name => "SDL_OpenAudioDevice";
+   function IsAudioDevicePhysical
+     (devid : Adasdl3.AudioDeviceID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_IsAudioDevicePhysical";
+   function IsAudioDevicePlayback
+     (devid : Adasdl3.AudioDeviceID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_IsAudioDevicePlayback";
+   function PauseAudioDevice
+     (devid : Adasdl3.AudioDeviceID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_PauseAudioDevice";
+   function ResumeAudioDevice
+     (devid : Adasdl3.AudioDeviceID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ResumeAudioDevice";
+   function AudioDevicePaused
+     (devid : Adasdl3.AudioDeviceID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_AudioDevicePaused";
+   function GetAudioDeviceGain
+     (devid : Adasdl3.AudioDeviceID)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetAudioDeviceGain";
+   function SetAudioDeviceGain
+     (devid : Adasdl3.AudioDeviceID; gain : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioDeviceGain";
+   procedure CloseAudioDevice
+     (devid : Adasdl3.AudioDeviceID) with Import => True, Convention => C, External_Name => "SDL_CloseAudioDevice";
+   function BindAudioStreams
+     (devid : Adasdl3.AudioDeviceID; streams : Adasdl3.Void_Pointer; num_streams : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_BindAudioStreams";
+   function BindAudioStream
+     (devid : Adasdl3.AudioDeviceID; stream : access Adasdl3.AudioStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_BindAudioStream";
+   procedure UnbindAudioStreams
+     (streams : Adasdl3.Void_Pointer; num_streams : Adasdl3.C_Int) with Import => True, Convention => C, External_Name => "SDL_UnbindAudioStreams";
+   procedure UnbindAudioStream
+     (stream : access Adasdl3.AudioStream) with Import => True, Convention => C, External_Name => "SDL_UnbindAudioStream";
+   function GetAudioStreamDevice
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.AudioDeviceID with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamDevice";
+   function CreateAudioStream
+     (src_spec : access constant Adasdl3.AudioSpec; dst_spec : access constant Adasdl3.AudioSpec)
+     return Adasdl3.AudioStream_Access with Import => True, Convention => C, External_Name => "SDL_CreateAudioStream";
+   function GetAudioStreamProperties
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamProperties";
+   function GetAudioStreamFormat
+     (stream : access Adasdl3.AudioStream; src_spec : access Adasdl3.AudioSpec;
+      dst_spec : access Adasdl3.AudioSpec)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamFormat";
+   function SetAudioStreamFormat
+     (stream : access Adasdl3.AudioStream; src_spec : access constant Adasdl3.AudioSpec;
+      dst_spec : access constant Adasdl3.AudioSpec)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamFormat";
+   function GetAudioStreamFrequencyRatio
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamFrequencyRatio";
+   function SetAudioStreamFrequencyRatio
+     (stream : access Adasdl3.AudioStream; ratio : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamFrequencyRatio";
+   function GetAudioStreamGain
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamGain";
+   function SetAudioStreamGain
+     (stream : access Adasdl3.AudioStream; gain : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamGain";
+   function GetAudioStreamInputChannelMap
+     (stream : access Adasdl3.AudioStream; count : access Adasdl3.C_Int)
+     return Adasdl3.C_Int_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamInputChannelMap";
+   function GetAudioStreamOutputChannelMap
+     (stream : access Adasdl3.AudioStream; count : access Adasdl3.C_Int)
+     return Adasdl3.C_Int_Access with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamOutputChannelMap";
+   function SetAudioStreamInputChannelMap
+     (stream : access Adasdl3.AudioStream; chmap : access constant Adasdl3.C_Int;
+      count : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamInputChannelMap";
+   function SetAudioStreamOutputChannelMap
+     (stream : access Adasdl3.AudioStream; chmap : access constant Adasdl3.C_Int;
+      count : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamOutputChannelMap";
+   function PutAudioStreamData
+     (stream : access Adasdl3.AudioStream; buf : Adasdl3.Void_Pointer; len : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_PutAudioStreamData";
+   function PutAudioStreamDataNoCopy
+     (stream : access Adasdl3.AudioStream; buf : Adasdl3.Void_Pointer; len : Adasdl3.C_Int;
+      callback : Adasdl3.AudioStreamDataCompleteCallback; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_PutAudioStreamDataNoCopy";
+   function PutAudioStreamPlanarData
+     (stream : access Adasdl3.AudioStream; channel_buffers : Adasdl3.Void_Pointer;
+      num_channels : Adasdl3.C_Int; num_samples : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_PutAudioStreamPlanarData";
+   function GetAudioStreamData
+     (stream : access Adasdl3.AudioStream; buf : Adasdl3.Void_Pointer; len : Adasdl3.C_Int)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamData";
+   function GetAudioStreamAvailable
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamAvailable";
+   function GetAudioStreamQueued
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetAudioStreamQueued";
+   function FlushAudioStream
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_FlushAudioStream";
+   function ClearAudioStream
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ClearAudioStream";
+   function PauseAudioStreamDevice
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_PauseAudioStreamDevice";
+   function ResumeAudioStreamDevice
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ResumeAudioStreamDevice";
+   function AudioStreamDevicePaused
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_AudioStreamDevicePaused";
+   function LockAudioStream
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_LockAudioStream";
+   function UnlockAudioStream
+     (stream : access Adasdl3.AudioStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_UnlockAudioStream";
+   function SetAudioStreamGetCallback
+     (stream : access Adasdl3.AudioStream; callback : Adasdl3.AudioStreamCallback;
+      userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamGetCallback";
+   function SetAudioStreamPutCallback
+     (stream : access Adasdl3.AudioStream; callback : Adasdl3.AudioStreamCallback;
+      userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioStreamPutCallback";
+   procedure DestroyAudioStream
+     (stream : access Adasdl3.AudioStream) with Import => True, Convention => C, External_Name => "SDL_DestroyAudioStream";
+   function OpenAudioDeviceStream
+     (devid : Adasdl3.AudioDeviceID; spec : access constant Adasdl3.AudioSpec;
+      callback : Adasdl3.AudioStreamCallback; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.AudioStream_Access with Import => True, Convention => C, External_Name => "SDL_OpenAudioDeviceStream";
+   function SetAudioPostmixCallback
+     (devid : Adasdl3.AudioDeviceID; callback : Adasdl3.AudioPostmixCallback;
+      userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetAudioPostmixCallback";
+   function LoadWAV_IO
+     (src : access Adasdl3.IOStream; closeio : Adasdl3.Bool; spec : access Adasdl3.AudioSpec;
+      audio_buf : Adasdl3.Void_Pointer; audio_len : access Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_LoadWAV_IO";
+   function LoadWAV
+     (path : Adasdl3.C_String; spec : access Adasdl3.AudioSpec; audio_buf : Adasdl3.Void_Pointer;
+      audio_len : access Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_LoadWAV";
+   function MixAudio
+     (dst : access Adasdl3.Uint8; src : access constant Adasdl3.Uint8; format : Adasdl3.AudioFormat;
+      len : Adasdl3.Uint32; volume : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_MixAudio";
+   function ConvertAudioSamples
+     (src_spec : access constant Adasdl3.AudioSpec; src_data : access constant Adasdl3.Uint8;
+      src_len : Adasdl3.C_Int; dst_spec : access constant Adasdl3.AudioSpec;
+      dst_data : Adasdl3.Void_Pointer; dst_len : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ConvertAudioSamples";
+   function GetAudioFormatName
+     (format : Adasdl3.AudioFormat)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetAudioFormatName";
+   function GetSilenceValueForFormat
+     (format : Adasdl3.AudioFormat)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetSilenceValueForFormat";
 
-   --  Audio-format inspection macros from SDL_audio.h.
-   function SDL_AUDIO_BITSIZE (x : SDL_AudioFormat) return C_Int;
-   function SDL_AUDIO_BYTESIZE (x : SDL_AudioFormat) return C_Int;
-   function SDL_AUDIO_ISFLOAT (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISINT (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISSIGNED (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISUNSIGNED (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISBIGENDIAN (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISLITTLEENDIAN (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_FRAMESIZE (spec : SDL_AudioSpec) return C_Int;
+   --  Audio-format inspection macros from audio.h.
+   function AUDIO_BITSIZE (x : AudioFormat) return C_Int;
+   function AUDIO_BYTESIZE (x : AudioFormat) return C_Int;
+   function AUDIO_ISFLOAT (x : AudioFormat) return Bool;
+   function AUDIO_ISINT (x : AudioFormat) return Bool;
+   function AUDIO_ISSIGNED (x : AudioFormat) return Bool;
+   function AUDIO_ISUNSIGNED (x : AudioFormat) return Bool;
+   function AUDIO_ISBIGENDIAN (x : AudioFormat) return Bool;
+   function AUDIO_ISLITTLEENDIAN (x : AudioFormat) return Bool;
+   function AUDIO_FRAMESIZE (spec : AudioSpec) return C_Int;
 
 end Adasdl3.Audio;

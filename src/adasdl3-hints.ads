@@ -3,26 +3,26 @@
 
 package Adasdl3.Hints is
 
-   function SDL_SetHintWithPriority
-     (name : C_String; value : C_String; priority : SDL_HintPriority)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetHintWithPriority";
-   function SDL_SetHint
-     (name : C_String; value : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetHint";
-   function SDL_ResetHint
-     (name : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ResetHint";
-   procedure SDL_ResetHints with Import => True, Convention => C, External_Name => "SDL_ResetHints";
-   function SDL_GetHint
-     (name : C_String)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetHint";
-   function SDL_GetHintBoolean
-     (name : C_String; default_value : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetHintBoolean";
-   function SDL_AddHintCallback
-     (name : C_String; callback : SDL_HintCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_AddHintCallback";
-   procedure SDL_RemoveHintCallback
-     (name : C_String; callback : SDL_HintCallback; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_RemoveHintCallback";
+   function SetHintWithPriority
+     (name : Adasdl3.C_String; value : Adasdl3.C_String; priority : Adasdl3.HintPriority)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetHintWithPriority";
+   function SetHint
+     (name : Adasdl3.C_String; value : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetHint";
+   function ResetHint
+     (name : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ResetHint";
+   procedure ResetHints with Import => True, Convention => C, External_Name => "SDL_ResetHints";
+   function GetHint
+     (name : Adasdl3.C_String)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetHint";
+   function GetHintBoolean
+     (name : Adasdl3.C_String; default_value : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetHintBoolean";
+   function AddHintCallback
+     (name : Adasdl3.C_String; callback : Adasdl3.HintCallback; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_AddHintCallback";
+   procedure RemoveHintCallback
+     (name : Adasdl3.C_String; callback : Adasdl3.HintCallback; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_RemoveHintCallback";
 
 end Adasdl3.Hints;

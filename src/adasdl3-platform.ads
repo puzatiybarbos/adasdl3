@@ -3,27 +3,27 @@
 
 package Adasdl3.Platform is
 
-   function SDL_GetPlatform
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetPlatform";
-   procedure SDL_SetX11EventHook
-     (callback : SDL_X11EventHook; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_SetX11EventHook";
-   function SDL_SetLinuxThreadPriority
-     (threadID : Sint64; priority : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetLinuxThreadPriority";
-   function SDL_SetLinuxThreadPriorityAndPolicy
-     (threadID : Sint64; sdlPriority : C_Int; schedPolicy : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetLinuxThreadPriorityAndPolicy";
-   function SDL_IsTablet
-     return Bool with Import => True, Convention => C, External_Name => "SDL_IsTablet";
-   function SDL_IsTV
-     return Bool with Import => True, Convention => C, External_Name => "SDL_IsTV";
-   function SDL_GetSandbox
-     return SDL_Sandbox with Import => True, Convention => C, External_Name => "SDL_GetSandbox";
-   procedure SDL_OnApplicationWillTerminate with Import => True, Convention => C, External_Name => "SDL_OnApplicationWillTerminate";
-   procedure SDL_OnApplicationDidReceiveMemoryWarning with Import => True, Convention => C, External_Name => "SDL_OnApplicationDidReceiveMemoryWarning";
-   procedure SDL_OnApplicationWillEnterBackground with Import => True, Convention => C, External_Name => "SDL_OnApplicationWillEnterBackground";
-   procedure SDL_OnApplicationDidEnterBackground with Import => True, Convention => C, External_Name => "SDL_OnApplicationDidEnterBackground";
-   procedure SDL_OnApplicationWillEnterForeground with Import => True, Convention => C, External_Name => "SDL_OnApplicationWillEnterForeground";
-   procedure SDL_OnApplicationDidEnterForeground with Import => True, Convention => C, External_Name => "SDL_OnApplicationDidEnterForeground";
+   function GetPlatform
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetPlatform";
+   procedure SetX11EventHook
+     (callback : Adasdl3.X11EventHook; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_SetX11EventHook";
+   function SetLinuxThreadPriority
+     (threadID : Adasdl3.Sint64; priority : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetLinuxThreadPriority";
+   function SetLinuxThreadPriorityAndPolicy
+     (threadID : Adasdl3.Sint64; sdlPriority : Adasdl3.C_Int; schedPolicy : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetLinuxThreadPriorityAndPolicy";
+   function IsTablet
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_IsTablet";
+   function IsTV
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_IsTV";
+   function GetSandbox
+     return Adasdl3.Sandbox with Import => True, Convention => C, External_Name => "SDL_GetSandbox";
+   procedure OnApplicationWillTerminate with Import => True, Convention => C, External_Name => "SDL_OnApplicationWillTerminate";
+   procedure OnApplicationDidReceiveMemoryWarning with Import => True, Convention => C, External_Name => "SDL_OnApplicationDidReceiveMemoryWarning";
+   procedure OnApplicationWillEnterBackground with Import => True, Convention => C, External_Name => "SDL_OnApplicationWillEnterBackground";
+   procedure OnApplicationDidEnterBackground with Import => True, Convention => C, External_Name => "SDL_OnApplicationDidEnterBackground";
+   procedure OnApplicationWillEnterForeground with Import => True, Convention => C, External_Name => "SDL_OnApplicationWillEnterForeground";
+   procedure OnApplicationDidEnterForeground with Import => True, Convention => C, External_Name => "SDL_OnApplicationDidEnterForeground";
 
 end Adasdl3.Platform;

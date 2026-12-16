@@ -8,61 +8,61 @@ package body Adasdl3.Log is
           External_Name => "adasdl3_log_message";
 
    procedure Log_With_Priority
-     (Category : C_Int; Priority : SDL_LogPriority; Message : String)
+     (Category : C_Int; Priority : LogPriority; Message : String)
    is
       C : C_String := Interfaces.C.Strings.New_String (Message);
    begin
-      C_Log_Message (Category, C_Int (SDL_LogPriority'Enum_Rep (Priority)), C);
+      C_Log_Message (Category, C_Int (LogPriority'Enum_Rep (Priority)), C);
       Interfaces.C.Strings.Free (C);
    end Log_With_Priority;
 
-   procedure SDL_Log (Message : String) is
+   procedure Log (Message : String) is
    begin
       Log_With_Priority
-        (C_Int (SDL_LogCategory'Enum_Rep (SDL_LOG_CATEGORY_APPLICATION)),
-         SDL_LOG_PRIORITY_INFO, Message);
-   end SDL_Log;
+        (C_Int (LogCategory'Enum_Rep (LOG_CATEGORY_APPLICATION)),
+         LOG_PRIORITY_INFO, Message);
+   end Log;
 
-   procedure SDL_LogTrace (Category : C_Int; Message : String) is
+   procedure LogTrace (Category : C_Int; Message : String) is
    begin
-      Log_With_Priority (Category, SDL_LOG_PRIORITY_TRACE, Message);
-   end SDL_LogTrace;
+      Log_With_Priority (Category, LOG_PRIORITY_TRACE, Message);
+   end LogTrace;
 
-   procedure SDL_LogVerbose (Category : C_Int; Message : String) is
+   procedure LogVerbose (Category : C_Int; Message : String) is
    begin
-      Log_With_Priority (Category, SDL_LOG_PRIORITY_VERBOSE, Message);
-   end SDL_LogVerbose;
+      Log_With_Priority (Category, LOG_PRIORITY_VERBOSE, Message);
+   end LogVerbose;
 
-   procedure SDL_LogDebug (Category : C_Int; Message : String) is
+   procedure LogDebug (Category : C_Int; Message : String) is
    begin
-      Log_With_Priority (Category, SDL_LOG_PRIORITY_DEBUG, Message);
-   end SDL_LogDebug;
+      Log_With_Priority (Category, LOG_PRIORITY_DEBUG, Message);
+   end LogDebug;
 
-   procedure SDL_LogInfo (Category : C_Int; Message : String) is
+   procedure LogInfo (Category : C_Int; Message : String) is
    begin
-      Log_With_Priority (Category, SDL_LOG_PRIORITY_INFO, Message);
-   end SDL_LogInfo;
+      Log_With_Priority (Category, LOG_PRIORITY_INFO, Message);
+   end LogInfo;
 
-   procedure SDL_LogWarn (Category : C_Int; Message : String) is
+   procedure LogWarn (Category : C_Int; Message : String) is
    begin
-      Log_With_Priority (Category, SDL_LOG_PRIORITY_WARN, Message);
-   end SDL_LogWarn;
+      Log_With_Priority (Category, LOG_PRIORITY_WARN, Message);
+   end LogWarn;
 
-   procedure SDL_LogError (Category : C_Int; Message : String) is
+   procedure LogError (Category : C_Int; Message : String) is
    begin
-      Log_With_Priority (Category, SDL_LOG_PRIORITY_ERROR, Message);
-   end SDL_LogError;
+      Log_With_Priority (Category, LOG_PRIORITY_ERROR, Message);
+   end LogError;
 
-   procedure SDL_LogCritical (Category : C_Int; Message : String) is
+   procedure LogCritical (Category : C_Int; Message : String) is
    begin
-      Log_With_Priority (Category, SDL_LOG_PRIORITY_CRITICAL, Message);
-   end SDL_LogCritical;
+      Log_With_Priority (Category, LOG_PRIORITY_CRITICAL, Message);
+   end LogCritical;
 
-   procedure SDL_LogMessage
-     (Category : C_Int; Priority : SDL_LogPriority; Message : String)
+   procedure LogMessage
+     (Category : C_Int; Priority : LogPriority; Message : String)
    is
    begin
       Log_With_Priority (Category, Priority, Message);
-   end SDL_LogMessage;
+   end LogMessage;
 
 end Adasdl3.Log;

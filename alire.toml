@@ -1,0 +1,9 @@
+name = "adasdl3"
+description = ""
+version = "0.1.0-dev"
+
+authors = ["PuM"]
+maintainers = ["PuM <example@example.com>"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = ""
+tags = []

@@ -3,35 +3,36 @@
 
 package Adasdl3.Timer is
 
-   function SDL_GetTicks
-     return Uint64 with Import => True, Convention => C, External_Name => "SDL_GetTicks";
-   function SDL_GetTicksNS
-     return Uint64 with Import => True, Convention => C, External_Name => "SDL_GetTicksNS";
-   function SDL_GetPerformanceCounter
-     return Uint64 with Import => True, Convention => C, External_Name => "SDL_GetPerformanceCounter";
-   function SDL_GetPerformanceFrequency
-     return Uint64 with Import => True, Convention => C, External_Name => "SDL_GetPerformanceFrequency";
-   procedure SDL_Delay
-     (ms : Uint32) with Import => True, Convention => C, External_Name => "SDL_Delay";
-   procedure SDL_DelayNS
-     (ns : Uint64) with Import => True, Convention => C, External_Name => "SDL_DelayNS";
-   procedure SDL_DelayPrecise
-     (ns : Uint64) with Import => True, Convention => C, External_Name => "SDL_DelayPrecise";
-   function SDL_AddTimer
-     (interval : Uint32; callback : SDL_TimerCallback; userdata : Void_Pointer)
-     return SDL_TimerID with Import => True, Convention => C, External_Name => "SDL_AddTimer";
-   function SDL_AddTimerNS
-     (interval : Uint64; callback : SDL_NSTimerCallback; userdata : Void_Pointer)
-     return SDL_TimerID with Import => True, Convention => C, External_Name => "SDL_AddTimerNS";
-   function SDL_RemoveTimer
-     (id : SDL_TimerID)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RemoveTimer";
+   function GetTicks
+     return Adasdl3.Uint64 with Import => True, Convention => C, External_Name => "SDL_GetTicks";
+   function GetTicksNS
+     return Adasdl3.Uint64 with Import => True, Convention => C, External_Name => "SDL_GetTicksNS";
+   function GetPerformanceCounter
+     return Adasdl3.Uint64 with Import => True, Convention => C, External_Name => "SDL_GetPerformanceCounter";
+   function GetPerformanceFrequency
+     return Adasdl3.Uint64 with Import => True, Convention => C, External_Name => "SDL_GetPerformanceFrequency";
+   procedure Delay_v
+     (ms : Adasdl3.Uint32) with Import => True, Convention => C, External_Name => "SDL_Delay";
+   procedure DelayNS
+     (ns : Adasdl3.Uint64) with Import => True, Convention => C, External_Name => "SDL_DelayNS";
+   procedure DelayPrecise
+     (ns : Adasdl3.Uint64) with Import => True, Convention => C, External_Name => "SDL_DelayPrecise";
+   function AddTimer
+     (interval : Adasdl3.Uint32; callback : Adasdl3.TimerCallback; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.TimerID with Import => True, Convention => C, External_Name => "SDL_AddTimer";
+   function AddTimerNS
+     (interval : Adasdl3.Uint64; callback : Adasdl3.NSTimerCallback;
+      userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.TimerID with Import => True, Convention => C, External_Name => "SDL_AddTimerNS";
+   function RemoveTimer
+     (id : Adasdl3.TimerID)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RemoveTimer";
 
-   --  Time-unit conversion macros from SDL_timer.h.
-   function SDL_MS_TO_NS (MS : Uint64) return Uint64;
-   function SDL_US_TO_NS (US : Uint64) return Uint64;
-   function SDL_NS_TO_MS (NS : Uint64) return Uint64;
-   function SDL_NS_TO_US (NS : Uint64) return Uint64;
-   function SDL_NS_TO_SECONDS (NS : Uint64) return Uint64;
+   --  Time-unit conversion macros from timer.h.
+   function MS_TO_NS (MS : Uint64) return Uint64;
+   function US_TO_NS (US : Uint64) return Uint64;
+   function NS_TO_MS (NS : Uint64) return Uint64;
+   function NS_TO_US (NS : Uint64) return Uint64;
+   function NS_TO_SECONDS (NS : Uint64) return Uint64;
 
 end Adasdl3.Timer;

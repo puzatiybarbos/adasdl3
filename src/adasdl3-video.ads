@@ -3,340 +3,344 @@
 
 package Adasdl3.Video is
 
-   function SDL_GetNumVideoDrivers
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumVideoDrivers";
-   function SDL_GetVideoDriver
-     (index : C_Int)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetVideoDriver";
-   function SDL_GetCurrentVideoDriver
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetCurrentVideoDriver";
-   function SDL_GetSystemTheme
-     return SDL_SystemTheme with Import => True, Convention => C, External_Name => "SDL_GetSystemTheme";
-   function SDL_GetDisplays
-     (count : access C_Int)
-     return SDL_DisplayID_Access with Import => True, Convention => C, External_Name => "SDL_GetDisplays";
-   function SDL_GetPrimaryDisplay
-     return SDL_DisplayID with Import => True, Convention => C, External_Name => "SDL_GetPrimaryDisplay";
-   function SDL_GetDisplayProperties
-     (displayID : SDL_DisplayID)
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetDisplayProperties";
-   function SDL_GetDisplayName
-     (displayID : SDL_DisplayID)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetDisplayName";
-   function SDL_GetDisplayBounds
-     (displayID : SDL_DisplayID; rect : access SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetDisplayBounds";
-   function SDL_GetDisplayUsableBounds
-     (displayID : SDL_DisplayID; rect : access SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetDisplayUsableBounds";
-   function SDL_GetNaturalDisplayOrientation
-     (displayID : SDL_DisplayID)
-     return SDL_DisplayOrientation with Import => True, Convention => C, External_Name => "SDL_GetNaturalDisplayOrientation";
-   function SDL_GetCurrentDisplayOrientation
-     (displayID : SDL_DisplayID)
-     return SDL_DisplayOrientation with Import => True, Convention => C, External_Name => "SDL_GetCurrentDisplayOrientation";
-   function SDL_GetDisplayContentScale
-     (displayID : SDL_DisplayID)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetDisplayContentScale";
-   function SDL_GetFullscreenDisplayModes
-     (displayID : SDL_DisplayID; count : access C_Int)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetFullscreenDisplayModes";
-   function SDL_GetClosestFullscreenDisplayMode
-     (displayID : SDL_DisplayID; w : C_Int; h : C_Int; refresh_rate : C_Float;
-      include_high_density_modes : Bool; closest : access SDL_DisplayMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetClosestFullscreenDisplayMode";
-   function SDL_GetDesktopDisplayMode
-     (displayID : SDL_DisplayID)
-     return SDL_DisplayMode_Access with Import => True, Convention => C, External_Name => "SDL_GetDesktopDisplayMode";
-   function SDL_GetCurrentDisplayMode
-     (displayID : SDL_DisplayID)
-     return SDL_DisplayMode_Access with Import => True, Convention => C, External_Name => "SDL_GetCurrentDisplayMode";
-   function SDL_GetDisplayForPoint
-     (point : access constant SDL_Point)
-     return SDL_DisplayID with Import => True, Convention => C, External_Name => "SDL_GetDisplayForPoint";
-   function SDL_GetDisplayForRect
-     (rect : access constant SDL_Rect)
-     return SDL_DisplayID with Import => True, Convention => C, External_Name => "SDL_GetDisplayForRect";
-   function SDL_GetDisplayForWindow
-     (window : access SDL_Window)
-     return SDL_DisplayID with Import => True, Convention => C, External_Name => "SDL_GetDisplayForWindow";
-   function SDL_GetWindowPixelDensity
-     (window : access SDL_Window)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetWindowPixelDensity";
-   function SDL_GetWindowDisplayScale
-     (window : access SDL_Window)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetWindowDisplayScale";
-   function SDL_SetWindowFullscreenMode
-     (window : access SDL_Window; mode : access constant SDL_DisplayMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowFullscreenMode";
-   function SDL_GetWindowFullscreenMode
-     (window : access SDL_Window)
-     return SDL_DisplayMode_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowFullscreenMode";
-   function SDL_GetWindowICCProfile
-     (window : access SDL_Window; size : access C_Size_T)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetWindowICCProfile";
-   function SDL_GetWindowPixelFormat
-     (window : access SDL_Window)
-     return SDL_PixelFormat with Import => True, Convention => C, External_Name => "SDL_GetWindowPixelFormat";
-   function SDL_GetWindows
-     (count : access C_Int)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetWindows";
-   function SDL_CreateWindow
-     (title : C_String; w : C_Int; h : C_Int; flags : SDL_WindowFlags)
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_CreateWindow";
-   function SDL_CreatePopupWindow
-     (parent : access SDL_Window; offset_x : C_Int; offset_y : C_Int; w : C_Int; h : C_Int;
-      flags : SDL_WindowFlags)
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_CreatePopupWindow";
-   function SDL_CreateWindowWithProperties
-     (props : SDL_PropertiesID)
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_CreateWindowWithProperties";
-   function SDL_GetWindowID
-     (window : access SDL_Window)
-     return SDL_WindowID with Import => True, Convention => C, External_Name => "SDL_GetWindowID";
-   function SDL_GetWindowFromID
-     (id : SDL_WindowID)
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowFromID";
-   function SDL_GetWindowParent
-     (window : access SDL_Window)
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowParent";
-   function SDL_GetWindowProperties
-     (window : access SDL_Window)
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetWindowProperties";
-   function SDL_GetWindowFlags
-     (window : access SDL_Window)
-     return SDL_WindowFlags with Import => True, Convention => C, External_Name => "SDL_GetWindowFlags";
-   function SDL_SetWindowTitle
-     (window : access SDL_Window; title : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowTitle";
-   function SDL_GetWindowTitle
-     (window : access SDL_Window)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetWindowTitle";
-   function SDL_SetWindowIcon
-     (window : access SDL_Window; icon : access SDL_Surface)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowIcon";
-   function SDL_SetWindowPosition
-     (window : access SDL_Window; x : C_Int; y : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowPosition";
-   function SDL_GetWindowPosition
-     (window : access SDL_Window; x : access C_Int; y : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowPosition";
-   function SDL_SetWindowSize
-     (window : access SDL_Window; w : C_Int; h : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowSize";
-   function SDL_GetWindowSize
-     (window : access SDL_Window; w : access C_Int; h : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowSize";
-   function SDL_GetWindowSafeArea
-     (window : access SDL_Window; rect : access SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowSafeArea";
-   function SDL_SetWindowAspectRatio
-     (window : access SDL_Window; min_aspect : C_Float; max_aspect : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowAspectRatio";
-   function SDL_GetWindowAspectRatio
-     (window : access SDL_Window; min_aspect : access C_Float; max_aspect : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowAspectRatio";
-   function SDL_GetWindowBordersSize
-     (window : access SDL_Window; top : access C_Int; left : access C_Int; bottom : access C_Int;
-      right : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowBordersSize";
-   function SDL_GetWindowSizeInPixels
-     (window : access SDL_Window; w : access C_Int; h : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowSizeInPixels";
-   function SDL_SetWindowMinimumSize
-     (window : access SDL_Window; min_w : C_Int; min_h : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowMinimumSize";
-   function SDL_GetWindowMinimumSize
-     (window : access SDL_Window; w : access C_Int; h : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowMinimumSize";
-   function SDL_SetWindowMaximumSize
-     (window : access SDL_Window; max_w : C_Int; max_h : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowMaximumSize";
-   function SDL_GetWindowMaximumSize
-     (window : access SDL_Window; w : access C_Int; h : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowMaximumSize";
-   function SDL_SetWindowBordered
-     (window : access SDL_Window; bordered : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowBordered";
-   function SDL_SetWindowResizable
-     (window : access SDL_Window; resizable : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowResizable";
-   function SDL_SetWindowAlwaysOnTop
-     (window : access SDL_Window; on_top : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowAlwaysOnTop";
-   function SDL_SetWindowFillDocument
-     (window : access SDL_Window; fill : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowFillDocument";
-   function SDL_ShowWindow
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ShowWindow";
-   function SDL_HideWindow
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HideWindow";
-   function SDL_RaiseWindow
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RaiseWindow";
-   function SDL_MaximizeWindow
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_MaximizeWindow";
-   function SDL_MinimizeWindow
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_MinimizeWindow";
-   function SDL_RestoreWindow
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RestoreWindow";
-   function SDL_SetWindowFullscreen
-     (window : access SDL_Window; fullscreen : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowFullscreen";
-   function SDL_SyncWindow
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SyncWindow";
-   function SDL_WindowHasSurface
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WindowHasSurface";
-   function SDL_GetWindowSurface
-     (window : access SDL_Window)
-     return SDL_Surface_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowSurface";
-   function SDL_SetWindowSurfaceVSync
-     (window : access SDL_Window; vsync : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowSurfaceVSync";
-   function SDL_GetWindowSurfaceVSync
-     (window : access SDL_Window; vsync : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowSurfaceVSync";
-   function SDL_UpdateWindowSurface
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_UpdateWindowSurface";
-   function SDL_UpdateWindowSurfaceRects
-     (window : access SDL_Window; rects : access constant SDL_Rect; numrects : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_UpdateWindowSurfaceRects";
-   function SDL_DestroyWindowSurface
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_DestroyWindowSurface";
-   function SDL_SetWindowKeyboardGrab
-     (window : access SDL_Window; grabbed : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowKeyboardGrab";
-   function SDL_SetWindowMouseGrab
-     (window : access SDL_Window; grabbed : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowMouseGrab";
-   function SDL_GetWindowKeyboardGrab
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowKeyboardGrab";
-   function SDL_GetWindowMouseGrab
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowMouseGrab";
-   function SDL_GetGrabbedWindow
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_GetGrabbedWindow";
-   function SDL_SetWindowMouseRect
-     (window : access SDL_Window; rect : access constant SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowMouseRect";
-   function SDL_GetWindowMouseRect
-     (window : access SDL_Window)
-     return SDL_Rect_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowMouseRect";
-   function SDL_SetWindowOpacity
-     (window : access SDL_Window; opacity : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowOpacity";
-   function SDL_GetWindowOpacity
-     (window : access SDL_Window)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetWindowOpacity";
-   function SDL_SetWindowParent
-     (window : access SDL_Window; parent : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowParent";
-   function SDL_SetWindowModal
-     (window : access SDL_Window; modal : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowModal";
-   function SDL_SetWindowFocusable
-     (window : access SDL_Window; focusable : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowFocusable";
-   function SDL_ShowWindowSystemMenu
-     (window : access SDL_Window; x : C_Int; y : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ShowWindowSystemMenu";
-   function SDL_SetWindowHitTest
-     (window : access SDL_Window; callback : SDL_HitTest; callback_data : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowHitTest";
-   function SDL_SetWindowShape
-     (window : access SDL_Window; shape : access SDL_Surface)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowShape";
-   function SDL_FlashWindow
-     (window : access SDL_Window; operation : SDL_FlashOperation)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_FlashWindow";
-   function SDL_SetWindowProgressState
-     (window : access SDL_Window; state : SDL_ProgressState)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowProgressState";
-   function SDL_GetWindowProgressState
-     (window : access SDL_Window)
-     return SDL_ProgressState with Import => True, Convention => C, External_Name => "SDL_GetWindowProgressState";
-   function SDL_SetWindowProgressValue
-     (window : access SDL_Window; value : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowProgressValue";
-   function SDL_GetWindowProgressValue
-     (window : access SDL_Window)
-     return C_Float with Import => True, Convention => C, External_Name => "SDL_GetWindowProgressValue";
-   procedure SDL_DestroyWindow
-     (window : access SDL_Window) with Import => True, Convention => C, External_Name => "SDL_DestroyWindow";
-   function SDL_ScreenSaverEnabled
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ScreenSaverEnabled";
-   function SDL_EnableScreenSaver
-     return Bool with Import => True, Convention => C, External_Name => "SDL_EnableScreenSaver";
-   function SDL_DisableScreenSaver
-     return Bool with Import => True, Convention => C, External_Name => "SDL_DisableScreenSaver";
-   function SDL_GL_LoadLibrary
-     (path : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_LoadLibrary";
-   function SDL_GL_GetProcAddress
-     (proc : C_String)
-     return SDL_FunctionPointer with Import => True, Convention => C, External_Name => "SDL_GL_GetProcAddress";
-   function SDL_EGL_GetProcAddress
-     (proc : C_String)
-     return SDL_FunctionPointer with Import => True, Convention => C, External_Name => "SDL_EGL_GetProcAddress";
-   procedure SDL_GL_UnloadLibrary with Import => True, Convention => C, External_Name => "SDL_GL_UnloadLibrary";
-   function SDL_GL_ExtensionSupported
-     (extension : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_ExtensionSupported";
-   procedure SDL_GL_ResetAttributes with Import => True, Convention => C, External_Name => "SDL_GL_ResetAttributes";
-   function SDL_GL_SetAttribute
-     (attr : SDL_GLAttr; value : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_SetAttribute";
-   function SDL_GL_GetAttribute
-     (attr : SDL_GLAttr; value : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_GetAttribute";
-   function SDL_GL_CreateContext
-     (window : access SDL_Window)
-     return SDL_GLContext with Import => True, Convention => C, External_Name => "SDL_GL_CreateContext";
-   function SDL_GL_MakeCurrent
-     (window : access SDL_Window; context : SDL_GLContext)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_MakeCurrent";
-   function SDL_GL_GetCurrentWindow
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_GL_GetCurrentWindow";
-   function SDL_GL_GetCurrentContext
-     return SDL_GLContext with Import => True, Convention => C, External_Name => "SDL_GL_GetCurrentContext";
-   function SDL_EGL_GetCurrentDisplay
-     return SDL_EGLDisplay with Import => True, Convention => C, External_Name => "SDL_EGL_GetCurrentDisplay";
-   function SDL_EGL_GetCurrentConfig
-     return SDL_EGLConfig with Import => True, Convention => C, External_Name => "SDL_EGL_GetCurrentConfig";
-   function SDL_EGL_GetWindowSurface
-     (window : access SDL_Window)
-     return SDL_EGLSurface with Import => True, Convention => C, External_Name => "SDL_EGL_GetWindowSurface";
-   procedure SDL_EGL_SetAttributeCallbacks
-     (platformAttribCallback : SDL_EGLAttribArrayCallback;
-      surfaceAttribCallback : SDL_EGLIntArrayCallback;
-      contextAttribCallback : SDL_EGLIntArrayCallback; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_EGL_SetAttributeCallbacks";
-   function SDL_GL_SetSwapInterval
-     (interval : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_SetSwapInterval";
-   function SDL_GL_GetSwapInterval
-     (interval : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_GetSwapInterval";
-   function SDL_GL_SwapWindow
-     (window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_SwapWindow";
-   function SDL_GL_DestroyContext
-     (context : SDL_GLContext)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GL_DestroyContext";
+   function GetNumVideoDrivers
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumVideoDrivers";
+   function GetVideoDriver
+     (index : Adasdl3.C_Int)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetVideoDriver";
+   function GetCurrentVideoDriver
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetCurrentVideoDriver";
+   function GetSystemTheme
+     return Adasdl3.SystemTheme with Import => True, Convention => C, External_Name => "SDL_GetSystemTheme";
+   function GetDisplays
+     (count : access Adasdl3.C_Int)
+     return Adasdl3.DisplayID_Access with Import => True, Convention => C, External_Name => "SDL_GetDisplays";
+   function GetPrimaryDisplay
+     return Adasdl3.DisplayID with Import => True, Convention => C, External_Name => "SDL_GetPrimaryDisplay";
+   function GetDisplayProperties
+     (displayID : Adasdl3.DisplayID)
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetDisplayProperties";
+   function GetDisplayName
+     (displayID : Adasdl3.DisplayID)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetDisplayName";
+   function GetDisplayBounds
+     (displayID : Adasdl3.DisplayID; rect : access Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetDisplayBounds";
+   function GetDisplayUsableBounds
+     (displayID : Adasdl3.DisplayID; rect : access Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetDisplayUsableBounds";
+   function GetNaturalDisplayOrientation
+     (displayID : Adasdl3.DisplayID)
+     return Adasdl3.DisplayOrientation with Import => True, Convention => C, External_Name => "SDL_GetNaturalDisplayOrientation";
+   function GetCurrentDisplayOrientation
+     (displayID : Adasdl3.DisplayID)
+     return Adasdl3.DisplayOrientation with Import => True, Convention => C, External_Name => "SDL_GetCurrentDisplayOrientation";
+   function GetDisplayContentScale
+     (displayID : Adasdl3.DisplayID)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetDisplayContentScale";
+   function GetFullscreenDisplayModes
+     (displayID : Adasdl3.DisplayID; count : access Adasdl3.C_Int)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetFullscreenDisplayModes";
+   function GetClosestFullscreenDisplayMode
+     (displayID : Adasdl3.DisplayID; w : Adasdl3.C_Int; h : Adasdl3.C_Int;
+      refresh_rate : Adasdl3.C_Float; include_high_density_modes : Adasdl3.Bool;
+      closest : access Adasdl3.DisplayMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetClosestFullscreenDisplayMode";
+   function GetDesktopDisplayMode
+     (displayID : Adasdl3.DisplayID)
+     return Adasdl3.DisplayMode_Access with Import => True, Convention => C, External_Name => "SDL_GetDesktopDisplayMode";
+   function GetCurrentDisplayMode
+     (displayID : Adasdl3.DisplayID)
+     return Adasdl3.DisplayMode_Access with Import => True, Convention => C, External_Name => "SDL_GetCurrentDisplayMode";
+   function GetDisplayForPoint
+     (point : access constant Adasdl3.Point)
+     return Adasdl3.DisplayID with Import => True, Convention => C, External_Name => "SDL_GetDisplayForPoint";
+   function GetDisplayForRect
+     (rect : access constant Adasdl3.Rect)
+     return Adasdl3.DisplayID with Import => True, Convention => C, External_Name => "SDL_GetDisplayForRect";
+   function GetDisplayForWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.DisplayID with Import => True, Convention => C, External_Name => "SDL_GetDisplayForWindow";
+   function GetWindowPixelDensity
+     (window : access Adasdl3.Window)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetWindowPixelDensity";
+   function GetWindowDisplayScale
+     (window : access Adasdl3.Window)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetWindowDisplayScale";
+   function SetWindowFullscreenMode
+     (window : access Adasdl3.Window; mode : access constant Adasdl3.DisplayMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowFullscreenMode";
+   function GetWindowFullscreenMode
+     (window : access Adasdl3.Window)
+     return Adasdl3.DisplayMode_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowFullscreenMode";
+   function GetWindowICCProfile
+     (window : access Adasdl3.Window; size : access Adasdl3.C_Size_T)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetWindowICCProfile";
+   function GetWindowPixelFormat
+     (window : access Adasdl3.Window)
+     return Adasdl3.PixelFormat with Import => True, Convention => C, External_Name => "SDL_GetWindowPixelFormat";
+   function GetWindows
+     (count : access Adasdl3.C_Int)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetWindows";
+   function CreateWindow
+     (title : Adasdl3.C_String; w : Adasdl3.C_Int; h : Adasdl3.C_Int; flags : Adasdl3.WindowFlags)
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_CreateWindow";
+   function CreatePopupWindow
+     (parent : access Adasdl3.Window; offset_x : Adasdl3.C_Int; offset_y : Adasdl3.C_Int;
+      w : Adasdl3.C_Int; h : Adasdl3.C_Int; flags : Adasdl3.WindowFlags)
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_CreatePopupWindow";
+   function CreateWindowWithProperties
+     (props : Adasdl3.PropertiesID)
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_CreateWindowWithProperties";
+   function GetWindowID
+     (window : access Adasdl3.Window)
+     return Adasdl3.WindowID with Import => True, Convention => C, External_Name => "SDL_GetWindowID";
+   function GetWindowFromID
+     (id : Adasdl3.WindowID)
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowFromID";
+   function GetWindowParent
+     (window : access Adasdl3.Window)
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowParent";
+   function GetWindowProperties
+     (window : access Adasdl3.Window)
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetWindowProperties";
+   function GetWindowFlags
+     (window : access Adasdl3.Window)
+     return Adasdl3.WindowFlags with Import => True, Convention => C, External_Name => "SDL_GetWindowFlags";
+   function SetWindowTitle
+     (window : access Adasdl3.Window; title : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowTitle";
+   function GetWindowTitle
+     (window : access Adasdl3.Window)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetWindowTitle";
+   function SetWindowIcon
+     (window : access Adasdl3.Window; icon : access Adasdl3.Surface)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowIcon";
+   function SetWindowPosition
+     (window : access Adasdl3.Window; x : Adasdl3.C_Int; y : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowPosition";
+   function GetWindowPosition
+     (window : access Adasdl3.Window; x : access Adasdl3.C_Int; y : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowPosition";
+   function SetWindowSize
+     (window : access Adasdl3.Window; w : Adasdl3.C_Int; h : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowSize";
+   function GetWindowSize
+     (window : access Adasdl3.Window; w : access Adasdl3.C_Int; h : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowSize";
+   function GetWindowSafeArea
+     (window : access Adasdl3.Window; rect : access Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowSafeArea";
+   function SetWindowAspectRatio
+     (window : access Adasdl3.Window; min_aspect : Adasdl3.C_Float; max_aspect : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowAspectRatio";
+   function GetWindowAspectRatio
+     (window : access Adasdl3.Window; min_aspect : access Adasdl3.C_Float;
+      max_aspect : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowAspectRatio";
+   function GetWindowBordersSize
+     (window : access Adasdl3.Window; top : access Adasdl3.C_Int; left : access Adasdl3.C_Int;
+      bottom : access Adasdl3.C_Int; right : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowBordersSize";
+   function GetWindowSizeInPixels
+     (window : access Adasdl3.Window; w : access Adasdl3.C_Int; h : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowSizeInPixels";
+   function SetWindowMinimumSize
+     (window : access Adasdl3.Window; min_w : Adasdl3.C_Int; min_h : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowMinimumSize";
+   function GetWindowMinimumSize
+     (window : access Adasdl3.Window; w : access Adasdl3.C_Int; h : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowMinimumSize";
+   function SetWindowMaximumSize
+     (window : access Adasdl3.Window; max_w : Adasdl3.C_Int; max_h : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowMaximumSize";
+   function GetWindowMaximumSize
+     (window : access Adasdl3.Window; w : access Adasdl3.C_Int; h : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowMaximumSize";
+   function SetWindowBordered
+     (window : access Adasdl3.Window; bordered : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowBordered";
+   function SetWindowResizable
+     (window : access Adasdl3.Window; resizable : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowResizable";
+   function SetWindowAlwaysOnTop
+     (window : access Adasdl3.Window; on_top : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowAlwaysOnTop";
+   function SetWindowFillDocument
+     (window : access Adasdl3.Window; fill : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowFillDocument";
+   function ShowWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ShowWindow";
+   function HideWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HideWindow";
+   function RaiseWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RaiseWindow";
+   function MaximizeWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_MaximizeWindow";
+   function MinimizeWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_MinimizeWindow";
+   function RestoreWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RestoreWindow";
+   function SetWindowFullscreen
+     (window : access Adasdl3.Window; fullscreen : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowFullscreen";
+   function SyncWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SyncWindow";
+   function WindowHasSurface
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WindowHasSurface";
+   function GetWindowSurface
+     (window : access Adasdl3.Window)
+     return Adasdl3.Surface_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowSurface";
+   function SetWindowSurfaceVSync
+     (window : access Adasdl3.Window; vsync : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowSurfaceVSync";
+   function GetWindowSurfaceVSync
+     (window : access Adasdl3.Window; vsync : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowSurfaceVSync";
+   function UpdateWindowSurface
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_UpdateWindowSurface";
+   function UpdateWindowSurfaceRects
+     (window : access Adasdl3.Window; rects : access constant Adasdl3.Rect;
+      numrects : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_UpdateWindowSurfaceRects";
+   function DestroyWindowSurface
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_DestroyWindowSurface";
+   function SetWindowKeyboardGrab
+     (window : access Adasdl3.Window; grabbed : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowKeyboardGrab";
+   function SetWindowMouseGrab
+     (window : access Adasdl3.Window; grabbed : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowMouseGrab";
+   function GetWindowKeyboardGrab
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowKeyboardGrab";
+   function GetWindowMouseGrab
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetWindowMouseGrab";
+   function GetGrabbedWindow
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_GetGrabbedWindow";
+   function SetWindowMouseRect
+     (window : access Adasdl3.Window; rect : access constant Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowMouseRect";
+   function GetWindowMouseRect
+     (window : access Adasdl3.Window)
+     return Adasdl3.Rect_Access with Import => True, Convention => C, External_Name => "SDL_GetWindowMouseRect";
+   function SetWindowOpacity
+     (window : access Adasdl3.Window; opacity : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowOpacity";
+   function GetWindowOpacity
+     (window : access Adasdl3.Window)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetWindowOpacity";
+   function SetWindowParent
+     (window : access Adasdl3.Window; parent : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowParent";
+   function SetWindowModal
+     (window : access Adasdl3.Window; modal : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowModal";
+   function SetWindowFocusable
+     (window : access Adasdl3.Window; focusable : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowFocusable";
+   function ShowWindowSystemMenu
+     (window : access Adasdl3.Window; x : Adasdl3.C_Int; y : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ShowWindowSystemMenu";
+   function SetWindowHitTest
+     (window : access Adasdl3.Window; callback : Adasdl3.HitTest;
+      callback_data : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowHitTest";
+   function SetWindowShape
+     (window : access Adasdl3.Window; shape : access Adasdl3.Surface)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowShape";
+   function FlashWindow
+     (window : access Adasdl3.Window; operation : Adasdl3.FlashOperation)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_FlashWindow";
+   function SetWindowProgressState
+     (window : access Adasdl3.Window; state : Adasdl3.ProgressState)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowProgressState";
+   function GetWindowProgressState
+     (window : access Adasdl3.Window)
+     return Adasdl3.ProgressState with Import => True, Convention => C, External_Name => "SDL_GetWindowProgressState";
+   function SetWindowProgressValue
+     (window : access Adasdl3.Window; value : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetWindowProgressValue";
+   function GetWindowProgressValue
+     (window : access Adasdl3.Window)
+     return Adasdl3.C_Float with Import => True, Convention => C, External_Name => "SDL_GetWindowProgressValue";
+   procedure DestroyWindow
+     (window : access Adasdl3.Window) with Import => True, Convention => C, External_Name => "SDL_DestroyWindow";
+   function ScreenSaverEnabled
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ScreenSaverEnabled";
+   function EnableScreenSaver
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_EnableScreenSaver";
+   function DisableScreenSaver
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_DisableScreenSaver";
+   function GL_LoadLibrary
+     (path : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_LoadLibrary";
+   function GL_GetProcAddress
+     (proc : Adasdl3.C_String)
+     return Adasdl3.FunctionPointer with Import => True, Convention => C, External_Name => "SDL_GL_GetProcAddress";
+   function EGL_GetProcAddress
+     (proc : Adasdl3.C_String)
+     return Adasdl3.FunctionPointer with Import => True, Convention => C, External_Name => "SDL_EGL_GetProcAddress";
+   procedure GL_UnloadLibrary with Import => True, Convention => C, External_Name => "SDL_GL_UnloadLibrary";
+   function GL_ExtensionSupported
+     (extension : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_ExtensionSupported";
+   procedure GL_ResetAttributes with Import => True, Convention => C, External_Name => "SDL_GL_ResetAttributes";
+   function GL_SetAttribute
+     (attr : Adasdl3.GLAttr; value : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_SetAttribute";
+   function GL_GetAttribute
+     (attr : Adasdl3.GLAttr; value : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_GetAttribute";
+   function GL_CreateContext
+     (window : access Adasdl3.Window)
+     return Adasdl3.GLContext with Import => True, Convention => C, External_Name => "SDL_GL_CreateContext";
+   function GL_MakeCurrent
+     (window : access Adasdl3.Window; context : Adasdl3.GLContext)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_MakeCurrent";
+   function GL_GetCurrentWindow
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_GL_GetCurrentWindow";
+   function GL_GetCurrentContext
+     return Adasdl3.GLContext with Import => True, Convention => C, External_Name => "SDL_GL_GetCurrentContext";
+   function EGL_GetCurrentDisplay
+     return Adasdl3.EGLDisplay with Import => True, Convention => C, External_Name => "SDL_EGL_GetCurrentDisplay";
+   function EGL_GetCurrentConfig
+     return Adasdl3.EGLConfig with Import => True, Convention => C, External_Name => "SDL_EGL_GetCurrentConfig";
+   function EGL_GetWindowSurface
+     (window : access Adasdl3.Window)
+     return Adasdl3.EGLSurface with Import => True, Convention => C, External_Name => "SDL_EGL_GetWindowSurface";
+   procedure EGL_SetAttributeCallbacks
+     (platformAttribCallback : Adasdl3.EGLAttribArrayCallback;
+      surfaceAttribCallback : Adasdl3.EGLIntArrayCallback;
+      contextAttribCallback : Adasdl3.EGLIntArrayCallback; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_EGL_SetAttributeCallbacks";
+   function GL_SetSwapInterval
+     (interval : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_SetSwapInterval";
+   function GL_GetSwapInterval
+     (interval : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_GetSwapInterval";
+   function GL_SwapWindow
+     (window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_SwapWindow";
+   function GL_DestroyContext
+     (context : Adasdl3.GLContext)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GL_DestroyContext";
 
-   --  Window-position macros from SDL_video.h.
-   function SDL_WINDOWPOS_UNDEFINED_DISPLAY (X : C_Int) return C_Int;
-   function SDL_WINDOWPOS_CENTERED_DISPLAY (X : C_Int) return C_Int;
-   function SDL_WINDOWPOS_ISUNDEFINED (X : C_Int) return Bool;
-   function SDL_WINDOWPOS_ISCENTERED (X : C_Int) return Bool;
+   --  Window-position macros from video.h.
+   function WINDOWPOS_UNDEFINED_DISPLAY (X : C_Int) return C_Int;
+   function WINDOWPOS_CENTERED_DISPLAY (X : C_Int) return C_Int;
+   function WINDOWPOS_ISUNDEFINED (X : C_Int) return Bool;
+   function WINDOWPOS_ISCENTERED (X : C_Int) return Bool;
 
 end Adasdl3.Video;

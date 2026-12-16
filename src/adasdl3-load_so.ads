@@ -3,13 +3,13 @@
 
 package Adasdl3.Load_SO is
 
-   function SDL_LoadObject
-     (sofile : C_String)
-     return SDL_SharedObject_Access with Import => True, Convention => C, External_Name => "SDL_LoadObject";
-   function SDL_LoadFunction
-     (handle : access SDL_SharedObject; name : C_String)
-     return SDL_FunctionPointer with Import => True, Convention => C, External_Name => "SDL_LoadFunction";
-   procedure SDL_UnloadObject
-     (handle : access SDL_SharedObject) with Import => True, Convention => C, External_Name => "SDL_UnloadObject";
+   function LoadObject
+     (sofile : Adasdl3.C_String)
+     return Adasdl3.SharedObject_Access with Import => True, Convention => C, External_Name => "SDL_LoadObject";
+   function LoadFunction
+     (handle : access Adasdl3.SharedObject; name : Adasdl3.C_String)
+     return Adasdl3.FunctionPointer with Import => True, Convention => C, External_Name => "SDL_LoadFunction";
+   procedure UnloadObject
+     (handle : access Adasdl3.SharedObject) with Import => True, Convention => C, External_Name => "SDL_UnloadObject";
 
 end Adasdl3.Load_SO;

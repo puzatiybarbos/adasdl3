@@ -3,43 +3,43 @@
 
 package Adasdl3.CPU_Info is
 
-   function SDL_GetNumLogicalCPUCores
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumLogicalCPUCores";
-   function SDL_GetCPUCacheLineSize
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetCPUCacheLineSize";
-   function SDL_HasAltiVec
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasAltiVec";
-   function SDL_HasMMX
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasMMX";
-   function SDL_HasSSE
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE";
-   function SDL_HasSSE2
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE2";
-   function SDL_HasSSE3
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE3";
-   function SDL_HasSSE41
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE41";
-   function SDL_HasSSE42
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE42";
-   function SDL_HasAVX
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasAVX";
-   function SDL_HasAVX2
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasAVX2";
-   function SDL_HasAVX512F
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasAVX512F";
-   function SDL_HasARMSIMD
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasARMSIMD";
-   function SDL_HasNEON
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasNEON";
-   function SDL_HasLSX
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasLSX";
-   function SDL_HasLASX
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasLASX";
-   function SDL_GetSystemRAM
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetSystemRAM";
-   function SDL_GetSIMDAlignment
-     return C_Size_T with Import => True, Convention => C, External_Name => "SDL_GetSIMDAlignment";
-   function SDL_GetSystemPageSize
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetSystemPageSize";
+   function GetNumLogicalCPUCores
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumLogicalCPUCores";
+   function GetCPUCacheLineSize
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetCPUCacheLineSize";
+   function HasAltiVec
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasAltiVec";
+   function HasMMX
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasMMX";
+   function HasSSE
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE";
+   function HasSSE2
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE2";
+   function HasSSE3
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE3";
+   function HasSSE41
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE41";
+   function HasSSE42
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasSSE42";
+   function HasAVX
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasAVX";
+   function HasAVX2
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasAVX2";
+   function HasAVX512F
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasAVX512F";
+   function HasARMSIMD
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasARMSIMD";
+   function HasNEON
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasNEON";
+   function HasLSX
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasLSX";
+   function HasLASX
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasLASX";
+   function GetSystemRAM
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetSystemRAM";
+   function GetSIMDAlignment
+     return Adasdl3.C_Size_T with Import => True, Convention => C, External_Name => "SDL_GetSIMDAlignment";
+   function GetSystemPageSize
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetSystemPageSize";
 
 end Adasdl3.CPU_Info;

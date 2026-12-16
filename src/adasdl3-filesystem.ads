@@ -3,36 +3,38 @@
 
 package Adasdl3.Filesystem is
 
-   function SDL_GetBasePath
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetBasePath";
-   function SDL_GetPrefPath
-     (org : C_String; app : C_String)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetPrefPath";
-   function SDL_GetUserFolder
-     (folder : SDL_Folder)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetUserFolder";
-   function SDL_CreateDirectory
-     (path : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CreateDirectory";
-   function SDL_EnumerateDirectory
-     (path : C_String; callback : SDL_EnumerateDirectoryCallback; userdata : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_EnumerateDirectory";
-   function SDL_RemovePath
-     (path : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RemovePath";
-   function SDL_RenamePath
-     (oldpath : C_String; newpath : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenamePath";
-   function SDL_CopyFile
-     (oldpath : C_String; newpath : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CopyFile";
-   function SDL_GetPathInfo
-     (path : C_String; info : access SDL_PathInfo)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetPathInfo";
-   function SDL_GlobDirectory
-     (path : C_String; pattern : C_String; flags : SDL_GlobFlags; count : access C_Int)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GlobDirectory";
-   function SDL_GetCurrentDirectory
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetCurrentDirectory";
+   function GetBasePath
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetBasePath";
+   function GetPrefPath
+     (org : Adasdl3.C_String; app : Adasdl3.C_String)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetPrefPath";
+   function GetUserFolder
+     (folder : Adasdl3.Folder)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetUserFolder";
+   function CreateDirectory
+     (path : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CreateDirectory";
+   function EnumerateDirectory
+     (path : Adasdl3.C_String; callback : Adasdl3.EnumerateDirectoryCallback;
+      userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_EnumerateDirectory";
+   function RemovePath
+     (path : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RemovePath";
+   function RenamePath
+     (oldpath : Adasdl3.C_String; newpath : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenamePath";
+   function CopyFile
+     (oldpath : Adasdl3.C_String; newpath : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CopyFile";
+   function GetPathInfo
+     (path : Adasdl3.C_String; info : access Adasdl3.PathInfo)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetPathInfo";
+   function GlobDirectory
+     (path : Adasdl3.C_String; pattern : Adasdl3.C_String; flags : Adasdl3.GlobFlags;
+      count : access Adasdl3.C_Int)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GlobDirectory";
+   function GetCurrentDirectory
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetCurrentDirectory";
 
 end Adasdl3.Filesystem;

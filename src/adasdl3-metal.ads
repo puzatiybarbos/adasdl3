@@ -3,13 +3,13 @@
 
 package Adasdl3.Metal is
 
-   function SDL_Metal_CreateView
-     (window : access SDL_Window)
-     return SDL_MetalView with Import => True, Convention => C, External_Name => "SDL_Metal_CreateView";
-   procedure SDL_Metal_DestroyView
-     (view : SDL_MetalView) with Import => True, Convention => C, External_Name => "SDL_Metal_DestroyView";
-   function SDL_Metal_GetLayer
-     (view : SDL_MetalView)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_Metal_GetLayer";
+   function Metal_CreateView
+     (window : access Adasdl3.Window)
+     return Adasdl3.MetalView with Import => True, Convention => C, External_Name => "SDL_Metal_CreateView";
+   procedure Metal_DestroyView
+     (view : Adasdl3.MetalView) with Import => True, Convention => C, External_Name => "SDL_Metal_DestroyView";
+   function Metal_GetLayer
+     (view : Adasdl3.MetalView)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_Metal_GetLayer";
 
 end Adasdl3.Metal;

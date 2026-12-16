@@ -3,11 +3,12 @@
 
 package Adasdl3.Message_Box is
 
-   function SDL_ShowMessageBox
-     (messageboxdata : access constant SDL_MessageBoxData; buttonid : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ShowMessageBox";
-   function SDL_ShowSimpleMessageBox
-     (flags : SDL_MessageBoxFlags; title : C_String; message : C_String; window : access SDL_Window)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ShowSimpleMessageBox";
+   function ShowMessageBox
+     (messageboxdata : access constant Adasdl3.MessageBoxData; buttonid : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ShowMessageBox";
+   function ShowSimpleMessageBox
+     (flags : Adasdl3.MessageBoxFlags; title : Adasdl3.C_String; message : Adasdl3.C_String;
+      window : access Adasdl3.Window)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ShowSimpleMessageBox";
 
 end Adasdl3.Message_Box;

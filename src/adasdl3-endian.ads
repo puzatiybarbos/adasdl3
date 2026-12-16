@@ -4,18 +4,18 @@
 package Adasdl3.Endian is
 
 
-   --  Byte-swap helpers from SDL_endian.h (including header-only macros).
-   function SDL_Swap16 (x : Uint16) return Uint16;
-   function SDL_Swap32 (x : Uint32) return Uint32;
-   function SDL_Swap64 (x : Uint64) return Uint64;
-   function SDL_SwapFloat (x : C_Float) return C_Float;
-   function SDL_Swap16LE (x : Uint16) return Uint16;
-   function SDL_Swap16BE (x : Uint16) return Uint16;
-   function SDL_Swap32LE (x : Uint32) return Uint32;
-   function SDL_Swap32BE (x : Uint32) return Uint32;
-   function SDL_Swap64LE (x : Uint64) return Uint64;
-   function SDL_Swap64BE (x : Uint64) return Uint64;
-   function SDL_SwapFloatLE (x : C_Float) return C_Float;
-   function SDL_SwapFloatBE (x : C_Float) return C_Float;
+   --  Byte-swap helpers from endian.h (including header-only macros).
+   function Swap16 (x : Uint16) return Uint16;
+   function Swap32 (x : Uint32) return Uint32;
+   function Swap64 (x : Uint64) return Uint64;
+   function SwapFloat (x : C_Float) return C_Float;
+   function Swap16LE (x : Uint16) return Uint16;
+   function Swap16BE (x : Uint16) return Uint16;
+   function Swap32LE (x : Uint32) return Uint32;
+   function Swap32BE (x : Uint32) return Uint32;
+   function Swap64LE (x : Uint64) return Uint64;
+   function Swap64BE (x : Uint64) return Uint64;
+   function SwapFloatLE (x : C_Float) return C_Float;
+   function SwapFloatBE (x : C_Float) return C_Float;
 
 end Adasdl3.Endian;

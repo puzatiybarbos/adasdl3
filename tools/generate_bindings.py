@@ -62,9 +62,9 @@ HEADER_PKG = {
     "SDL_asyncio.h": "Async_IO",
     "SDL_atomic.h": "Atomic",
     "SDL_audio.h": "Audio",
-    "SDL_blendmode.h": "Blendmode",
+    "SDL_blendmode.h": "Blending",
     "SDL_bits.h": "Bits",
-    "SDL_camera.h": "Camera",
+    "SDL_camera.h": "Cameras",
     "SDL_clipboard.h": "Clipboard",
     "SDL_cpuinfo.h": "CPU_Info",
     "SDL_dialog.h": "Dialog",
@@ -72,46 +72,46 @@ HEADER_PKG = {
     "SDL_error.h": "Error",
     "SDL_events.h": "Events",
     "SDL_filesystem.h": "Filesystem",
-    "SDL_gamepad.h": "Gamepad",
+    "SDL_gamepad.h": "Gamepads",
     "SDL_gpu.h": "GPU",
-    "SDL_guid.h": "GUID",
-    "SDL_haptic.h": "Haptic",
+    "SDL_guid.h": "GUIDs",
+    "SDL_haptic.h": "Haptics",
     "SDL_hidapi.h": "HIDAPI",
     "SDL_hints.h": "Hints",
     "SDL_init.h": "Init",
     "SDL_iostream.h": "IO_Stream",
-    "SDL_joystick.h": "Joystick",
+    "SDL_joystick.h": "Joysticks",
     "SDL_keyboard.h": "Keyboard",
     "SDL_keycode.h": "Keycode",
     "SDL_loadso.h": "Load_SO",
-    "SDL_locale.h": "Locale",
+    "SDL_locale.h": "Locales",
     "SDL_log.h": "Log",
     "SDL_main.h": "Main",
     "SDL_messagebox.h": "Message_Box",
     "SDL_metal.h": "Metal",
     "SDL_misc.h": "Misc",
     "SDL_mouse.h": "Mouse",
-    "SDL_mutex.h": "Mutex",
+    "SDL_mutex.h": "Mutexes",
     "SDL_pen.h": "Pen",
     "SDL_pixels.h": "Pixels",
     "SDL_platform.h": "Platform",
     "SDL_power.h": "Power",
-    "SDL_process.h": "Process",
+    "SDL_process.h": "Processes",
     "SDL_properties.h": "Properties",
-    "SDL_rect.h": "Rect",
+    "SDL_rect.h": "Rects",
     "SDL_render.h": "Render",
     "SDL_scancode.h": "Scancode",
-    "SDL_sensor.h": "Sensor",
+    "SDL_sensor.h": "Sensors",
     "SDL_stdinc.h": "Stdinc",
-    "SDL_storage.h": "Storage",
-    "SDL_surface.h": "Surface",
+    "SDL_storage.h": "Storages",
+    "SDL_surface.h": "Surfaces",
     "SDL_system.h": "Platform",
-    "SDL_thread.h": "Thread",
-    "SDL_time.h": "Time",
+    "SDL_thread.h": "Threads",
+    "SDL_time.h": "Time_Utils",
     "SDL_timer.h": "Timer",
-    "SDL_tray.h": "Tray",
+    "SDL_tray.h": "Trays",
     "SDL_touch.h": "Touch",
-    "SDL_version.h": "Version",
+    "SDL_version.h": "Version_Info",
     "SDL_video.h": "Video",
     "SDL_vulkan.h": "Vulkan",
 }
@@ -243,177 +243,181 @@ MANUAL_SPEC_EXTRAS: dict[str, str] = {}
 
 MANUAL_SPEC_EXTRAS["Log"] = """
    --  String-based convenience wrappers around the variadic C logging API.
-   procedure SDL_Log (Message : String);
-   procedure SDL_LogTrace (Category : C_Int; Message : String);
-   procedure SDL_LogVerbose (Category : C_Int; Message : String);
-   procedure SDL_LogDebug (Category : C_Int; Message : String);
-   procedure SDL_LogInfo (Category : C_Int; Message : String);
-   procedure SDL_LogWarn (Category : C_Int; Message : String);
-   procedure SDL_LogError (Category : C_Int; Message : String);
-   procedure SDL_LogCritical (Category : C_Int; Message : String);
-   procedure SDL_LogMessage
-     (Category : C_Int; Priority : SDL_LogPriority; Message : String);
+   procedure Log (Message : String);
+   procedure LogTrace (Category : C_Int; Message : String);
+   procedure LogVerbose (Category : C_Int; Message : String);
+   procedure LogDebug (Category : C_Int; Message : String);
+   procedure LogInfo (Category : C_Int; Message : String);
+   procedure LogWarn (Category : C_Int; Message : String);
+   procedure LogError (Category : C_Int; Message : String);
+   procedure LogCritical (Category : C_Int; Message : String);
+   procedure LogMessage
+     (Category : C_Int; Priority : LogPriority; Message : String);
 """
 
 MANUAL_SPEC_EXTRAS["Error"] = """
-   --  Convenience wrapper around the variadic SDL_SetError().
-   function SDL_SetError (Message : String) return Bool;
+   --  Convenience wrapper around the variadic SetError().
+   function SetError (Message : String) return Bool;
 """
 
-MANUAL_SPEC_EXTRAS["Rect"] = """
-   --  Header-only inline helpers from SDL_rect.h.
-   procedure SDL_RectToFRect
-     (rect : access constant SDL_Rect; frect : access SDL_FRect);
-   function SDL_PointInRect
-     (p : access constant SDL_Point; r : access constant SDL_Rect) return Bool;
-   function SDL_RectEmpty (r : access constant SDL_Rect) return Bool;
-   function SDL_RectsEqual
-     (a : access constant SDL_Rect; b : access constant SDL_Rect) return Bool;
-   function SDL_PointInRectFloat
-     (p : access constant SDL_FPoint; r : access constant SDL_FRect) return Bool;
-   function SDL_RectEmptyFloat (r : access constant SDL_FRect) return Bool;
-   function SDL_RectsEqualEpsilon
-     (a : access constant SDL_FRect; b : access constant SDL_FRect;
+MANUAL_SPEC_EXTRAS["Rects"] = """
+   --  Header-only inline helpers from rect.h.
+   procedure RectToFRect
+     (rect : access constant Adasdl3.Rect; frect : access Adasdl3.FRect);
+   function PointInRect
+     (p : access constant Point; r : access constant Rect) return Bool;
+   function RectEmpty (r : access constant Rect) return Bool;
+   function RectsEqual
+     (a : access constant Rect; b : access constant Rect) return Bool;
+   function PointInRectFloat
+     (p : access constant FPoint; r : access constant FRect) return Bool;
+   function RectEmptyFloat (r : access constant FRect) return Bool;
+   function RectsEqualEpsilon
+     (a : access constant FRect; b : access constant FRect;
       epsilon : C_Float) return Bool;
-   function SDL_RectsEqualFloat
-     (a : access constant SDL_FRect; b : access constant SDL_FRect) return Bool;
+   function RectsEqualFloat
+     (a : access constant FRect; b : access constant FRect) return Bool;
 """
 
 MANUAL_SPEC_EXTRAS["Bits"] = """
-   --  Header-only inline helpers from SDL_bits.h.
-   function SDL_MostSignificantBitIndex32 (x : Uint32) return C_Int;
-   function SDL_HasExactlyOneBitSet32 (x : Uint32) return Bool;
+   --  Header-only inline helpers from bits.h.
+   function MostSignificantBitIndex32 (x : Uint32) return C_Int;
+   function HasExactlyOneBitSet32 (x : Uint32) return Bool;
 """
 
 MANUAL_SPEC_EXTRAS["Endian"] = """
-   --  Byte-swap helpers from SDL_endian.h (including header-only macros).
-   function SDL_Swap16 (x : Uint16) return Uint16;
-   function SDL_Swap32 (x : Uint32) return Uint32;
-   function SDL_Swap64 (x : Uint64) return Uint64;
-   function SDL_SwapFloat (x : C_Float) return C_Float;
-   function SDL_Swap16LE (x : Uint16) return Uint16;
-   function SDL_Swap16BE (x : Uint16) return Uint16;
-   function SDL_Swap32LE (x : Uint32) return Uint32;
-   function SDL_Swap32BE (x : Uint32) return Uint32;
-   function SDL_Swap64LE (x : Uint64) return Uint64;
-   function SDL_Swap64BE (x : Uint64) return Uint64;
-   function SDL_SwapFloatLE (x : C_Float) return C_Float;
-   function SDL_SwapFloatBE (x : C_Float) return C_Float;
+   --  Byte-swap helpers from endian.h (including header-only macros).
+   function Swap16 (x : Uint16) return Uint16;
+   function Swap32 (x : Uint32) return Uint32;
+   function Swap64 (x : Uint64) return Uint64;
+   function SwapFloat (x : C_Float) return C_Float;
+   function Swap16LE (x : Uint16) return Uint16;
+   function Swap16BE (x : Uint16) return Uint16;
+   function Swap32LE (x : Uint32) return Uint32;
+   function Swap32BE (x : Uint32) return Uint32;
+   function Swap64LE (x : Uint64) return Uint64;
+   function Swap64BE (x : Uint64) return Uint64;
+   function SwapFloatLE (x : C_Float) return C_Float;
+   function SwapFloatBE (x : C_Float) return C_Float;
 """
 
-MANUAL_SPEC_EXTRAS["Thread"] = """
-   --  Convenience wrappers for the SDL_CreateThread / WithProperties macros.
-   function SDL_CreateThread
-     (fn : SDL_ThreadFunction; name : C_String; data : Void_Pointer)
-      return SDL_Thread_Access;
-   function SDL_CreateThreadWithProperties
-     (props : SDL_PropertiesID) return SDL_Thread_Access;
+MANUAL_SPEC_EXTRAS["Threads"] = """
+   --  Convenience wrappers for the CreateThread / WithProperties macros.
+   function CreateThread
+     (fn : ThreadFunction; name : C_String; data : Void_Pointer)
+      return Thread_Access;
+   function CreateThreadWithProperties
+     (props : PropertiesID) return Thread_Access;
 """
 
 MANUAL_SPEC_EXTRAS["Timer"] = """
-   --  Time-unit conversion macros from SDL_timer.h.
-   function SDL_MS_TO_NS (MS : Uint64) return Uint64;
-   function SDL_US_TO_NS (US : Uint64) return Uint64;
-   function SDL_NS_TO_MS (NS : Uint64) return Uint64;
-   function SDL_NS_TO_US (NS : Uint64) return Uint64;
-   function SDL_NS_TO_SECONDS (NS : Uint64) return Uint64;
+   --  Time-unit conversion macros from timer.h.
+   function MS_TO_NS (MS : Uint64) return Uint64;
+   function US_TO_NS (US : Uint64) return Uint64;
+   function NS_TO_MS (NS : Uint64) return Uint64;
+   function NS_TO_US (NS : Uint64) return Uint64;
+   function NS_TO_SECONDS (NS : Uint64) return Uint64;
 """
 
-MANUAL_SPEC_EXTRAS["Version"] = """
-   --  Version-number macros from SDL_version.h.
-   function SDL_VERSIONNUM (major, minor, patch : C_Int) return C_Int;
-   function SDL_VERSIONNUM_MAJOR (version : C_Int) return C_Int;
-   function SDL_VERSIONNUM_MINOR (version : C_Int) return C_Int;
-   function SDL_VERSIONNUM_MICRO (version : C_Int) return C_Int;
-   function SDL_VERSION_ATLEAST (X, Y, Z : C_Int) return Bool;
+MANUAL_SPEC_EXTRAS["Version_Info"] = """
+   --  Version-number macros from version.h.
+   function VERSIONNUM (major, minor, patch : C_Int) return C_Int;
+   function VERSIONNUM_MAJOR (version : C_Int) return C_Int;
+   function VERSIONNUM_MINOR (version : C_Int) return C_Int;
+   function VERSIONNUM_MICRO (version : C_Int) return C_Int;
+   function VERSION_ATLEAST (X, Y, Z : C_Int) return Bool;
 """
 
 MANUAL_SPEC_EXTRAS["Video"] = """
-   --  Window-position macros from SDL_video.h.
-   function SDL_WINDOWPOS_UNDEFINED_DISPLAY (X : C_Int) return C_Int;
-   function SDL_WINDOWPOS_CENTERED_DISPLAY (X : C_Int) return C_Int;
-   function SDL_WINDOWPOS_ISUNDEFINED (X : C_Int) return Bool;
-   function SDL_WINDOWPOS_ISCENTERED (X : C_Int) return Bool;
+   --  Window-position macros from video.h.
+   function WINDOWPOS_UNDEFINED_DISPLAY (X : C_Int) return C_Int;
+   function WINDOWPOS_CENTERED_DISPLAY (X : C_Int) return C_Int;
+   function WINDOWPOS_ISUNDEFINED (X : C_Int) return Bool;
+   function WINDOWPOS_ISCENTERED (X : C_Int) return Bool;
 """
 
 MANUAL_SPEC_EXTRAS["Atomic"] = """
-   --  Reference-count macros from SDL_atomic.h.
-   function SDL_AtomicIncRef (a : access SDL_AtomicInt) return C_Int;
-   function SDL_AtomicDecRef (a : access SDL_AtomicInt) return Bool;
+   --  Reference-count macros from atomic.h.
+   function AtomicIncRef (a : access AtomicInt) return C_Int;
+   function AtomicDecRef (a : access AtomicInt) return Bool;
 """
 
 MANUAL_SPEC_EXTRAS["Mouse"] = """
-   --  Button-mask macro from SDL_mouse.h.
-   function SDL_BUTTON_MASK (X : Uint32) return Uint32;
+   --  Button-mask macro from mouse.h.
+   function BUTTON_MASK (X : Uint32) return Uint32;
 """
 
 MANUAL_SPEC_EXTRAS["Keyboard"] = """
-   --  Scancode-to-keycode macro from SDL_keycode.h.
-   function SDL_SCANCODE_TO_KEYCODE (X : SDL_Scancode) return SDL_Keycode;
+   --  Scancode-to-keycode macro from keycode.h.
+   function SCANCODE_TO_KEYCODE (X : Scancode) return Keycode;
 """
 
 MANUAL_SPEC_EXTRAS["Stdinc"] = """
-   --  Header-only overflow-checked size arithmetic from SDL_stdinc.h.
-   function SDL_size_mul_check_overflow
+   --  Header-only overflow-checked size arithmetic from stdinc.h.
+   function size_mul_check_overflow
      (a : C_Size_T; b : C_Size_T; ret : access C_Size_T) return Bool;
-   function SDL_size_mul_check_overflow_builtin
+   function size_mul_check_overflow_builtin
      (a : C_Size_T; b : C_Size_T; ret : access C_Size_T) return Bool;
-   function SDL_size_add_check_overflow
+   function size_add_check_overflow
      (a : C_Size_T; b : C_Size_T; ret : access C_Size_T) return Bool;
-   function SDL_size_add_check_overflow_builtin
+   function size_add_check_overflow_builtin
      (a : C_Size_T; b : C_Size_T; ret : access C_Size_T) return Bool;
-   --  Four-character code macro from SDL_stdinc.h.
-   function SDL_FOURCC (A, B, C, D : Uint8) return Uint32;
+   --  Four-character code macro from stdinc.h.
+   function FOURCC (A, B, C, D : Uint8) return Uint32;
 """
 
 MANUAL_SPEC_EXTRAS["Pixels"] = """
-   --  Pixel-format and colorspace inspection macros from SDL_pixels.h.
-   function SDL_PIXELFLAG (format : SDL_PixelFormat) return Uint32;
-   function SDL_PIXELTYPE (format : SDL_PixelFormat) return SDL_PixelType;
-   function SDL_PIXELORDER (format : SDL_PixelFormat) return Uint32;
-   function SDL_PIXELLAYOUT (format : SDL_PixelFormat) return Uint32;
-   function SDL_BITSPERPIXEL (format : SDL_PixelFormat) return Uint32;
-   function SDL_BYTESPERPIXEL (format : SDL_PixelFormat) return Uint32;
-   function SDL_ISPIXELFORMAT_FOURCC (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_INDEXED (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_PACKED (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_ARRAY (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_10BIT (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_FLOAT (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_ALPHA (format : SDL_PixelFormat) return Bool;
-   function SDL_COLORSPACETYPE (cspace : SDL_Colorspace) return SDL_ColorType;
-   function SDL_COLORSPACERANGE (cspace : SDL_Colorspace) return SDL_ColorRange;
-   function SDL_COLORSPACECHROMA (cspace : SDL_Colorspace) return SDL_ChromaLocation;
-   function SDL_COLORSPACEPRIMARIES (cspace : SDL_Colorspace) return SDL_ColorPrimaries;
-   function SDL_COLORSPACETRANSFER (cspace : SDL_Colorspace) return SDL_TransferCharacteristics;
-   function SDL_COLORSPACEMATRIX (cspace : SDL_Colorspace) return SDL_MatrixCoefficients;
-   function SDL_ISCOLORSPACE_MATRIX_BT601 (cspace : SDL_Colorspace) return Bool;
-   function SDL_ISCOLORSPACE_MATRIX_BT709 (cspace : SDL_Colorspace) return Bool;
-   function SDL_ISCOLORSPACE_MATRIX_BT2020_NCL (cspace : SDL_Colorspace) return Bool;
-   function SDL_ISCOLORSPACE_LIMITED_RANGE (cspace : SDL_Colorspace) return Bool;
-   function SDL_ISCOLORSPACE_FULL_RANGE (cspace : SDL_Colorspace) return Bool;
+   --  Pixel-format and colorspace inspection macros from pixels.h.
+   function PIXELFLAG (format : PixelFormat) return Uint32;
+   function PIXELTYPE (format : PixelFormat) return PixelType;
+   function PIXELORDER (format : PixelFormat) return Uint32;
+   function PIXELLAYOUT (format : PixelFormat) return Uint32;
+   function BITSPERPIXEL (format : PixelFormat) return Uint32;
+   function BYTESPERPIXEL (format : PixelFormat) return Uint32;
+   function ISPIXELFORMAT_FOURCC (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_INDEXED (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_PACKED (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_ARRAY (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_10BIT (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_FLOAT (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_ALPHA (format : PixelFormat) return Bool;
+   function COLORSPACETYPE (cspace : Colorspace) return ColorType;
+   function COLORSPACERANGE (cspace : Colorspace) return ColorRange;
+   function COLORSPACECHROMA (cspace : Colorspace) return ChromaLocation;
+   function COLORSPACEPRIMARIES (cspace : Colorspace) return ColorPrimaries;
+   function COLORSPACETRANSFER (cspace : Colorspace) return TransferCharacteristics;
+   function COLORSPACEMATRIX (cspace : Colorspace) return MatrixCoefficients;
+   function ISCOLORSPACE_MATRIX_BT601 (cspace : Colorspace) return Bool;
+   function ISCOLORSPACE_MATRIX_BT709 (cspace : Colorspace) return Bool;
+   function ISCOLORSPACE_MATRIX_BT2020_NCL (cspace : Colorspace) return Bool;
+   function ISCOLORSPACE_LIMITED_RANGE (cspace : Colorspace) return Bool;
+   function ISCOLORSPACE_FULL_RANGE (cspace : Colorspace) return Bool;
 """
 
 MANUAL_SPEC_EXTRAS["Audio"] = """
-   --  Audio-format inspection macros from SDL_audio.h.
-   function SDL_AUDIO_BITSIZE (x : SDL_AudioFormat) return C_Int;
-   function SDL_AUDIO_BYTESIZE (x : SDL_AudioFormat) return C_Int;
-   function SDL_AUDIO_ISFLOAT (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISINT (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISSIGNED (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISUNSIGNED (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISBIGENDIAN (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_ISLITTLEENDIAN (x : SDL_AudioFormat) return Bool;
-   function SDL_AUDIO_FRAMESIZE (spec : SDL_AudioSpec) return C_Int;
+   --  Audio-format inspection macros from audio.h.
+   function AUDIO_BITSIZE (x : AudioFormat) return C_Int;
+   function AUDIO_BYTESIZE (x : AudioFormat) return C_Int;
+   function AUDIO_ISFLOAT (x : AudioFormat) return Bool;
+   function AUDIO_ISINT (x : AudioFormat) return Bool;
+   function AUDIO_ISSIGNED (x : AudioFormat) return Bool;
+   function AUDIO_ISUNSIGNED (x : AudioFormat) return Bool;
+   function AUDIO_ISBIGENDIAN (x : AudioFormat) return Bool;
+   function AUDIO_ISLITTLEENDIAN (x : AudioFormat) return Bool;
+   function AUDIO_FRAMESIZE (spec : AudioSpec) return C_Int;
 """
 
-MANUAL_SPEC_EXTRAS["Surface"] = """
-   --  Surface lock-state macro from SDL_surface.h.
-   function SDL_MUSTLOCK (S : access SDL_Surface) return Bool;
+MANUAL_SPEC_EXTRAS["Surfaces"] = """
+   --  Surface lock-state macro from surface.h.
+   function MUSTLOCK (S : access Surface) return Bool;
 """
 
 
 def ada_ident(name: str) -> str:
+    # The Ada binding drops SDL's C prefix from every exported identifier;
+    # External_Name aspects keep the real C symbol names.
+    if name.startswith("SDL_"):
+        name = name[4:]
     name = re.sub(r"[^A-Za-z0-9_]", "_", name)
     name = re.sub(r"__+", "_", name)
     if not name or name[0].isdigit():
@@ -423,6 +427,32 @@ def ada_ident(name: str) -> str:
     if name.lower() in RESERVED:
         name += "_v"
     return name
+
+
+def ada_name(name: str) -> str:
+    return ada_ident(name)
+
+
+def ada_ref(text: str) -> str:
+    """Strip the SDL_ prefix from identifiers inside a generated type text."""
+    return re.sub(r"(?<![A-Za-z0-9_])SDL_([A-Za-z0-9_]+)", r"\1", text)
+
+
+def qualify_type_ref(text: str) -> str:
+    """Qualify every type identifier in a generated type expression.
+
+    After dropping SDL_ prefixes, parameter and record-component names such as
+    DisplayID / Window / Rect are identical (Ada is case-insensitive) to type
+    names.  Fully qualifying type references prevents parameter and component
+    declarations from hiding the type marks.
+    """
+    keeps = {"access", "constant", "all", "in", "out", "null", "not"}
+
+    def repl(m):
+        tok = m.group(0)
+        return tok if tok.lower() in keeps else "Adasdl3." + tok
+
+    return re.sub(r"\b[A-Za-z][A-Za-z0-9_]*\b", repl, text)
 
 
 def cap(name: str) -> str:
@@ -1277,7 +1307,11 @@ class Generator:
             val = self.active_macros[name].strip()
             if not val:
                 continue
-            if name in self.enum_literals or name in self.type_names:
+            aname = ada_name(name)
+            if any(
+                aname.lower() == ada_name(x).lower()
+                for x in (self.enum_literals | self.type_names)
+            ):
                 continue
             # Pure C string literal(s).
             if '"' in val:
@@ -1494,6 +1528,9 @@ class Generator:
     # --------------------------------------------------------------- output
     def emit(self):
         self.out.mkdir(parents=True, exist_ok=True)
+        # Remove stale generated specs before writing the current package set.
+        for old in self.out.glob("*.ads"):
+            old.unlink()
         self.emit_root()
         self.emit_packages()
 
@@ -1534,9 +1571,13 @@ class Generator:
             "   subtype Void_Pointer is System.Address;",
             "   subtype C_String is Interfaces.C.Strings.chars_ptr;",
             "",
-            "   --  C bool.  Standard Boolean has an 8-bit Object_Size on GNAT and",
-            "   --  is ABI-compatible with C99 _Bool; Bool is an alias for clarity.",
-            "   subtype Bool is Boolean;",
+            "   --  C99 _Bool.  A derived Boolean with C convention and 8-bit size;",
+            "   --  using Standard.Boolean directly triggers GNAT's -gnatwx warning",
+            "   --  for imported C bool parameters/returns.",
+            "   type Bool is new Boolean;",
+            "   for Bool use (False => 0, True => 1);",
+            "   pragma Convention (C, Bool);",
+            "   for Bool'Size use 8;",
             "",
             "   --  SDL fixed-width integer types.",
             "   subtype Uint8 is Interfaces.Unsigned_8;",
@@ -1585,12 +1626,12 @@ class Generator:
                 else:
                     ok = target not in self.aliases
                 if ok:
-                    L.append(f"   subtype {k} is {target};")
+                    L.append(f"   subtype {ada_name(k)} is {ada_ref(target)};")
                     emitted_aliases.add(k)
                     del pending[k]
                     changed = True
                 elif target in emitted_aliases:
-                    L.append(f"   subtype {k} is {target};")
+                    L.append(f"   subtype {ada_name(k)} is {ada_ref(target)};")
                     emitted_aliases.add(k)
                     del pending[k]
                     changed = True
@@ -1598,19 +1639,20 @@ class Generator:
             target = pending[k]["target"]
             if target.endswith("_Access"):
                 continue
-            L.append(f"   subtype {k} is {target};")
+            L.append(f"   subtype {ada_name(k)} is {ada_ref(target)};")
             emitted_aliases.add(k)
         for name, target in self.special_subtypes.items():
-            L.append(f"   subtype {name} is {target};")
+            L.append(f"   subtype {ada_name(name)} is {ada_ref(target)};")
         L.append("")
 
         # Enums.
         L.append("   --  C enumerations.")
         for name, info in self.enums.items():
+            tname = ada_name(name)
             lits = info["lits"]
-            lit_names = [nome for nome, _ in lits]
+            lit_names = [ada_name(nome) for nome, _ in lits]
             # Wrap long enumeration declarations.
-            L.append(f"   type {name} is")
+            L.append(f"   type {tname} is")
             line = "     ("
             for i, ln in enumerate(lit_names):
                 piece = ln + ("," if i < len(lit_names) - 1 else ");")
@@ -1621,14 +1663,15 @@ class Generator:
                     line += (" " if line != "     (" else "") + piece
             if line.strip():
                 L.append(line)
-            L.append(f"   for {name} use")
+            L.append(f"   for {tname} use")
             line = "     ("
             for i, (ln, v) in enumerate(lits):
+                aln = ada_name(ln)
                 if v < 0:
                     vs = f"-{abs(v)}"
                 else:
                     vs = str(v)
-                piece = f"{ln} => {vs}" + ("," if i < len(lits) - 1 else ");")
+                piece = f"{aln} => {vs}" + ("," if i < len(lits) - 1 else ");")
                 if len(line) + len(piece) + 1 > 100:
                     L.append(line)
                     line = "      " + piece
@@ -1636,10 +1679,10 @@ class Generator:
                     line += (" " if line != "     (" else "") + piece
             if line.strip():
                 L.append(line)
-            L.append(f"   for {name}'Size use 32;")
+            L.append(f"   for {tname}'Size use 32;")
             for alias_name, target_name in info.get("aliases", []):
                 L.append(
-                    f"   {alias_name} : constant {name} := {target_name};"
+                    f"   {ada_name(alias_name)} : constant {tname} := {ada_name(target_name)};"
                 )
             L.append("")
         # Synthetic discriminant enums for C unions.
@@ -1650,11 +1693,11 @@ class Generator:
         ]
         union_disc = {}
         for r in union_records:
-            disc_type = f"{r.name}_Field"
+            disc_type = ada_ref(f"{r.name}_Field")
             union_disc[r.name] = disc_type
             lits = []
             for _, _, raw_name in r.fields:
-                lits.append(f"{r.name.upper()}_FIELD_{ada_ident(raw_name).upper()}")
+                lits.append(ada_name(f"{r.name.upper()}_FIELD_{ada_ident(raw_name).upper()}"))
             # Ensure uniqueness in the unlikely case of reserved suffix clash.
             seen = set()
             for i, lit in enumerate(lits):
@@ -1673,28 +1716,30 @@ class Generator:
         # Record incomplete declarations.
         L.append("   --  Forward declarations for records and opaque handles.")
         for r in self.records.values():
-            L.append(f"   type {r.name};")
+            L.append(f"   type {ada_name(r.name)};")
         L.append("")
         L.append("   --  Opaque C structs/unions.")
         for r in self.records.values():
             if r.opaque:
-                L.append(f"   type {r.name} is limited null record;")
-                L.append(f"   pragma Convention (C, {r.name});")
+                L.append(f"   type {ada_name(r.name)} is limited null record;")
+                L.append(f"   pragma Convention (C, {ada_name(r.name)});")
         L.append("")
 
         # Access types for records.
         L.append("   --  Access types for records and opaque handles.")
         for r in self.records.values():
-            L.append(f"   type {r.name}_Access is access all {r.name};")
-            L.append(f"   pragma Convention (C, {r.name}_Access);")
+            rn = ada_name(r.name)
+            L.append(f"   type {rn}_Access is access all {rn};")
+            L.append(f"   pragma Convention (C, {rn}_Access);")
         L.append("")
 
-        # Pointer typedef aliases (e.g. SDL_GLContext).
+        # Pointer typedef aliases (e.g. GLContext).
         if self.pointer_aliases:
             L.append("   --  Pointer typedefs.")
             for name, info in self.pointer_aliases.items():
-                L.append(f"   type {name} is access all {info['target']};")
-                L.append(f"   pragma Convention (C, {name});")
+                an = ada_name(name)
+                L.append(f"   type {an} is access all {ada_ref(info['target'])};")
+                L.append(f"   pragma Convention (C, {an});")
             L.append("")
 
         # Extra access types whose base is available now (not callbacks/late).
@@ -1708,8 +1753,8 @@ class Generator:
                 if not any_emitted:
                     L.append(comment)
                     any_emitted = True
-                nm = self.extra_access_types[base]
-                L.append(f"   type {nm} is access all {base};")
+                nm = ada_ref(self.extra_access_types[base])
+                L.append(f"   type {nm} is access all {ada_ref(base)};")
                 L.append(f"   pragma Convention (C, {nm});")
             if any_emitted:
                 L.append("")
@@ -1729,7 +1774,7 @@ class Generator:
         if self.late_aliases:
             L.append("   --  Late typedef aliases for records.")
             for name, info in self.late_aliases.items():
-                L.append(f"   subtype {name} is {info['target']};")
+                L.append(f"   subtype {ada_name(name)} is {ada_ref(info['target'])};")
             L.append("")
         late_need = []
         for base in sorted(self.extra_access_types):
@@ -1738,8 +1783,8 @@ class Generator:
         if late_need:
             L.append("   --  Access types for late typedef aliases.")
             for base in late_need:
-                nm = self.extra_access_types[base]
-                L.append(f"   type {nm} is access all {base};")
+                nm = ada_ref(self.extra_access_types[base])
+                L.append(f"   type {nm} is access all {ada_ref(base)};")
                 L.append(f"   pragma Convention (C, {nm});")
             L.append("")
 
@@ -1783,8 +1828,8 @@ class Generator:
         for name in order:
             cb = self.callbacks[name]
             keyword = "procedure" if cb.ada_ret is None else "function"
-            params = cb.ada_params or []
-            L.append(f"   type {name} is access {keyword}")
+            params = [(pn, ada_ref(pt)) for pn, pt in (cb.ada_params or [])]
+            L.append(f"   type {ada_name(name)} is access {keyword}")
             if params:
                 line = "     ("
                 for i, (pn, pt) in enumerate(params):
@@ -1797,10 +1842,7 @@ class Generator:
                 if line.strip():
                     L.append(line)
             if cb.ada_ret is not None:
-                if params:
-                    L.append(f"     return {cb.ada_ret}")
-                else:
-                    L.append(f"     return {cb.ada_ret}")
+                L.append(f"     return {ada_ref(cb.ada_ret)}")
             # remove trailing semicolon from last parameter? Syntax:
             # type T is access function (A : X; B : Y) return R;
             # We joined last param with ")" no semicolon.
@@ -1876,23 +1918,25 @@ class Generator:
                     rng = f"0 .. {dims[0] - 1}"
                 else:
                     rng = ", ".join(f"0 .. {d - 1}" for d in dims)
-                L.append(f"   type {name} is array ({rng}) of {info['elem']};")
-                L.append(f"   pragma Convention (C, {name});")
+                an = ada_ref(name)
+                L.append(f"   type {an} is array ({rng}) of {ada_ref(info['elem'])};")
+                L.append(f"   pragma Convention (C, {an});")
                 L.append("")
                 continue
             r = rec_by_name[name]
+            rn = ada_name(r.name)
             if not r.is_union:
-                L.append(f"   type {r.name} is record")
+                L.append(f"   type {rn} is record")
                 if not r.fields:
                     L.append("      null;")
                 for fname, ftype, _ in r.fields:
-                    L.append(f"      {fname} : {ftype};")
+                    L.append(f"      {fname} : {qualify_type_ref(ada_ref(ftype))};")
                 L.append("   end record;")
-                L.append(f"   pragma Convention (C, {r.name});")
+                L.append(f"   pragma Convention (C, {rn});")
                 if r.size is not None:
-                    L.append(f"   for {r.name}'Size use {r.size * 8};")
+                    L.append(f"   for {rn}'Size use {r.size * 8};")
                 if r.align is not None:
-                    L.append(f"   for {r.name}'Alignment use {r.align};")
+                    L.append(f"   for {rn}'Alignment use {r.align};")
                 L.append("")
             else:
                 # Unchecked_Union variant record; discriminant overlays the
@@ -1900,37 +1944,62 @@ class Generator:
                 disc = r.disc_type
                 lits = r.disc_literals
                 default = lits[-1] if lits else "others"
-                L.append(f"   type {r.name} (Kind : {disc} := {default}) is record")
+                L.append(f"   type {rn} (Kind : {disc} := {default}) is record")
                 L.append("      case Kind is")
                 for (fname, ftype, _), lit in zip(r.fields, lits):
-                    L.append(f"         when {lit} => {fname} : {ftype};")
+                    L.append(f"         when {lit} => {fname} : {qualify_type_ref(ada_ref(ftype))};")
                 L.append("      end case;")
                 L.append("   end record;")
-                L.append(f"   pragma Unchecked_Union ({r.name});")
-                L.append(f"   pragma Convention (C, {r.name});")
+                L.append(f"   pragma Unchecked_Union ({rn});")
+                L.append(f"   pragma Convention (C, {rn});")
                 if r.size is not None:
-                    L.append(f"   for {r.name}'Size use {r.size * 8};")
+                    L.append(f"   for {rn}'Size use {r.size * 8};")
                 if r.align is not None:
-                    L.append(f"   for {r.name}'Alignment use {r.align};")
+                    L.append(f"   for {rn}'Alignment use {r.align};")
                 L.append("")
 
     def emit_constants(self, L):
+        occupied = set()
+
+        def occupy(nm):
+            occupied.add(ada_name(nm).lower())
+
+        for nm in self.type_names:
+            occupy(nm)
+        for nm in self.enum_literals:
+            occupy(nm)
+        for r in self.records.values():
+            occupy(r.name)
+            occupy(r.name + "_Access")
+        for nm in self.aliases:
+            occupy(nm)
+        for nm in self.pointer_aliases:
+            occupy(nm)
+        for nm in self.late_aliases:
+            occupy(nm)
+        for nm in self.callbacks:
+            occupy(nm)
+        for nm in self.extra_access_types.values():
+            occupy(nm)
+        for info in self.array_types.values():
+            occupy(info["name"])
+        for nm, _ in self.special_int_constants:
+            occupy(nm)
         if self.special_int_constants:
-            L.append("   --  SDL_EventType values (SDL_EventType is a Uint32 subtype).")
+            L.append("   --  EventType values (EventType is a Uint32 subtype).")
             for nm, v in self.special_int_constants:
-                L.append(f"   {nm} : constant := {v};")
+                L.append(f"   {ada_name(nm)} : constant := {v};")
             L.append("")
         if not self.macro_constants:
             return
         L.append("   --  Public C constants (from SDL3 headers).")
-        # Enum literals and type names share the root namespace.
-        occupied = set(self.enum_literals) | set(self.type_names)
-        # Also avoid synthetic discriminator literals and existing decl names.
         seen_macro = set()
         for name, kind, value, h in sorted(self.macro_constants):
-            if name in occupied or name in seen_macro:
+            aname = ada_name(name)
+            key = aname.lower()
+            if key in occupied or key in seen_macro:
                 continue
-            seen_macro.add(name)
+            seen_macro.add(key)
             if kind == "string":
                 s = value.replace('"', '""')
                 # Embed control characters as Character'Val concatenation.
@@ -1950,20 +2019,17 @@ class Generator:
                     expr = " & ".join(parts)
                 else:
                     expr = f'"{s}"'
-                L.append(f"   {name} : constant String := {expr};")
+                L.append(f"   {aname} : constant String := {expr};")
             elif kind == "int":
                 v = str(value)
-                if v.startswith("-"):
-                    L.append(f"   {name} : constant := {v};")
-                else:
-                    L.append(f"   {name} : constant := {v};")
+                L.append(f"   {aname} : constant := {v};")
             elif kind == "float":
                 v = value
                 if "e" not in v.lower() and "." not in v:
                     v += ".0"
-                L.append(f"   {name} : constant := {v};")
+                L.append(f"   {aname} : constant := {v};")
         L.append("")
-        L.append("   --  Version constants (also available via Adasdl3.Version).")
+        L.append("   --  Version constants (also available via Adasdl3.Version_Info).")
         L.append("")
 
     def emit_packages(self):
@@ -1983,12 +2049,16 @@ class Generator:
                 "",
             ]
             for f in by_pkg.get(pkg, []):
-                params = f["params"]
-                ret = f["ret"]
+                params = [(pn, qualify_type_ref(ada_ref(pt))) for pn, pt in f["params"]]
+                ret = (
+                    qualify_type_ref(ada_ref(f["ret"]))
+                    if f["ret"] is not None
+                    else None
+                )
                 if ret is None:
-                    L.append(f"   procedure {f['name']}")
+                    L.append(f"   procedure {ada_name(f['name'])}")
                 else:
-                    L.append(f"   function {f['name']}")
+                    L.append(f"   function {ada_name(f['name'])}")
                 if params:
                     line = "     ("
                     for i, (pn, pt) in enumerate(params):

@@ -3,335 +3,356 @@
 
 package Adasdl3.Render is
 
-   function SDL_GetNumRenderDrivers
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumRenderDrivers";
-   function SDL_GetRenderDriver
-     (index : C_Int)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetRenderDriver";
-   function SDL_CreateWindowAndRenderer
-     (title : C_String; width : C_Int; height : C_Int; window_flags : SDL_WindowFlags;
-      window : Void_Pointer; renderer : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CreateWindowAndRenderer";
-   function SDL_CreateRenderer
-     (window : access SDL_Window; name : C_String)
-     return SDL_Renderer_Access with Import => True, Convention => C, External_Name => "SDL_CreateRenderer";
-   function SDL_CreateRendererWithProperties
-     (props : SDL_PropertiesID)
-     return SDL_Renderer_Access with Import => True, Convention => C, External_Name => "SDL_CreateRendererWithProperties";
-   function SDL_CreateGPURenderer
-     (device : access SDL_GPUDevice; window : access SDL_Window)
-     return SDL_Renderer_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPURenderer";
-   function SDL_GetGPURendererDevice
-     (renderer : access SDL_Renderer)
-     return SDL_GPUDevice_Access with Import => True, Convention => C, External_Name => "SDL_GetGPURendererDevice";
-   function SDL_CreateSoftwareRenderer
-     (surface : access SDL_Surface)
-     return SDL_Renderer_Access with Import => True, Convention => C, External_Name => "SDL_CreateSoftwareRenderer";
-   function SDL_GetRenderer
-     (window : access SDL_Window)
-     return SDL_Renderer_Access with Import => True, Convention => C, External_Name => "SDL_GetRenderer";
-   function SDL_GetRenderWindow
-     (renderer : access SDL_Renderer)
-     return SDL_Window_Access with Import => True, Convention => C, External_Name => "SDL_GetRenderWindow";
-   function SDL_GetRendererName
-     (renderer : access SDL_Renderer)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetRendererName";
-   function SDL_GetRendererProperties
-     (renderer : access SDL_Renderer)
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetRendererProperties";
-   function SDL_GetRenderOutputSize
-     (renderer : access SDL_Renderer; w : access C_Int; h : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderOutputSize";
-   function SDL_GetCurrentRenderOutputSize
-     (renderer : access SDL_Renderer; w : access C_Int; h : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetCurrentRenderOutputSize";
-   function SDL_CreateTexture
-     (renderer : access SDL_Renderer; format : SDL_PixelFormat; access_v : SDL_TextureAccess;
-      w : C_Int; h : C_Int)
-     return SDL_Texture_Access with Import => True, Convention => C, External_Name => "SDL_CreateTexture";
-   function SDL_CreateTextureFromSurface
-     (renderer : access SDL_Renderer; surface : access SDL_Surface)
-     return SDL_Texture_Access with Import => True, Convention => C, External_Name => "SDL_CreateTextureFromSurface";
-   function SDL_CreateTextureWithProperties
-     (renderer : access SDL_Renderer; props : SDL_PropertiesID)
-     return SDL_Texture_Access with Import => True, Convention => C, External_Name => "SDL_CreateTextureWithProperties";
-   function SDL_GetTextureProperties
-     (texture : access SDL_Texture)
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetTextureProperties";
-   function SDL_GetRendererFromTexture
-     (texture : access SDL_Texture)
-     return SDL_Renderer_Access with Import => True, Convention => C, External_Name => "SDL_GetRendererFromTexture";
-   function SDL_GetTextureSize
-     (texture : access SDL_Texture; w : access C_Float; h : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureSize";
-   function SDL_SetTexturePalette
-     (texture : access SDL_Texture; palette : access SDL_Palette)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetTexturePalette";
-   function SDL_GetTexturePalette
-     (texture : access SDL_Texture)
-     return SDL_Palette_Access with Import => True, Convention => C, External_Name => "SDL_GetTexturePalette";
-   function SDL_SetTextureColorMod
-     (texture : access SDL_Texture; r : Uint8; g : Uint8; b : Uint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureColorMod";
-   function SDL_SetTextureColorModFloat
-     (texture : access SDL_Texture; r : C_Float; g : C_Float; b : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureColorModFloat";
-   function SDL_GetTextureColorMod
-     (texture : access SDL_Texture; r : access Uint8; g : access Uint8; b : access Uint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureColorMod";
-   function SDL_GetTextureColorModFloat
-     (texture : access SDL_Texture; r : access C_Float; g : access C_Float; b : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureColorModFloat";
-   function SDL_SetTextureAlphaMod
-     (texture : access SDL_Texture; alpha : Uint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureAlphaMod";
-   function SDL_SetTextureAlphaModFloat
-     (texture : access SDL_Texture; alpha : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureAlphaModFloat";
-   function SDL_GetTextureAlphaMod
-     (texture : access SDL_Texture; alpha : access Uint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureAlphaMod";
-   function SDL_GetTextureAlphaModFloat
-     (texture : access SDL_Texture; alpha : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureAlphaModFloat";
-   function SDL_SetTextureBlendMode
-     (texture : access SDL_Texture; blendMode : SDL_BlendMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureBlendMode";
-   function SDL_GetTextureBlendMode
-     (texture : access SDL_Texture; blendMode : access SDL_BlendMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureBlendMode";
-   function SDL_SetTextureScaleMode
-     (texture : access SDL_Texture; scaleMode : SDL_ScaleMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureScaleMode";
-   function SDL_GetTextureScaleMode
-     (texture : access SDL_Texture; scaleMode : access SDL_ScaleMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureScaleMode";
-   function SDL_UpdateTexture
-     (texture : access SDL_Texture; rect : access constant SDL_Rect; pixels : Void_Pointer;
-      pitch : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_UpdateTexture";
-   function SDL_UpdateYUVTexture
-     (texture : access SDL_Texture; rect : access constant SDL_Rect; Yplane : access constant Uint8;
-      Ypitch : C_Int; Uplane : access constant Uint8; Upitch : C_Int;
-      Vplane : access constant Uint8; Vpitch : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_UpdateYUVTexture";
-   function SDL_UpdateNVTexture
-     (texture : access SDL_Texture; rect : access constant SDL_Rect; Yplane : access constant Uint8;
-      Ypitch : C_Int; UVplane : access constant Uint8; UVpitch : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_UpdateNVTexture";
-   function SDL_LockTexture
-     (texture : access SDL_Texture; rect : access constant SDL_Rect; pixels : Void_Pointer;
-      pitch : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_LockTexture";
-   function SDL_LockTextureToSurface
-     (texture : access SDL_Texture; rect : access constant SDL_Rect; surface : Void_Pointer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_LockTextureToSurface";
-   procedure SDL_UnlockTexture
-     (texture : access SDL_Texture) with Import => True, Convention => C, External_Name => "SDL_UnlockTexture";
-   function SDL_SetRenderTarget
-     (renderer : access SDL_Renderer; texture : access SDL_Texture)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderTarget";
-   function SDL_GetRenderTarget
-     (renderer : access SDL_Renderer)
-     return SDL_Texture_Access with Import => True, Convention => C, External_Name => "SDL_GetRenderTarget";
-   function SDL_SetRenderLogicalPresentation
-     (renderer : access SDL_Renderer; w : C_Int; h : C_Int; mode : SDL_RendererLogicalPresentation)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderLogicalPresentation";
-   function SDL_GetRenderLogicalPresentation
-     (renderer : access SDL_Renderer; w : access C_Int; h : access C_Int;
-      mode : access SDL_RendererLogicalPresentation)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderLogicalPresentation";
-   function SDL_GetRenderLogicalPresentationRect
-     (renderer : access SDL_Renderer; rect : access SDL_FRect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderLogicalPresentationRect";
-   function SDL_RenderCoordinatesFromWindow
-     (renderer : access SDL_Renderer; window_x : C_Float; window_y : C_Float; x : access C_Float;
-      y : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderCoordinatesFromWindow";
-   function SDL_RenderCoordinatesToWindow
-     (renderer : access SDL_Renderer; x : C_Float; y : C_Float; window_x : access C_Float;
-      window_y : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderCoordinatesToWindow";
-   function SDL_ConvertEventToRenderCoordinates
-     (renderer : access SDL_Renderer; event : access SDL_Event)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ConvertEventToRenderCoordinates";
-   function SDL_SetRenderViewport
-     (renderer : access SDL_Renderer; rect : access constant SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderViewport";
-   function SDL_GetRenderViewport
-     (renderer : access SDL_Renderer; rect : access SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderViewport";
-   function SDL_RenderViewportSet
-     (renderer : access SDL_Renderer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderViewportSet";
-   function SDL_GetRenderSafeArea
-     (renderer : access SDL_Renderer; rect : access SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderSafeArea";
-   function SDL_SetRenderClipRect
-     (renderer : access SDL_Renderer; rect : access constant SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderClipRect";
-   function SDL_GetRenderClipRect
-     (renderer : access SDL_Renderer; rect : access SDL_Rect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderClipRect";
-   function SDL_RenderClipEnabled
-     (renderer : access SDL_Renderer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderClipEnabled";
-   function SDL_SetRenderScale
-     (renderer : access SDL_Renderer; scaleX : C_Float; scaleY : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderScale";
-   function SDL_GetRenderScale
-     (renderer : access SDL_Renderer; scaleX : access C_Float; scaleY : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderScale";
-   function SDL_SetRenderDrawColor
-     (renderer : access SDL_Renderer; r : Uint8; g : Uint8; b : Uint8; a : Uint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderDrawColor";
-   function SDL_SetRenderDrawColorFloat
-     (renderer : access SDL_Renderer; r : C_Float; g : C_Float; b : C_Float; a : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderDrawColorFloat";
-   function SDL_GetRenderDrawColor
-     (renderer : access SDL_Renderer; r : access Uint8; g : access Uint8; b : access Uint8;
-      a : access Uint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderDrawColor";
-   function SDL_GetRenderDrawColorFloat
-     (renderer : access SDL_Renderer; r : access C_Float; g : access C_Float; b : access C_Float;
-      a : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderDrawColorFloat";
-   function SDL_SetRenderColorScale
-     (renderer : access SDL_Renderer; scale : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderColorScale";
-   function SDL_GetRenderColorScale
-     (renderer : access SDL_Renderer; scale : access C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderColorScale";
-   function SDL_SetRenderDrawBlendMode
-     (renderer : access SDL_Renderer; blendMode : SDL_BlendMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderDrawBlendMode";
-   function SDL_GetRenderDrawBlendMode
-     (renderer : access SDL_Renderer; blendMode : access SDL_BlendMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderDrawBlendMode";
-   function SDL_RenderClear
-     (renderer : access SDL_Renderer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderClear";
-   function SDL_RenderPoint
-     (renderer : access SDL_Renderer; x : C_Float; y : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderPoint";
-   function SDL_RenderPoints
-     (renderer : access SDL_Renderer; points : access constant SDL_FPoint; count : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderPoints";
-   function SDL_RenderLine
-     (renderer : access SDL_Renderer; x1 : C_Float; y1 : C_Float; x2 : C_Float; y2 : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderLine";
-   function SDL_RenderLines
-     (renderer : access SDL_Renderer; points : access constant SDL_FPoint; count : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderLines";
-   function SDL_RenderRect
-     (renderer : access SDL_Renderer; rect : access constant SDL_FRect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderRect";
-   function SDL_RenderRects
-     (renderer : access SDL_Renderer; rects : access constant SDL_FRect; count : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderRects";
-   function SDL_RenderFillRect
-     (renderer : access SDL_Renderer; rect : access constant SDL_FRect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderFillRect";
-   function SDL_RenderFillRects
-     (renderer : access SDL_Renderer; rects : access constant SDL_FRect; count : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderFillRects";
-   function SDL_RenderTexture
-     (renderer : access SDL_Renderer; texture : access SDL_Texture;
-      srcrect : access constant SDL_FRect; dstrect : access constant SDL_FRect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderTexture";
-   function SDL_RenderTextureRotated
-     (renderer : access SDL_Renderer; texture : access SDL_Texture;
-      srcrect : access constant SDL_FRect; dstrect : access constant SDL_FRect; angle : C_Double;
-      center : access constant SDL_FPoint; flip : SDL_FlipMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderTextureRotated";
-   function SDL_RenderTextureAffine
-     (renderer : access SDL_Renderer; texture : access SDL_Texture;
-      srcrect : access constant SDL_FRect; origin : access constant SDL_FPoint;
-      right : access constant SDL_FPoint; down : access constant SDL_FPoint)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderTextureAffine";
-   function SDL_RenderTextureTiled
-     (renderer : access SDL_Renderer; texture : access SDL_Texture;
-      srcrect : access constant SDL_FRect; scale : C_Float; dstrect : access constant SDL_FRect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderTextureTiled";
-   function SDL_RenderTexture9Grid
-     (renderer : access SDL_Renderer; texture : access SDL_Texture;
-      srcrect : access constant SDL_FRect; left_width : C_Float; right_width : C_Float;
-      top_height : C_Float; bottom_height : C_Float; scale : C_Float;
-      dstrect : access constant SDL_FRect)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderTexture9Grid";
-   function SDL_RenderTexture9GridTiled
-     (renderer : access SDL_Renderer; texture : access SDL_Texture;
-      srcrect : access constant SDL_FRect; left_width : C_Float; right_width : C_Float;
-      top_height : C_Float; bottom_height : C_Float; scale : C_Float;
-      dstrect : access constant SDL_FRect; tileScale : C_Float)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderTexture9GridTiled";
-   function SDL_RenderGeometry
-     (renderer : access SDL_Renderer; texture : access SDL_Texture;
-      vertices : access constant SDL_Vertex; num_vertices : C_Int; indices : access constant C_Int;
-      num_indices : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderGeometry";
-   function SDL_RenderGeometryRaw
-     (renderer : access SDL_Renderer; texture : access SDL_Texture; xy : access constant C_Float;
-      xy_stride : C_Int; color : access constant SDL_FColor; color_stride : C_Int;
-      uv : access constant C_Float; uv_stride : C_Int; num_vertices : C_Int; indices : Void_Pointer;
-      num_indices : C_Int; size_indices : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderGeometryRaw";
-   function SDL_SetRenderTextureAddressMode
-     (renderer : access SDL_Renderer; u_mode : SDL_TextureAddressMode;
-      v_mode : SDL_TextureAddressMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderTextureAddressMode";
-   function SDL_GetRenderTextureAddressMode
-     (renderer : access SDL_Renderer; u_mode : access SDL_TextureAddressMode;
-      v_mode : access SDL_TextureAddressMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderTextureAddressMode";
-   function SDL_RenderReadPixels
-     (renderer : access SDL_Renderer; rect : access constant SDL_Rect)
-     return SDL_Surface_Access with Import => True, Convention => C, External_Name => "SDL_RenderReadPixels";
-   function SDL_RenderPresent
-     (renderer : access SDL_Renderer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderPresent";
-   procedure SDL_DestroyTexture
-     (texture : access SDL_Texture) with Import => True, Convention => C, External_Name => "SDL_DestroyTexture";
-   procedure SDL_DestroyRenderer
-     (renderer : access SDL_Renderer) with Import => True, Convention => C, External_Name => "SDL_DestroyRenderer";
-   function SDL_FlushRenderer
-     (renderer : access SDL_Renderer)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_FlushRenderer";
-   function SDL_GetRenderMetalLayer
-     (renderer : access SDL_Renderer)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetRenderMetalLayer";
-   function SDL_GetRenderMetalCommandEncoder
-     (renderer : access SDL_Renderer)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetRenderMetalCommandEncoder";
-   function SDL_AddVulkanRenderSemaphores
-     (renderer : access SDL_Renderer; wait_stage_mask : Uint32; wait_semaphore : Sint64;
-      signal_semaphore : Sint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_AddVulkanRenderSemaphores";
-   function SDL_SetRenderVSync
-     (renderer : access SDL_Renderer; vsync : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderVSync";
-   function SDL_GetRenderVSync
-     (renderer : access SDL_Renderer; vsync : access C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderVSync";
-   function SDL_RenderDebugText
-     (renderer : access SDL_Renderer; x : C_Float; y : C_Float; str : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_RenderDebugText";
-   function SDL_SetDefaultTextureScaleMode
-     (renderer : access SDL_Renderer; scale_mode : SDL_ScaleMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetDefaultTextureScaleMode";
-   function SDL_GetDefaultTextureScaleMode
-     (renderer : access SDL_Renderer; scale_mode : access SDL_ScaleMode)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetDefaultTextureScaleMode";
-   function SDL_CreateGPURenderState
-     (renderer : access SDL_Renderer; createinfo : access constant SDL_GPURenderStateCreateInfo)
-     return SDL_GPURenderState_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPURenderState";
-   function SDL_SetGPURenderStateFragmentUniforms
-     (state : access SDL_GPURenderState; slot_index : Uint32; data : Void_Pointer; length : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetGPURenderStateFragmentUniforms";
-   function SDL_SetGPURenderState
-     (renderer : access SDL_Renderer; state : access SDL_GPURenderState)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetGPURenderState";
-   procedure SDL_DestroyGPURenderState
-     (state : access SDL_GPURenderState) with Import => True, Convention => C, External_Name => "SDL_DestroyGPURenderState";
+   function GetNumRenderDrivers
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_GetNumRenderDrivers";
+   function GetRenderDriver
+     (index : Adasdl3.C_Int)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetRenderDriver";
+   function CreateWindowAndRenderer
+     (title : Adasdl3.C_String; width : Adasdl3.C_Int; height : Adasdl3.C_Int;
+      window_flags : Adasdl3.WindowFlags; window : Adasdl3.Void_Pointer;
+      renderer : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CreateWindowAndRenderer";
+   function CreateRenderer
+     (window : access Adasdl3.Window; name : Adasdl3.C_String)
+     return Adasdl3.Renderer_Access with Import => True, Convention => C, External_Name => "SDL_CreateRenderer";
+   function CreateRendererWithProperties
+     (props : Adasdl3.PropertiesID)
+     return Adasdl3.Renderer_Access with Import => True, Convention => C, External_Name => "SDL_CreateRendererWithProperties";
+   function CreateGPURenderer
+     (device : access Adasdl3.GPUDevice; window : access Adasdl3.Window)
+     return Adasdl3.Renderer_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPURenderer";
+   function GetGPURendererDevice
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.GPUDevice_Access with Import => True, Convention => C, External_Name => "SDL_GetGPURendererDevice";
+   function CreateSoftwareRenderer
+     (surface : access Adasdl3.Surface)
+     return Adasdl3.Renderer_Access with Import => True, Convention => C, External_Name => "SDL_CreateSoftwareRenderer";
+   function GetRenderer
+     (window : access Adasdl3.Window)
+     return Adasdl3.Renderer_Access with Import => True, Convention => C, External_Name => "SDL_GetRenderer";
+   function GetRenderWindow
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Window_Access with Import => True, Convention => C, External_Name => "SDL_GetRenderWindow";
+   function GetRendererName
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetRendererName";
+   function GetRendererProperties
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetRendererProperties";
+   function GetRenderOutputSize
+     (renderer : access Adasdl3.Renderer; w : access Adasdl3.C_Int; h : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderOutputSize";
+   function GetCurrentRenderOutputSize
+     (renderer : access Adasdl3.Renderer; w : access Adasdl3.C_Int; h : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetCurrentRenderOutputSize";
+   function CreateTexture
+     (renderer : access Adasdl3.Renderer; format : Adasdl3.PixelFormat;
+      access_v : Adasdl3.TextureAccess; w : Adasdl3.C_Int; h : Adasdl3.C_Int)
+     return Adasdl3.Texture_Access with Import => True, Convention => C, External_Name => "SDL_CreateTexture";
+   function CreateTextureFromSurface
+     (renderer : access Adasdl3.Renderer; surface : access Adasdl3.Surface)
+     return Adasdl3.Texture_Access with Import => True, Convention => C, External_Name => "SDL_CreateTextureFromSurface";
+   function CreateTextureWithProperties
+     (renderer : access Adasdl3.Renderer; props : Adasdl3.PropertiesID)
+     return Adasdl3.Texture_Access with Import => True, Convention => C, External_Name => "SDL_CreateTextureWithProperties";
+   function GetTextureProperties
+     (texture : access Adasdl3.Texture)
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetTextureProperties";
+   function GetRendererFromTexture
+     (texture : access Adasdl3.Texture)
+     return Adasdl3.Renderer_Access with Import => True, Convention => C, External_Name => "SDL_GetRendererFromTexture";
+   function GetTextureSize
+     (texture : access Adasdl3.Texture; w : access Adasdl3.C_Float; h : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureSize";
+   function SetTexturePalette
+     (texture : access Adasdl3.Texture; palette : access Adasdl3.Palette)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetTexturePalette";
+   function GetTexturePalette
+     (texture : access Adasdl3.Texture)
+     return Adasdl3.Palette_Access with Import => True, Convention => C, External_Name => "SDL_GetTexturePalette";
+   function SetTextureColorMod
+     (texture : access Adasdl3.Texture; r : Adasdl3.Uint8; g : Adasdl3.Uint8; b : Adasdl3.Uint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureColorMod";
+   function SetTextureColorModFloat
+     (texture : access Adasdl3.Texture; r : Adasdl3.C_Float; g : Adasdl3.C_Float;
+      b : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureColorModFloat";
+   function GetTextureColorMod
+     (texture : access Adasdl3.Texture; r : access Adasdl3.Uint8; g : access Adasdl3.Uint8;
+      b : access Adasdl3.Uint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureColorMod";
+   function GetTextureColorModFloat
+     (texture : access Adasdl3.Texture; r : access Adasdl3.C_Float; g : access Adasdl3.C_Float;
+      b : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureColorModFloat";
+   function SetTextureAlphaMod
+     (texture : access Adasdl3.Texture; alpha : Adasdl3.Uint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureAlphaMod";
+   function SetTextureAlphaModFloat
+     (texture : access Adasdl3.Texture; alpha : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureAlphaModFloat";
+   function GetTextureAlphaMod
+     (texture : access Adasdl3.Texture; alpha : access Adasdl3.Uint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureAlphaMod";
+   function GetTextureAlphaModFloat
+     (texture : access Adasdl3.Texture; alpha : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureAlphaModFloat";
+   function SetTextureBlendMode
+     (texture : access Adasdl3.Texture; blendMode : Adasdl3.BlendMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureBlendMode";
+   function GetTextureBlendMode
+     (texture : access Adasdl3.Texture; blendMode : access Adasdl3.BlendMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureBlendMode";
+   function SetTextureScaleMode
+     (texture : access Adasdl3.Texture; scaleMode : Adasdl3.ScaleMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetTextureScaleMode";
+   function GetTextureScaleMode
+     (texture : access Adasdl3.Texture; scaleMode : access Adasdl3.ScaleMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetTextureScaleMode";
+   function UpdateTexture
+     (texture : access Adasdl3.Texture; rect : access constant Adasdl3.Rect;
+      pixels : Adasdl3.Void_Pointer; pitch : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_UpdateTexture";
+   function UpdateYUVTexture
+     (texture : access Adasdl3.Texture; rect : access constant Adasdl3.Rect;
+      Yplane : access constant Adasdl3.Uint8; Ypitch : Adasdl3.C_Int;
+      Uplane : access constant Adasdl3.Uint8; Upitch : Adasdl3.C_Int;
+      Vplane : access constant Adasdl3.Uint8; Vpitch : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_UpdateYUVTexture";
+   function UpdateNVTexture
+     (texture : access Adasdl3.Texture; rect : access constant Adasdl3.Rect;
+      Yplane : access constant Adasdl3.Uint8; Ypitch : Adasdl3.C_Int;
+      UVplane : access constant Adasdl3.Uint8; UVpitch : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_UpdateNVTexture";
+   function LockTexture
+     (texture : access Adasdl3.Texture; rect : access constant Adasdl3.Rect;
+      pixels : Adasdl3.Void_Pointer; pitch : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_LockTexture";
+   function LockTextureToSurface
+     (texture : access Adasdl3.Texture; rect : access constant Adasdl3.Rect;
+      surface : Adasdl3.Void_Pointer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_LockTextureToSurface";
+   procedure UnlockTexture
+     (texture : access Adasdl3.Texture) with Import => True, Convention => C, External_Name => "SDL_UnlockTexture";
+   function SetRenderTarget
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderTarget";
+   function GetRenderTarget
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Texture_Access with Import => True, Convention => C, External_Name => "SDL_GetRenderTarget";
+   function SetRenderLogicalPresentation
+     (renderer : access Adasdl3.Renderer; w : Adasdl3.C_Int; h : Adasdl3.C_Int;
+      mode : Adasdl3.RendererLogicalPresentation)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderLogicalPresentation";
+   function GetRenderLogicalPresentation
+     (renderer : access Adasdl3.Renderer; w : access Adasdl3.C_Int; h : access Adasdl3.C_Int;
+      mode : access Adasdl3.RendererLogicalPresentation)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderLogicalPresentation";
+   function GetRenderLogicalPresentationRect
+     (renderer : access Adasdl3.Renderer; rect : access Adasdl3.FRect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderLogicalPresentationRect";
+   function RenderCoordinatesFromWindow
+     (renderer : access Adasdl3.Renderer; window_x : Adasdl3.C_Float; window_y : Adasdl3.C_Float;
+      x : access Adasdl3.C_Float; y : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderCoordinatesFromWindow";
+   function RenderCoordinatesToWindow
+     (renderer : access Adasdl3.Renderer; x : Adasdl3.C_Float; y : Adasdl3.C_Float;
+      window_x : access Adasdl3.C_Float; window_y : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderCoordinatesToWindow";
+   function ConvertEventToRenderCoordinates
+     (renderer : access Adasdl3.Renderer; event : access Adasdl3.Event)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ConvertEventToRenderCoordinates";
+   function SetRenderViewport
+     (renderer : access Adasdl3.Renderer; rect : access constant Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderViewport";
+   function GetRenderViewport
+     (renderer : access Adasdl3.Renderer; rect : access Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderViewport";
+   function RenderViewportSet
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderViewportSet";
+   function GetRenderSafeArea
+     (renderer : access Adasdl3.Renderer; rect : access Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderSafeArea";
+   function SetRenderClipRect
+     (renderer : access Adasdl3.Renderer; rect : access constant Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderClipRect";
+   function GetRenderClipRect
+     (renderer : access Adasdl3.Renderer; rect : access Adasdl3.Rect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderClipRect";
+   function RenderClipEnabled
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderClipEnabled";
+   function SetRenderScale
+     (renderer : access Adasdl3.Renderer; scaleX : Adasdl3.C_Float; scaleY : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderScale";
+   function GetRenderScale
+     (renderer : access Adasdl3.Renderer; scaleX : access Adasdl3.C_Float;
+      scaleY : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderScale";
+   function SetRenderDrawColor
+     (renderer : access Adasdl3.Renderer; r : Adasdl3.Uint8; g : Adasdl3.Uint8; b : Adasdl3.Uint8;
+      a : Adasdl3.Uint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderDrawColor";
+   function SetRenderDrawColorFloat
+     (renderer : access Adasdl3.Renderer; r : Adasdl3.C_Float; g : Adasdl3.C_Float;
+      b : Adasdl3.C_Float; a : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderDrawColorFloat";
+   function GetRenderDrawColor
+     (renderer : access Adasdl3.Renderer; r : access Adasdl3.Uint8; g : access Adasdl3.Uint8;
+      b : access Adasdl3.Uint8; a : access Adasdl3.Uint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderDrawColor";
+   function GetRenderDrawColorFloat
+     (renderer : access Adasdl3.Renderer; r : access Adasdl3.C_Float; g : access Adasdl3.C_Float;
+      b : access Adasdl3.C_Float; a : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderDrawColorFloat";
+   function SetRenderColorScale
+     (renderer : access Adasdl3.Renderer; scale : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderColorScale";
+   function GetRenderColorScale
+     (renderer : access Adasdl3.Renderer; scale : access Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderColorScale";
+   function SetRenderDrawBlendMode
+     (renderer : access Adasdl3.Renderer; blendMode : Adasdl3.BlendMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderDrawBlendMode";
+   function GetRenderDrawBlendMode
+     (renderer : access Adasdl3.Renderer; blendMode : access Adasdl3.BlendMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderDrawBlendMode";
+   function RenderClear
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderClear";
+   function RenderPoint
+     (renderer : access Adasdl3.Renderer; x : Adasdl3.C_Float; y : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderPoint";
+   function RenderPoints
+     (renderer : access Adasdl3.Renderer; points : access constant Adasdl3.FPoint;
+      count : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderPoints";
+   function RenderLine
+     (renderer : access Adasdl3.Renderer; x1 : Adasdl3.C_Float; y1 : Adasdl3.C_Float;
+      x2 : Adasdl3.C_Float; y2 : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderLine";
+   function RenderLines
+     (renderer : access Adasdl3.Renderer; points : access constant Adasdl3.FPoint;
+      count : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderLines";
+   function RenderRect
+     (renderer : access Adasdl3.Renderer; rect : access constant Adasdl3.FRect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderRect";
+   function RenderRects
+     (renderer : access Adasdl3.Renderer; rects : access constant Adasdl3.FRect;
+      count : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderRects";
+   function RenderFillRect
+     (renderer : access Adasdl3.Renderer; rect : access constant Adasdl3.FRect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderFillRect";
+   function RenderFillRects
+     (renderer : access Adasdl3.Renderer; rects : access constant Adasdl3.FRect;
+      count : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderFillRects";
+   function RenderTexture
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture;
+      srcrect : access constant Adasdl3.FRect; dstrect : access constant Adasdl3.FRect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderTexture";
+   function RenderTextureRotated
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture;
+      srcrect : access constant Adasdl3.FRect; dstrect : access constant Adasdl3.FRect;
+      angle : Adasdl3.C_Double; center : access constant Adasdl3.FPoint; flip : Adasdl3.FlipMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderTextureRotated";
+   function RenderTextureAffine
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture;
+      srcrect : access constant Adasdl3.FRect; origin : access constant Adasdl3.FPoint;
+      right : access constant Adasdl3.FPoint; down : access constant Adasdl3.FPoint)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderTextureAffine";
+   function RenderTextureTiled
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture;
+      srcrect : access constant Adasdl3.FRect; scale : Adasdl3.C_Float;
+      dstrect : access constant Adasdl3.FRect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderTextureTiled";
+   function RenderTexture9Grid
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture;
+      srcrect : access constant Adasdl3.FRect; left_width : Adasdl3.C_Float;
+      right_width : Adasdl3.C_Float; top_height : Adasdl3.C_Float; bottom_height : Adasdl3.C_Float;
+      scale : Adasdl3.C_Float; dstrect : access constant Adasdl3.FRect)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderTexture9Grid";
+   function RenderTexture9GridTiled
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture;
+      srcrect : access constant Adasdl3.FRect; left_width : Adasdl3.C_Float;
+      right_width : Adasdl3.C_Float; top_height : Adasdl3.C_Float; bottom_height : Adasdl3.C_Float;
+      scale : Adasdl3.C_Float; dstrect : access constant Adasdl3.FRect; tileScale : Adasdl3.C_Float)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderTexture9GridTiled";
+   function RenderGeometry
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture;
+      vertices : access constant Adasdl3.Vertex; num_vertices : Adasdl3.C_Int;
+      indices : access constant Adasdl3.C_Int; num_indices : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderGeometry";
+   function RenderGeometryRaw
+     (renderer : access Adasdl3.Renderer; texture : access Adasdl3.Texture;
+      xy : access constant Adasdl3.C_Float; xy_stride : Adasdl3.C_Int;
+      color : access constant Adasdl3.FColor; color_stride : Adasdl3.C_Int;
+      uv : access constant Adasdl3.C_Float; uv_stride : Adasdl3.C_Int; num_vertices : Adasdl3.C_Int;
+      indices : Adasdl3.Void_Pointer; num_indices : Adasdl3.C_Int; size_indices : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderGeometryRaw";
+   function SetRenderTextureAddressMode
+     (renderer : access Adasdl3.Renderer; u_mode : Adasdl3.TextureAddressMode;
+      v_mode : Adasdl3.TextureAddressMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderTextureAddressMode";
+   function GetRenderTextureAddressMode
+     (renderer : access Adasdl3.Renderer; u_mode : access Adasdl3.TextureAddressMode;
+      v_mode : access Adasdl3.TextureAddressMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderTextureAddressMode";
+   function RenderReadPixels
+     (renderer : access Adasdl3.Renderer; rect : access constant Adasdl3.Rect)
+     return Adasdl3.Surface_Access with Import => True, Convention => C, External_Name => "SDL_RenderReadPixels";
+   function RenderPresent
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderPresent";
+   procedure DestroyTexture
+     (texture : access Adasdl3.Texture) with Import => True, Convention => C, External_Name => "SDL_DestroyTexture";
+   procedure DestroyRenderer
+     (renderer : access Adasdl3.Renderer) with Import => True, Convention => C, External_Name => "SDL_DestroyRenderer";
+   function FlushRenderer
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_FlushRenderer";
+   function GetRenderMetalLayer
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetRenderMetalLayer";
+   function GetRenderMetalCommandEncoder
+     (renderer : access Adasdl3.Renderer)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetRenderMetalCommandEncoder";
+   function AddVulkanRenderSemaphores
+     (renderer : access Adasdl3.Renderer; wait_stage_mask : Adasdl3.Uint32;
+      wait_semaphore : Adasdl3.Sint64; signal_semaphore : Adasdl3.Sint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_AddVulkanRenderSemaphores";
+   function SetRenderVSync
+     (renderer : access Adasdl3.Renderer; vsync : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetRenderVSync";
+   function GetRenderVSync
+     (renderer : access Adasdl3.Renderer; vsync : access Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetRenderVSync";
+   function RenderDebugText
+     (renderer : access Adasdl3.Renderer; x : Adasdl3.C_Float; y : Adasdl3.C_Float;
+      str : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_RenderDebugText";
+   function SetDefaultTextureScaleMode
+     (renderer : access Adasdl3.Renderer; scale_mode : Adasdl3.ScaleMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetDefaultTextureScaleMode";
+   function GetDefaultTextureScaleMode
+     (renderer : access Adasdl3.Renderer; scale_mode : access Adasdl3.ScaleMode)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetDefaultTextureScaleMode";
+   function CreateGPURenderState
+     (renderer : access Adasdl3.Renderer;
+      createinfo : access constant Adasdl3.GPURenderStateCreateInfo)
+     return Adasdl3.GPURenderState_Access with Import => True, Convention => C, External_Name => "SDL_CreateGPURenderState";
+   function SetGPURenderStateFragmentUniforms
+     (state : access Adasdl3.GPURenderState; slot_index : Adasdl3.Uint32;
+      data : Adasdl3.Void_Pointer; length : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetGPURenderStateFragmentUniforms";
+   function SetGPURenderState
+     (renderer : access Adasdl3.Renderer; state : access Adasdl3.GPURenderState)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetGPURenderState";
+   procedure DestroyGPURenderState
+     (state : access Adasdl3.GPURenderState) with Import => True, Convention => C, External_Name => "SDL_DestroyGPURenderState";
 
 end Adasdl3.Render;

@@ -3,142 +3,143 @@
 
 package Adasdl3.IO_Stream is
 
-   function SDL_IOFromFile
-     (file : C_String; mode : C_String)
-     return SDL_IOStream_Access with Import => True, Convention => C, External_Name => "SDL_IOFromFile";
-   function SDL_IOFromMem
-     (mem : Void_Pointer; size : C_Size_T)
-     return SDL_IOStream_Access with Import => True, Convention => C, External_Name => "SDL_IOFromMem";
-   function SDL_IOFromConstMem
-     (mem : Void_Pointer; size : C_Size_T)
-     return SDL_IOStream_Access with Import => True, Convention => C, External_Name => "SDL_IOFromConstMem";
-   function SDL_IOFromDynamicMem
-     return SDL_IOStream_Access with Import => True, Convention => C, External_Name => "SDL_IOFromDynamicMem";
-   function SDL_OpenIO
-     (iface : access constant SDL_IOStreamInterface; userdata : Void_Pointer)
-     return SDL_IOStream_Access with Import => True, Convention => C, External_Name => "SDL_OpenIO";
-   function SDL_CloseIO
-     (context : access SDL_IOStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_CloseIO";
-   function SDL_GetIOProperties
-     (context : access SDL_IOStream)
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetIOProperties";
-   function SDL_GetIOStatus
-     (context : access SDL_IOStream)
-     return SDL_IOStatus with Import => True, Convention => C, External_Name => "SDL_GetIOStatus";
-   function SDL_GetIOSize
-     (context : access SDL_IOStream)
-     return Sint64 with Import => True, Convention => C, External_Name => "SDL_GetIOSize";
-   function SDL_SeekIO
-     (context : access SDL_IOStream; offset : Sint64; whence : SDL_IOWhence)
-     return Sint64 with Import => True, Convention => C, External_Name => "SDL_SeekIO";
-   function SDL_TellIO
-     (context : access SDL_IOStream)
-     return Sint64 with Import => True, Convention => C, External_Name => "SDL_TellIO";
-   function SDL_ReadIO
-     (context : access SDL_IOStream; ptr : Void_Pointer; size : C_Size_T)
-     return C_Size_T with Import => True, Convention => C, External_Name => "SDL_ReadIO";
-   function SDL_WriteIO
-     (context : access SDL_IOStream; ptr : Void_Pointer; size : C_Size_T)
-     return C_Size_T with Import => True, Convention => C, External_Name => "SDL_WriteIO";
-   function SDL_FlushIO
-     (context : access SDL_IOStream)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_FlushIO";
-   function SDL_LoadFile_IO
-     (src : access SDL_IOStream; datasize : access C_Size_T; closeio : Bool)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_LoadFile_IO";
-   function SDL_LoadFile
-     (file : C_String; datasize : access C_Size_T)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_LoadFile";
-   function SDL_SaveFile_IO
-     (src : access SDL_IOStream; data : Void_Pointer; datasize : C_Size_T; closeio : Bool)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SaveFile_IO";
-   function SDL_SaveFile
-     (file : C_String; data : Void_Pointer; datasize : C_Size_T)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SaveFile";
-   function SDL_ReadU8
-     (src : access SDL_IOStream; value : access Uint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadU8";
-   function SDL_ReadS8
-     (src : access SDL_IOStream; value : access Sint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadS8";
-   function SDL_ReadU16LE
-     (src : access SDL_IOStream; value : access Uint16)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadU16LE";
-   function SDL_ReadS16LE
-     (src : access SDL_IOStream; value : access Sint16)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadS16LE";
-   function SDL_ReadU16BE
-     (src : access SDL_IOStream; value : access Uint16)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadU16BE";
-   function SDL_ReadS16BE
-     (src : access SDL_IOStream; value : access Sint16)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadS16BE";
-   function SDL_ReadU32LE
-     (src : access SDL_IOStream; value : access Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadU32LE";
-   function SDL_ReadS32LE
-     (src : access SDL_IOStream; value : access Sint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadS32LE";
-   function SDL_ReadU32BE
-     (src : access SDL_IOStream; value : access Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadU32BE";
-   function SDL_ReadS32BE
-     (src : access SDL_IOStream; value : access Sint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadS32BE";
-   function SDL_ReadU64LE
-     (src : access SDL_IOStream; value : access Uint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadU64LE";
-   function SDL_ReadS64LE
-     (src : access SDL_IOStream; value : access Sint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadS64LE";
-   function SDL_ReadU64BE
-     (src : access SDL_IOStream; value : access Uint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadU64BE";
-   function SDL_ReadS64BE
-     (src : access SDL_IOStream; value : access Sint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ReadS64BE";
-   function SDL_WriteU8
-     (dst : access SDL_IOStream; value : Uint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteU8";
-   function SDL_WriteS8
-     (dst : access SDL_IOStream; value : Sint8)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteS8";
-   function SDL_WriteU16LE
-     (dst : access SDL_IOStream; value : Uint16)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteU16LE";
-   function SDL_WriteS16LE
-     (dst : access SDL_IOStream; value : Sint16)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteS16LE";
-   function SDL_WriteU16BE
-     (dst : access SDL_IOStream; value : Uint16)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteU16BE";
-   function SDL_WriteS16BE
-     (dst : access SDL_IOStream; value : Sint16)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteS16BE";
-   function SDL_WriteU32LE
-     (dst : access SDL_IOStream; value : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteU32LE";
-   function SDL_WriteS32LE
-     (dst : access SDL_IOStream; value : Sint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteS32LE";
-   function SDL_WriteU32BE
-     (dst : access SDL_IOStream; value : Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteU32BE";
-   function SDL_WriteS32BE
-     (dst : access SDL_IOStream; value : Sint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteS32BE";
-   function SDL_WriteU64LE
-     (dst : access SDL_IOStream; value : Uint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteU64LE";
-   function SDL_WriteS64LE
-     (dst : access SDL_IOStream; value : Sint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteS64LE";
-   function SDL_WriteU64BE
-     (dst : access SDL_IOStream; value : Uint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteU64BE";
-   function SDL_WriteS64BE
-     (dst : access SDL_IOStream; value : Sint64)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_WriteS64BE";
+   function IOFromFile
+     (file : Adasdl3.C_String; mode : Adasdl3.C_String)
+     return Adasdl3.IOStream_Access with Import => True, Convention => C, External_Name => "SDL_IOFromFile";
+   function IOFromMem
+     (mem : Adasdl3.Void_Pointer; size : Adasdl3.C_Size_T)
+     return Adasdl3.IOStream_Access with Import => True, Convention => C, External_Name => "SDL_IOFromMem";
+   function IOFromConstMem
+     (mem : Adasdl3.Void_Pointer; size : Adasdl3.C_Size_T)
+     return Adasdl3.IOStream_Access with Import => True, Convention => C, External_Name => "SDL_IOFromConstMem";
+   function IOFromDynamicMem
+     return Adasdl3.IOStream_Access with Import => True, Convention => C, External_Name => "SDL_IOFromDynamicMem";
+   function OpenIO
+     (iface : access constant Adasdl3.IOStreamInterface; userdata : Adasdl3.Void_Pointer)
+     return Adasdl3.IOStream_Access with Import => True, Convention => C, External_Name => "SDL_OpenIO";
+   function CloseIO
+     (context : access Adasdl3.IOStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_CloseIO";
+   function GetIOProperties
+     (context : access Adasdl3.IOStream)
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_GetIOProperties";
+   function GetIOStatus
+     (context : access Adasdl3.IOStream)
+     return Adasdl3.IOStatus with Import => True, Convention => C, External_Name => "SDL_GetIOStatus";
+   function GetIOSize
+     (context : access Adasdl3.IOStream)
+     return Adasdl3.Sint64 with Import => True, Convention => C, External_Name => "SDL_GetIOSize";
+   function SeekIO
+     (context : access Adasdl3.IOStream; offset : Adasdl3.Sint64; whence : Adasdl3.IOWhence)
+     return Adasdl3.Sint64 with Import => True, Convention => C, External_Name => "SDL_SeekIO";
+   function TellIO
+     (context : access Adasdl3.IOStream)
+     return Adasdl3.Sint64 with Import => True, Convention => C, External_Name => "SDL_TellIO";
+   function ReadIO
+     (context : access Adasdl3.IOStream; ptr : Adasdl3.Void_Pointer; size : Adasdl3.C_Size_T)
+     return Adasdl3.C_Size_T with Import => True, Convention => C, External_Name => "SDL_ReadIO";
+   function WriteIO
+     (context : access Adasdl3.IOStream; ptr : Adasdl3.Void_Pointer; size : Adasdl3.C_Size_T)
+     return Adasdl3.C_Size_T with Import => True, Convention => C, External_Name => "SDL_WriteIO";
+   function FlushIO
+     (context : access Adasdl3.IOStream)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_FlushIO";
+   function LoadFile_IO
+     (src : access Adasdl3.IOStream; datasize : access Adasdl3.C_Size_T; closeio : Adasdl3.Bool)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_LoadFile_IO";
+   function LoadFile
+     (file : Adasdl3.C_String; datasize : access Adasdl3.C_Size_T)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_LoadFile";
+   function SaveFile_IO
+     (src : access Adasdl3.IOStream; data : Adasdl3.Void_Pointer; datasize : Adasdl3.C_Size_T;
+      closeio : Adasdl3.Bool)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SaveFile_IO";
+   function SaveFile
+     (file : Adasdl3.C_String; data : Adasdl3.Void_Pointer; datasize : Adasdl3.C_Size_T)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SaveFile";
+   function ReadU8
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Uint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadU8";
+   function ReadS8
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Sint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadS8";
+   function ReadU16LE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Uint16)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadU16LE";
+   function ReadS16LE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Sint16)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadS16LE";
+   function ReadU16BE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Uint16)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadU16BE";
+   function ReadS16BE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Sint16)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadS16BE";
+   function ReadU32LE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadU32LE";
+   function ReadS32LE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Sint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadS32LE";
+   function ReadU32BE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadU32BE";
+   function ReadS32BE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Sint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadS32BE";
+   function ReadU64LE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Uint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadU64LE";
+   function ReadS64LE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Sint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadS64LE";
+   function ReadU64BE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Uint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadU64BE";
+   function ReadS64BE
+     (src : access Adasdl3.IOStream; value : access Adasdl3.Sint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ReadS64BE";
+   function WriteU8
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Uint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteU8";
+   function WriteS8
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Sint8)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteS8";
+   function WriteU16LE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Uint16)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteU16LE";
+   function WriteS16LE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Sint16)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteS16LE";
+   function WriteU16BE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Uint16)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteU16BE";
+   function WriteS16BE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Sint16)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteS16BE";
+   function WriteU32LE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteU32LE";
+   function WriteS32LE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Sint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteS32LE";
+   function WriteU32BE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteU32BE";
+   function WriteS32BE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Sint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteS32BE";
+   function WriteU64LE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Uint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteU64LE";
+   function WriteS64LE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Sint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteS64LE";
+   function WriteU64BE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Uint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteU64BE";
+   function WriteS64BE
+     (dst : access Adasdl3.IOStream; value : Adasdl3.Sint64)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_WriteS64BE";
 
 end Adasdl3.IO_Stream;

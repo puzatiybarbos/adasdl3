@@ -3,18 +3,19 @@
 
 package Adasdl3.Assert is
 
-   function SDL_ReportAssertion
-     (data : access SDL_AssertData; func : C_String; file : C_String; line : C_Int)
-     return SDL_AssertState with Import => True, Convention => C, External_Name => "SDL_ReportAssertion";
-   procedure SDL_SetAssertionHandler
-     (handler : SDL_AssertionHandler; userdata : Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_SetAssertionHandler";
-   function SDL_GetDefaultAssertionHandler
-     return SDL_AssertionHandler with Import => True, Convention => C, External_Name => "SDL_GetDefaultAssertionHandler";
-   function SDL_GetAssertionHandler
-     (puserdata : Void_Pointer)
-     return SDL_AssertionHandler with Import => True, Convention => C, External_Name => "SDL_GetAssertionHandler";
-   function SDL_GetAssertionReport
-     return SDL_AssertData_Access with Import => True, Convention => C, External_Name => "SDL_GetAssertionReport";
-   procedure SDL_ResetAssertionReport with Import => True, Convention => C, External_Name => "SDL_ResetAssertionReport";
+   function ReportAssertion
+     (data : access Adasdl3.AssertData; func : Adasdl3.C_String; file : Adasdl3.C_String;
+      line : Adasdl3.C_Int)
+     return Adasdl3.AssertState with Import => True, Convention => C, External_Name => "SDL_ReportAssertion";
+   procedure SetAssertionHandler
+     (handler : Adasdl3.AssertionHandler; userdata : Adasdl3.Void_Pointer) with Import => True, Convention => C, External_Name => "SDL_SetAssertionHandler";
+   function GetDefaultAssertionHandler
+     return Adasdl3.AssertionHandler with Import => True, Convention => C, External_Name => "SDL_GetDefaultAssertionHandler";
+   function GetAssertionHandler
+     (puserdata : Adasdl3.Void_Pointer)
+     return Adasdl3.AssertionHandler with Import => True, Convention => C, External_Name => "SDL_GetAssertionHandler";
+   function GetAssertionReport
+     return Adasdl3.AssertData_Access with Import => True, Convention => C, External_Name => "SDL_GetAssertionReport";
+   procedure ResetAssertionReport with Import => True, Convention => C, External_Name => "SDL_ResetAssertionReport";
 
 end Adasdl3.Assert;

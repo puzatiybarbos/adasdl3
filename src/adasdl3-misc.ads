@@ -3,8 +3,8 @@
 
 package Adasdl3.Misc is
 
-   function SDL_OpenURL
-     (url : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_OpenURL";
+   function OpenURL
+     (url : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_OpenURL";
 
 end Adasdl3.Misc;

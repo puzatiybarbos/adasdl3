@@ -3,17 +3,17 @@
 
 package Adasdl3.Touch is
 
-   function SDL_GetTouchDevices
-     (count : access C_Int)
-     return SDL_TouchID_Access with Import => True, Convention => C, External_Name => "SDL_GetTouchDevices";
-   function SDL_GetTouchDeviceName
-     (touchID : SDL_TouchID)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetTouchDeviceName";
-   function SDL_GetTouchDeviceType
-     (touchID : SDL_TouchID)
-     return SDL_TouchDeviceType with Import => True, Convention => C, External_Name => "SDL_GetTouchDeviceType";
-   function SDL_GetTouchFingers
-     (touchID : SDL_TouchID; count : access C_Int)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetTouchFingers";
+   function GetTouchDevices
+     (count : access Adasdl3.C_Int)
+     return Adasdl3.TouchID_Access with Import => True, Convention => C, External_Name => "SDL_GetTouchDevices";
+   function GetTouchDeviceName
+     (touchID : Adasdl3.TouchID)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetTouchDeviceName";
+   function GetTouchDeviceType
+     (touchID : Adasdl3.TouchID)
+     return Adasdl3.TouchDeviceType with Import => True, Convention => C, External_Name => "SDL_GetTouchDeviceType";
+   function GetTouchFingers
+     (touchID : Adasdl3.TouchID; count : access Adasdl3.C_Int)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetTouchFingers";
 
 end Adasdl3.Touch;

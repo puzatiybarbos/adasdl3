@@ -3,14 +3,16 @@
 
 package Adasdl3.Main is
 
-   procedure SDL_SetMainReady with Import => True, Convention => C, External_Name => "SDL_SetMainReady";
-   function SDL_RunApp
-     (argc : C_Int; argv : Void_Pointer; mainFunction : SDL_main_func; reserved : Void_Pointer)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_RunApp";
-   function SDL_EnterAppMainCallbacks
-     (argc : C_Int; argv : Void_Pointer; appinit : SDL_AppInit_func; appiter : SDL_AppIterate_func;
-      appevent : SDL_AppEvent_func; appquit : SDL_AppQuit_func)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_EnterAppMainCallbacks";
-   procedure SDL_GDKSuspendComplete with Import => True, Convention => C, External_Name => "SDL_GDKSuspendComplete";
+   procedure SetMainReady with Import => True, Convention => C, External_Name => "SDL_SetMainReady";
+   function RunApp
+     (argc : Adasdl3.C_Int; argv : Adasdl3.Void_Pointer; mainFunction : Adasdl3.main_func;
+      reserved : Adasdl3.Void_Pointer)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_RunApp";
+   function EnterAppMainCallbacks
+     (argc : Adasdl3.C_Int; argv : Adasdl3.Void_Pointer; appinit : Adasdl3.AppInit_func;
+      appiter : Adasdl3.AppIterate_func; appevent : Adasdl3.AppEvent_func;
+      appquit : Adasdl3.AppQuit_func)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_EnterAppMainCallbacks";
+   procedure GDKSuspendComplete with Import => True, Convention => C, External_Name => "SDL_GDKSuspendComplete";
 
 end Adasdl3.Main;

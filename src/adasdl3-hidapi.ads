@@ -3,72 +3,78 @@
 
 package Adasdl3.HIDAPI is
 
-   function SDL_hid_init
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_init";
-   function SDL_hid_exit
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_exit";
-   function SDL_hid_device_change_count
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_hid_device_change_count";
-   function SDL_hid_enumerate
-     (vendor_id : C_Unsigned_Short; product_id : C_Unsigned_Short)
-     return SDL_hid_device_info_Access with Import => True, Convention => C, External_Name => "SDL_hid_enumerate";
-   procedure SDL_hid_free_enumeration
-     (devs : access SDL_hid_device_info) with Import => True, Convention => C, External_Name => "SDL_hid_free_enumeration";
-   function SDL_hid_open
-     (vendor_id : C_Unsigned_Short; product_id : C_Unsigned_Short;
-      serial_number : access constant C_Wchar_T)
-     return SDL_hid_device_Access with Import => True, Convention => C, External_Name => "SDL_hid_open";
-   function SDL_hid_open_path
-     (path : C_String)
-     return SDL_hid_device_Access with Import => True, Convention => C, External_Name => "SDL_hid_open_path";
-   function SDL_hid_get_properties
-     (dev : access SDL_hid_device)
-     return SDL_PropertiesID with Import => True, Convention => C, External_Name => "SDL_hid_get_properties";
-   function SDL_hid_write
-     (dev : access SDL_hid_device; data : access constant C_Unsigned_Char; length : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_write";
-   function SDL_hid_read_timeout
-     (dev : access SDL_hid_device; data : access C_Unsigned_Char; length : C_Size_T;
-      milliseconds : C_Int)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_read_timeout";
-   function SDL_hid_read
-     (dev : access SDL_hid_device; data : access C_Unsigned_Char; length : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_read";
-   function SDL_hid_set_nonblocking
-     (dev : access SDL_hid_device; nonblock : C_Int)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_set_nonblocking";
-   function SDL_hid_send_feature_report
-     (dev : access SDL_hid_device; data : access constant C_Unsigned_Char; length : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_send_feature_report";
-   function SDL_hid_get_feature_report
-     (dev : access SDL_hid_device; data : access C_Unsigned_Char; length : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_feature_report";
-   function SDL_hid_get_input_report
-     (dev : access SDL_hid_device; data : access C_Unsigned_Char; length : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_input_report";
-   function SDL_hid_close
-     (dev : access SDL_hid_device)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_close";
-   function SDL_hid_get_manufacturer_string
-     (dev : access SDL_hid_device; string : access C_Wchar_T; maxlen : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_manufacturer_string";
-   function SDL_hid_get_product_string
-     (dev : access SDL_hid_device; string : access C_Wchar_T; maxlen : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_product_string";
-   function SDL_hid_get_serial_number_string
-     (dev : access SDL_hid_device; string : access C_Wchar_T; maxlen : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_serial_number_string";
-   function SDL_hid_get_indexed_string
-     (dev : access SDL_hid_device; string_index : C_Int; string : access C_Wchar_T;
-      maxlen : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_indexed_string";
-   function SDL_hid_get_device_info
-     (dev : access SDL_hid_device)
-     return SDL_hid_device_info_Access with Import => True, Convention => C, External_Name => "SDL_hid_get_device_info";
-   function SDL_hid_get_report_descriptor
-     (dev : access SDL_hid_device; buf : access C_Unsigned_Char; buf_size : C_Size_T)
-     return C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_report_descriptor";
-   procedure SDL_hid_ble_scan
-     (active : Bool) with Import => True, Convention => C, External_Name => "SDL_hid_ble_scan";
+   function hid_init
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_init";
+   function hid_exit
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_exit";
+   function hid_device_change_count
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_hid_device_change_count";
+   function hid_enumerate
+     (vendor_id : Adasdl3.C_Unsigned_Short; product_id : Adasdl3.C_Unsigned_Short)
+     return Adasdl3.hid_device_info_Access with Import => True, Convention => C, External_Name => "SDL_hid_enumerate";
+   procedure hid_free_enumeration
+     (devs : access Adasdl3.hid_device_info) with Import => True, Convention => C, External_Name => "SDL_hid_free_enumeration";
+   function hid_open
+     (vendor_id : Adasdl3.C_Unsigned_Short; product_id : Adasdl3.C_Unsigned_Short;
+      serial_number : access constant Adasdl3.C_Wchar_T)
+     return Adasdl3.hid_device_Access with Import => True, Convention => C, External_Name => "SDL_hid_open";
+   function hid_open_path
+     (path : Adasdl3.C_String)
+     return Adasdl3.hid_device_Access with Import => True, Convention => C, External_Name => "SDL_hid_open_path";
+   function hid_get_properties
+     (dev : access Adasdl3.hid_device)
+     return Adasdl3.PropertiesID with Import => True, Convention => C, External_Name => "SDL_hid_get_properties";
+   function hid_write
+     (dev : access Adasdl3.hid_device; data : access constant Adasdl3.C_Unsigned_Char;
+      length : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_write";
+   function hid_read_timeout
+     (dev : access Adasdl3.hid_device; data : access Adasdl3.C_Unsigned_Char;
+      length : Adasdl3.C_Size_T; milliseconds : Adasdl3.C_Int)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_read_timeout";
+   function hid_read
+     (dev : access Adasdl3.hid_device; data : access Adasdl3.C_Unsigned_Char;
+      length : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_read";
+   function hid_set_nonblocking
+     (dev : access Adasdl3.hid_device; nonblock : Adasdl3.C_Int)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_set_nonblocking";
+   function hid_send_feature_report
+     (dev : access Adasdl3.hid_device; data : access constant Adasdl3.C_Unsigned_Char;
+      length : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_send_feature_report";
+   function hid_get_feature_report
+     (dev : access Adasdl3.hid_device; data : access Adasdl3.C_Unsigned_Char;
+      length : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_feature_report";
+   function hid_get_input_report
+     (dev : access Adasdl3.hid_device; data : access Adasdl3.C_Unsigned_Char;
+      length : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_input_report";
+   function hid_close
+     (dev : access Adasdl3.hid_device)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_close";
+   function hid_get_manufacturer_string
+     (dev : access Adasdl3.hid_device; string : access Adasdl3.C_Wchar_T; maxlen : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_manufacturer_string";
+   function hid_get_product_string
+     (dev : access Adasdl3.hid_device; string : access Adasdl3.C_Wchar_T; maxlen : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_product_string";
+   function hid_get_serial_number_string
+     (dev : access Adasdl3.hid_device; string : access Adasdl3.C_Wchar_T; maxlen : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_serial_number_string";
+   function hid_get_indexed_string
+     (dev : access Adasdl3.hid_device; string_index : Adasdl3.C_Int;
+      string : access Adasdl3.C_Wchar_T; maxlen : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_indexed_string";
+   function hid_get_device_info
+     (dev : access Adasdl3.hid_device)
+     return Adasdl3.hid_device_info_Access with Import => True, Convention => C, External_Name => "SDL_hid_get_device_info";
+   function hid_get_report_descriptor
+     (dev : access Adasdl3.hid_device; buf : access Adasdl3.C_Unsigned_Char;
+      buf_size : Adasdl3.C_Size_T)
+     return Adasdl3.C_Int with Import => True, Convention => C, External_Name => "SDL_hid_get_report_descriptor";
+   procedure hid_ble_scan
+     (active : Adasdl3.Bool) with Import => True, Convention => C, External_Name => "SDL_hid_ble_scan";
 
 end Adasdl3.HIDAPI;

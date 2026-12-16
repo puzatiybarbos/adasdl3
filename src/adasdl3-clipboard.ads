@@ -3,34 +3,35 @@
 
 package Adasdl3.Clipboard is
 
-   function SDL_SetClipboardText
-     (text : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetClipboardText";
-   function SDL_GetClipboardText
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetClipboardText";
-   function SDL_HasClipboardText
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasClipboardText";
-   function SDL_SetPrimarySelectionText
-     (text : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetPrimarySelectionText";
-   function SDL_GetPrimarySelectionText
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetPrimarySelectionText";
-   function SDL_HasPrimarySelectionText
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasPrimarySelectionText";
-   function SDL_SetClipboardData
-     (callback : SDL_ClipboardDataCallback; cleanup : SDL_ClipboardCleanupCallback;
-      userdata : Void_Pointer; mime_types : Void_Pointer; num_mime_types : C_Size_T)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetClipboardData";
-   function SDL_ClearClipboardData
-     return Bool with Import => True, Convention => C, External_Name => "SDL_ClearClipboardData";
-   function SDL_GetClipboardData
-     (mime_type : C_String; size : access C_Size_T)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetClipboardData";
-   function SDL_HasClipboardData
-     (mime_type : C_String)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_HasClipboardData";
-   function SDL_GetClipboardMimeTypes
-     (num_mime_types : access C_Size_T)
-     return Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetClipboardMimeTypes";
+   function SetClipboardText
+     (text : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetClipboardText";
+   function GetClipboardText
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetClipboardText";
+   function HasClipboardText
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasClipboardText";
+   function SetPrimarySelectionText
+     (text : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetPrimarySelectionText";
+   function GetPrimarySelectionText
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetPrimarySelectionText";
+   function HasPrimarySelectionText
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasPrimarySelectionText";
+   function SetClipboardData
+     (callback : Adasdl3.ClipboardDataCallback; cleanup : Adasdl3.ClipboardCleanupCallback;
+      userdata : Adasdl3.Void_Pointer; mime_types : Adasdl3.Void_Pointer;
+      num_mime_types : Adasdl3.C_Size_T)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetClipboardData";
+   function ClearClipboardData
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_ClearClipboardData";
+   function GetClipboardData
+     (mime_type : Adasdl3.C_String; size : access Adasdl3.C_Size_T)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetClipboardData";
+   function HasClipboardData
+     (mime_type : Adasdl3.C_String)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_HasClipboardData";
+   function GetClipboardMimeTypes
+     (num_mime_types : access Adasdl3.C_Size_T)
+     return Adasdl3.Void_Pointer with Import => True, Convention => C, External_Name => "SDL_GetClipboardMimeTypes";
 
 end Adasdl3.Clipboard;

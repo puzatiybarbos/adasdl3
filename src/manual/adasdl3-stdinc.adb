@@ -2,7 +2,7 @@ package body Adasdl3.Stdinc is
 
    use type Uint32;
 
-   function SDL_size_mul_check_overflow
+   function size_mul_check_overflow
      (a : C_Size_T; b : C_Size_T; ret : access C_Size_T) return Bool
    is
       use type C_Size_T;
@@ -12,16 +12,16 @@ package body Adasdl3.Stdinc is
       end if;
       ret.all := a * b;
       return True;
-   end SDL_size_mul_check_overflow;
+   end size_mul_check_overflow;
 
-   function SDL_size_mul_check_overflow_builtin
+   function size_mul_check_overflow_builtin
      (a : C_Size_T; b : C_Size_T; ret : access C_Size_T) return Bool
    is
    begin
-      return SDL_size_mul_check_overflow (a, b, ret);
-   end SDL_size_mul_check_overflow_builtin;
+      return size_mul_check_overflow (a, b, ret);
+   end size_mul_check_overflow_builtin;
 
-   function SDL_size_add_check_overflow
+   function size_add_check_overflow
      (a : C_Size_T; b : C_Size_T; ret : access C_Size_T) return Bool
    is
       use type C_Size_T;
@@ -31,16 +31,16 @@ package body Adasdl3.Stdinc is
       end if;
       ret.all := a + b;
       return True;
-   end SDL_size_add_check_overflow;
+   end size_add_check_overflow;
 
-   function SDL_size_add_check_overflow_builtin
+   function size_add_check_overflow_builtin
      (a : C_Size_T; b : C_Size_T; ret : access C_Size_T) return Bool
    is
    begin
-      return SDL_size_add_check_overflow (a, b, ret);
-   end SDL_size_add_check_overflow_builtin;
+      return size_add_check_overflow (a, b, ret);
+   end size_add_check_overflow_builtin;
 
-   function SDL_FOURCC (A, B, C, D : Uint8) return Uint32 is
+   function FOURCC (A, B, C, D : Uint8) return Uint32 is
      (Uint32 (A)
       or Uint32 (B) * 2 ** 8
       or Uint32 (C) * 2 ** 16

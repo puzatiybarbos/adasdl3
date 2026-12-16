@@ -3,68 +3,72 @@
 
 package Adasdl3.Pixels is
 
-   function SDL_GetPixelFormatName
-     (format : SDL_PixelFormat)
-     return C_String with Import => True, Convention => C, External_Name => "SDL_GetPixelFormatName";
-   function SDL_GetMasksForPixelFormat
-     (format : SDL_PixelFormat; bpp : access C_Int; Rmask : access Uint32; Gmask : access Uint32;
-      Bmask : access Uint32; Amask : access Uint32)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_GetMasksForPixelFormat";
-   function SDL_GetPixelFormatForMasks
-     (bpp : C_Int; Rmask : Uint32; Gmask : Uint32; Bmask : Uint32; Amask : Uint32)
-     return SDL_PixelFormat with Import => True, Convention => C, External_Name => "SDL_GetPixelFormatForMasks";
-   function SDL_GetPixelFormatDetails
-     (format : SDL_PixelFormat)
-     return SDL_PixelFormatDetails_Access with Import => True, Convention => C, External_Name => "SDL_GetPixelFormatDetails";
-   function SDL_CreatePalette
-     (ncolors : C_Int)
-     return SDL_Palette_Access with Import => True, Convention => C, External_Name => "SDL_CreatePalette";
-   function SDL_SetPaletteColors
-     (palette : access SDL_Palette; colors : access constant SDL_Color; firstcolor : C_Int;
-      ncolors : C_Int)
-     return Bool with Import => True, Convention => C, External_Name => "SDL_SetPaletteColors";
-   procedure SDL_DestroyPalette
-     (palette : access SDL_Palette) with Import => True, Convention => C, External_Name => "SDL_DestroyPalette";
-   function SDL_MapRGB
-     (format : access constant SDL_PixelFormatDetails; palette : access constant SDL_Palette;
-      r : Uint8; g : Uint8; b : Uint8)
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_MapRGB";
-   function SDL_MapRGBA
-     (format : access constant SDL_PixelFormatDetails; palette : access constant SDL_Palette;
-      r : Uint8; g : Uint8; b : Uint8; a : Uint8)
-     return Uint32 with Import => True, Convention => C, External_Name => "SDL_MapRGBA";
-   procedure SDL_GetRGB
-     (pixelvalue : Uint32; format : access constant SDL_PixelFormatDetails;
-      palette : access constant SDL_Palette; r : access Uint8; g : access Uint8; b : access Uint8) with Import => True, Convention => C, External_Name => "SDL_GetRGB";
-   procedure SDL_GetRGBA
-     (pixelvalue : Uint32; format : access constant SDL_PixelFormatDetails;
-      palette : access constant SDL_Palette; r : access Uint8; g : access Uint8; b : access Uint8;
-      a : access Uint8) with Import => True, Convention => C, External_Name => "SDL_GetRGBA";
+   function GetPixelFormatName
+     (format : Adasdl3.PixelFormat)
+     return Adasdl3.C_String with Import => True, Convention => C, External_Name => "SDL_GetPixelFormatName";
+   function GetMasksForPixelFormat
+     (format : Adasdl3.PixelFormat; bpp : access Adasdl3.C_Int; Rmask : access Adasdl3.Uint32;
+      Gmask : access Adasdl3.Uint32; Bmask : access Adasdl3.Uint32; Amask : access Adasdl3.Uint32)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_GetMasksForPixelFormat";
+   function GetPixelFormatForMasks
+     (bpp : Adasdl3.C_Int; Rmask : Adasdl3.Uint32; Gmask : Adasdl3.Uint32; Bmask : Adasdl3.Uint32;
+      Amask : Adasdl3.Uint32)
+     return Adasdl3.PixelFormat with Import => True, Convention => C, External_Name => "SDL_GetPixelFormatForMasks";
+   function GetPixelFormatDetails
+     (format : Adasdl3.PixelFormat)
+     return Adasdl3.PixelFormatDetails_Access with Import => True, Convention => C, External_Name => "SDL_GetPixelFormatDetails";
+   function CreatePalette
+     (ncolors : Adasdl3.C_Int)
+     return Adasdl3.Palette_Access with Import => True, Convention => C, External_Name => "SDL_CreatePalette";
+   function SetPaletteColors
+     (palette : access Adasdl3.Palette; colors : access constant Adasdl3.Color;
+      firstcolor : Adasdl3.C_Int; ncolors : Adasdl3.C_Int)
+     return Adasdl3.Bool with Import => True, Convention => C, External_Name => "SDL_SetPaletteColors";
+   procedure DestroyPalette
+     (palette : access Adasdl3.Palette) with Import => True, Convention => C, External_Name => "SDL_DestroyPalette";
+   function MapRGB
+     (format : access constant Adasdl3.PixelFormatDetails;
+      palette : access constant Adasdl3.Palette; r : Adasdl3.Uint8; g : Adasdl3.Uint8;
+      b : Adasdl3.Uint8)
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_MapRGB";
+   function MapRGBA
+     (format : access constant Adasdl3.PixelFormatDetails;
+      palette : access constant Adasdl3.Palette; r : Adasdl3.Uint8; g : Adasdl3.Uint8;
+      b : Adasdl3.Uint8; a : Adasdl3.Uint8)
+     return Adasdl3.Uint32 with Import => True, Convention => C, External_Name => "SDL_MapRGBA";
+   procedure GetRGB
+     (pixelvalue : Adasdl3.Uint32; format : access constant Adasdl3.PixelFormatDetails;
+      palette : access constant Adasdl3.Palette; r : access Adasdl3.Uint8; g : access Adasdl3.Uint8;
+      b : access Adasdl3.Uint8) with Import => True, Convention => C, External_Name => "SDL_GetRGB";
+   procedure GetRGBA
+     (pixelvalue : Adasdl3.Uint32; format : access constant Adasdl3.PixelFormatDetails;
+      palette : access constant Adasdl3.Palette; r : access Adasdl3.Uint8; g : access Adasdl3.Uint8;
+      b : access Adasdl3.Uint8; a : access Adasdl3.Uint8) with Import => True, Convention => C, External_Name => "SDL_GetRGBA";
 
-   --  Pixel-format and colorspace inspection macros from SDL_pixels.h.
-   function SDL_PIXELFLAG (format : SDL_PixelFormat) return Uint32;
-   function SDL_PIXELTYPE (format : SDL_PixelFormat) return SDL_PixelType;
-   function SDL_PIXELORDER (format : SDL_PixelFormat) return Uint32;
-   function SDL_PIXELLAYOUT (format : SDL_PixelFormat) return Uint32;
-   function SDL_BITSPERPIXEL (format : SDL_PixelFormat) return Uint32;
-   function SDL_BYTESPERPIXEL (format : SDL_PixelFormat) return Uint32;
-   function SDL_ISPIXELFORMAT_FOURCC (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_INDEXED (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_PACKED (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_ARRAY (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_10BIT (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_FLOAT (format : SDL_PixelFormat) return Bool;
-   function SDL_ISPIXELFORMAT_ALPHA (format : SDL_PixelFormat) return Bool;
-   function SDL_COLORSPACETYPE (cspace : SDL_Colorspace) return SDL_ColorType;
-   function SDL_COLORSPACERANGE (cspace : SDL_Colorspace) return SDL_ColorRange;
-   function SDL_COLORSPACECHROMA (cspace : SDL_Colorspace) return SDL_ChromaLocation;
-   function SDL_COLORSPACEPRIMARIES (cspace : SDL_Colorspace) return SDL_ColorPrimaries;
-   function SDL_COLORSPACETRANSFER (cspace : SDL_Colorspace) return SDL_TransferCharacteristics;
-   function SDL_COLORSPACEMATRIX (cspace : SDL_Colorspace) return SDL_MatrixCoefficients;
-   function SDL_ISCOLORSPACE_MATRIX_BT601 (cspace : SDL_Colorspace) return Bool;
-   function SDL_ISCOLORSPACE_MATRIX_BT709 (cspace : SDL_Colorspace) return Bool;
-   function SDL_ISCOLORSPACE_MATRIX_BT2020_NCL (cspace : SDL_Colorspace) return Bool;
-   function SDL_ISCOLORSPACE_LIMITED_RANGE (cspace : SDL_Colorspace) return Bool;
-   function SDL_ISCOLORSPACE_FULL_RANGE (cspace : SDL_Colorspace) return Bool;
+   --  Pixel-format and colorspace inspection macros from pixels.h.
+   function PIXELFLAG (format : PixelFormat) return Uint32;
+   function PIXELTYPE (format : PixelFormat) return PixelType;
+   function PIXELORDER (format : PixelFormat) return Uint32;
+   function PIXELLAYOUT (format : PixelFormat) return Uint32;
+   function BITSPERPIXEL (format : PixelFormat) return Uint32;
+   function BYTESPERPIXEL (format : PixelFormat) return Uint32;
+   function ISPIXELFORMAT_FOURCC (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_INDEXED (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_PACKED (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_ARRAY (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_10BIT (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_FLOAT (format : PixelFormat) return Bool;
+   function ISPIXELFORMAT_ALPHA (format : PixelFormat) return Bool;
+   function COLORSPACETYPE (cspace : Colorspace) return ColorType;
+   function COLORSPACERANGE (cspace : Colorspace) return ColorRange;
+   function COLORSPACECHROMA (cspace : Colorspace) return ChromaLocation;
+   function COLORSPACEPRIMARIES (cspace : Colorspace) return ColorPrimaries;
+   function COLORSPACETRANSFER (cspace : Colorspace) return TransferCharacteristics;
+   function COLORSPACEMATRIX (cspace : Colorspace) return MatrixCoefficients;
+   function ISCOLORSPACE_MATRIX_BT601 (cspace : Colorspace) return Bool;
+   function ISCOLORSPACE_MATRIX_BT709 (cspace : Colorspace) return Bool;
+   function ISCOLORSPACE_MATRIX_BT2020_NCL (cspace : Colorspace) return Bool;
+   function ISCOLORSPACE_LIMITED_RANGE (cspace : Colorspace) return Bool;
+   function ISCOLORSPACE_FULL_RANGE (cspace : Colorspace) return Bool;
 
 end Adasdl3.Pixels;
