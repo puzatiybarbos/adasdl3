@@ -1,0 +1,9 @@
+with "../../adasdl3.gpr";
+
+project Test_Callbacks is
+   for Source_Dirs use (".");
+   for Object_Dir use "obj";
+   for Exec_Dir use ".";
+   for Main use ("test_callbacks.adb");
+   for Create_Missing_Dirs use "True";
+end Test_Callbacks;

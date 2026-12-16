@@ -1,0 +1,39 @@
+--  AdaSdl3 - Ada/GNAT 2012 binding library for SDL3.
+--
+--  By default this builds a static library in ./lib.  Set the external
+--  variable ADASDL3_LIBRARY_KIND to "dynamic" for a shared library, e.g.:
+--      gprbuild -P adasdl3.gpr -XADASDL3_LIBRARY_KIND=dynamic
+--
+--  The project exports -lSDL3 via Linker_Options so programs that "with"
+--  this project link against SDL3 automatically.  If SDL3 is installed in a
+--  non-standard directory, pass -largs -L/path/to/lib to gprbuild (or set
+--  LIBRARY_PATH) when linking an executable.
+
+project Adasdl3 is
+
+   type Build_Kind_Type is ("static", "dynamic");
+   Kind : Build_Kind_Type := external ("ADASDL3_LIBRARY_KIND", "static");
+
+   for Languages use ("Ada", "C");
+   for Source_Dirs use ("src", "src/manual", "src/c");
+   for Object_Dir use "obj";
+   for Library_Dir use "lib";
+   for Library_Name use "adasdl3";
+   for Library_Kind use Kind;
+   for Create_Missing_Dirs use "True";
+
+   package Naming is
+      for Spec ("Adasdl3") use "adasdl3.ads";
+   end Naming;
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        ("-gnat2012", "-gnatwa", "-gnatwX", "-gnatwH", "-gnatQ");
+      for Default_Switches ("C") use ("-std=c11", "-Wall", "-Wextra");
+   end Compiler;
+
+   package Linker is
+      for Linker_Options use ("-lSDL3");
+   end Linker;
+
+end Adasdl3;
